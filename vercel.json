@@ -1,0 +1,18 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "outputDirectory": ".",
+  "redirects": [
+    {
+      "source": "/guide-extaydongdaemun",
+      "destination": "/",
+      "permanent": true
+    }
+  ],
+  "functions": {
+    "api/chat.js": {
+      "maxDuration": 18,
+      "includeFiles": "assets/*-data.js"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+.git
+.vercel
+.env*
+node_modules
+coverage
+README.md
