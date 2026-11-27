@@ -1544,6 +1544,8 @@ body:not(.is-home) .top {
 }
 .top #menuTop { grid-column: 1; grid-row: 1; justify-self: start; }
 
+.landing-hero .hero-panel { padding-bottom: calc(120px + var(--safe)); }
+
 .hero-entry-actions {
   display: flex;
   align-items: center;
@@ -1609,6 +1611,7 @@ body.is-home .brand-intro.is-running {
 }
 
 @media (max-width: 360px) {
+  .landing-hero .hero-panel { padding-bottom: calc(142px + var(--safe)); }
   .top h1 {
     position: static;
     transform: none;
