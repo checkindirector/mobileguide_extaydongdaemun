@@ -907,7 +907,7 @@ Object.assign(window.EXTAY_DONGDAEMUN_DATA.pages, {
       "zh-TW": "附近美食"
     },
     "kicker": "NEARBY RESTAURANTS",
-    "hero": "/assets/images/tours/spots/06-gwangjang.webp",
+    "hero": "/assets/images/menu-heroes/restaurants-hero.jpg",
     "summary": {
       "ko": "동대문 노포부터 양식, 브런치, 카페, 광장시장과 을지로까지. 가까운 곳과 일부러 찾아갈 곳을 함께 고른 로컬 다이닝 가이드입니다.",
       "en": "A wider local dining guide—from Dongdaemun institutions to Western dining, brunch, cafes, Gwangjang Market, and Euljiro.",

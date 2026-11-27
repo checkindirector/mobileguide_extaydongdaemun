@@ -167,7 +167,7 @@ body:not(.is-home):not(.is-gallery):not(.is-checkin):not(.is-wifi):not(.is-trans
 .getting-actions a{min-height:44px;border:1px solid rgba(205,187,159,.72);border-radius:11px;background:transparent;color:#f5ead8;display:flex;align-items:center;justify-content:center;gap:6px;padding:0 9px;font-size:11px;font-weight:800;text-align:center}
 .getting-actions a:first-child{background:#f5ead8;color:#26382f;border-color:#f5ead8}
 .getting-actions .mi{font-size:17px}
-.airport-access-card{position:relative;width:100%;min-height:180px;margin-top:14px;border:0;border-radius:14px;overflow:hidden;background:linear-gradient(90deg,rgba(24,34,29,.78),rgba(24,34,29,.25)),url('/assets/images/tours/spots/02-heunginjimun.webp') center/cover no-repeat;color:#fff8eb;display:flex;align-items:flex-end;justify-content:space-between;gap:18px;padding:24px 20px;text-align:left;cursor:pointer}
+.airport-access-card{position:relative;width:100%;min-height:180px;margin-top:14px;border:0;border-radius:14px;overflow:hidden;background:linear-gradient(90deg,rgba(24,34,29,.78),rgba(24,34,29,.25)),url('/assets/images/menu-heroes/transportation-hero.jpg') center/cover no-repeat;color:#fff8eb;display:flex;align-items:flex-end;justify-content:space-between;gap:18px;padding:24px 20px;text-align:left;cursor:pointer}
 .airport-access-copy{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start}
 .airport-access-copy small,.nearby-kicker{font-size:10px;font-weight:900;line-height:1.2;letter-spacing:.12em!important}
 .airport-access-copy small{color:#e2d1b8}
@@ -246,7 +246,7 @@ body.image-lightbox-open{overflow:hidden;touch-action:none}
 .gallery-viewer figcaption strong{display:block;font-size:19px;line-height:1.25}
 .gallery-viewer figcaption>span{display:block;margin-top:7px;font-size:13px;line-height:1.45;color:#6f5f50}
 .wifi-screen{background:#F1E9DC;min-height:calc(100dvh - 72px)}
-.wifi-hero{position:relative;overflow:hidden;border-radius:26px;min-height:236px;padding:28px 24px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;background:linear-gradient(180deg,rgba(35,26,18,.12),rgba(35,26,18,.84)),url('/assets/images/rooms/002.webp') center/cover no-repeat;box-shadow:0 18px 44px rgba(58,43,30,.16);margin-bottom:20px}
+.wifi-hero{position:relative;overflow:hidden;border-radius:26px;min-height:236px;padding:28px 24px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;background:linear-gradient(180deg,rgba(35,26,18,.12),rgba(35,26,18,.84)),url('/assets/images/menu-heroes/wifi-hero.jpg') center/cover no-repeat;box-shadow:0 18px 44px rgba(58,43,30,.16);margin-bottom:20px}
 .wifi-hero .section-kicker{color:rgba(255,255,255,.82)}
 .wifi-hero .page-title{margin:0;font-family:var(--font-main);font-size:43px;line-height:1.12;font-weight:600;color:#fff;letter-spacing:0;text-shadow:0 2px 24px rgba(0,0,0,.28)}
 .wifi-hero .page-sub{margin:14px 0 0;font-size:14px;line-height:1.62;color:rgba(255,255,255,.9);word-break:keep-all;text-shadow:0 2px 18px rgba(0,0,0,.28)}
@@ -307,7 +307,7 @@ body.image-lightbox-open{overflow:hidden;touch-action:none}
 .wifi-screen[data-lang|="zh"] .wifi-list,
 .wifi-screen[data-lang="ja"] .wifi-list{gap:8px}
 .transport-screen{background:#F1E9DC;min-height:calc(100dvh - 72px)}
-.transport-hero{position:relative;overflow:hidden;border-radius:26px;min-height:246px;padding:28px 24px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;background:linear-gradient(180deg,rgba(35,26,18,.16),rgba(35,26,18,.84)),url('/assets/images/tours/spots/02-heunginjimun.webp') center/cover no-repeat;box-shadow:0 18px 44px rgba(58,43,30,.16);margin-bottom:20px}
+.transport-hero{position:relative;overflow:hidden;border-radius:26px;min-height:246px;padding:28px 24px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;background:linear-gradient(180deg,rgba(35,26,18,.16),rgba(35,26,18,.84)),url('/assets/images/menu-heroes/transportation-hero.jpg') center/cover no-repeat;box-shadow:0 18px 44px rgba(58,43,30,.16);margin-bottom:20px}
 .transport-hero .section-kicker{color:rgba(255,255,255,.82)}
 .transport-hero h2{margin:0;font-family:var(--font-main);font-size:40px;line-height:1.12;font-weight:600;color:#fff;text-shadow:0 2px 24px rgba(0,0,0,.28)}
 .transport-hero p:last-child{margin:14px 0 0;font-size:14px;line-height:1.62;color:rgba(255,255,255,.9);word-break:keep-all;text-shadow:0 2px 18px rgba(0,0,0,.28)}
@@ -442,8 +442,8 @@ body.guidebook-fullscreen-open{overflow:hidden;touch-action:none}
 .guide-detail-hero .page-sub{margin:14px 0 0;font-size:14px;line-height:1.62;color:rgba(255,255,255,.9);word-break:keep-all;text-shadow:0 2px 18px rgba(0,0,0,.28)}
 .appliances-hero{--guide-hero:url('/assets/images/rooms/008.webp')}
 .rules-hero{--guide-hero:url('/assets/images/rooms/046.webp')}
-.laundry-hero{--guide-hero:url('/assets/images/rooms/015.webp')}
-.trash-hero{--guide-hero:url('/assets/images/rooms/019.webp')}
+.laundry-hero{--guide-hero:url('/assets/images/menu-heroes/laundry-hero.webp')}
+.trash-hero{--guide-hero:url('/assets/images/menu-heroes/trash-hero.png')}
 .guide-detail-screen>.device,.guide-detail-screen>.card{background:#FFFFFF;border:1px solid rgba(228,225,220,.72);border-radius:22px;box-shadow:0 12px 32px rgba(58,43,30,.08);margin-top:14px;overflow:hidden}
 .guide-detail-screen>.device:first-of-type,.guide-detail-screen>.card:first-of-type{margin-top:0}
 .guide-detail-screen .device summary{grid-template-columns:52px minmax(0,1fr) 28px;gap:14px;padding:20px;border-bottom:1px solid transparent}
@@ -486,7 +486,7 @@ body.guidebook-fullscreen-open{overflow:hidden;touch-action:none}
   .guide-detail-screen .photo-grid{grid-template-columns:1fr}
 }
 .restaurants-screen{background:#F1E9DC;min-height:calc(100dvh - 72px)}
-.restaurants-hero{position:relative;overflow:hidden;border-radius:26px;min-height:236px;padding:28px 24px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;background:linear-gradient(180deg,rgba(35,26,18,.12),rgba(35,26,18,.84)),url('/assets/images/tours/spots/06-gwangjang.webp') center/cover no-repeat;box-shadow:0 18px 44px rgba(58,43,30,.16);margin-bottom:20px}
+.restaurants-hero{position:relative;overflow:hidden;border-radius:26px;min-height:236px;padding:28px 24px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;background:linear-gradient(180deg,rgba(35,26,18,.12),rgba(35,26,18,.84)),url('/assets/images/menu-heroes/restaurants-hero.jpg') center/cover no-repeat;box-shadow:0 18px 44px rgba(58,43,30,.16);margin-bottom:20px}
 .restaurants-hero .section-kicker{color:rgba(255,255,255,.82)}
 .restaurants-hero h2{margin:0;font-family:var(--font-main);font-size:40px;line-height:1.12;font-weight:600;color:#fff;text-shadow:0 2px 24px rgba(0,0,0,.28)}
 .restaurants-hero p:last-child{margin:14px 0 0;font-size:14px;line-height:1.62;color:rgba(255,255,255,.9);word-break:keep-all;text-shadow:0 2px 18px rgba(0,0,0,.28)}
@@ -550,7 +550,7 @@ body.guidebook-fullscreen-open{overflow:hidden;touch-action:none}
 
 
 
-.checkin-hero{position:relative;overflow:hidden;border-radius:26px;min-height:230px;padding:28px 24px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;background:linear-gradient(180deg,rgba(35,26,18,.18),rgba(35,26,18,.82)),url('/assets/images/building-entrance.webp') center/cover no-repeat;box-shadow:0 18px 44px rgba(58,43,30,.16);margin-bottom:24px}
+.checkin-hero{position:relative;overflow:hidden;border-radius:26px;min-height:230px;padding:28px 24px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;background:linear-gradient(180deg,rgba(35,26,18,.18),rgba(35,26,18,.82)),url('/assets/images/menu-heroes/checkinout-hero.jpg') center/cover no-repeat;box-shadow:0 18px 44px rgba(58,43,30,.16);margin-bottom:24px}
 .checkin-hero .section-kicker{color:rgba(255,255,255,.82)}
 .checkin-hero h2{margin:0;font-family:var(--font-main);font-size:40px;line-height:1.12;font-weight:600;color:#fff;text-shadow:0 2px 24px rgba(0,0,0,.28)}
 .checkin-hero p:last-child{margin:14px 0 0;font-size:14px;line-height:1.62;color:rgba(255,255,255,.9);word-break:keep-all;text-shadow:0 2px 18px rgba(0,0,0,.28)}
@@ -896,7 +896,7 @@ body .numeric-font{font-family:var(--font-main)!important;font-variant-numeric:t
 html,body,.app,[data-screen="home"]{background:var(--background)}
 .concierge-hub{background:var(--signature);border-color:rgba(48,48,46,.34);box-shadow:0 18px 42px rgba(48,48,46,.2)}.getting-card{background:var(--signature);border-color:color-mix(in srgb,var(--signature) 72%,var(--background));box-shadow:0 18px 42px color-mix(in srgb,var(--signature) 28%,transparent)}
 .concierge-kicker{color:#f7e8df}.concierge-ask{border-color:rgba(48,48,46,.32);background:var(--background)}.concierge-ask input{color:var(--secondary)}.concierge-ask button{background:var(--signature);color:#fff}.quick-tile{border-color:rgba(241,233,220,.28);background:rgba(241,233,220,.08)}.getting-actions a:first-child{background:var(--background);color:var(--secondary);border-color:var(--background)}
-.airport-access-card{background:linear-gradient(90deg,rgba(48,48,46,.9),rgba(48,48,46,.32)),url('/assets/images/tours/spots/02-heunginjimun.webp') center/cover no-repeat}
+.airport-access-card{background:linear-gradient(90deg,rgba(48,48,46,.9),rgba(48,48,46,.32)),url('/assets/images/menu-heroes/transportation-hero.jpg') center/cover no-repeat}
 .stay-contact-row{border-color:rgba(178,140,90,.35)}.stay-contact-row>.mi,.home-gallery-all,.home-gallery-count{color:var(--signature)}
 .hotel-footer{background:var(--secondary);color:var(--background)}.hotel-footer strong{color:var(--background)}
 .another-concierge-character{width:72px;height:72px;object-fit:contain;object-position:center bottom;justify-self:end;filter:drop-shadow(0 10px 20px rgba(25,15,11,.28))}
@@ -1538,7 +1538,7 @@ body.hero-carousel-ready .landing-hero .hero-photo:not(.is-active) { opacity: 0 
 
 .transport-departure { margin: 6px auto 24px; width: calc(100% - var(--page-gutter) * 2); }
 .home-departure { margin-top: 10px; }
-.departure-hero { background-image: linear-gradient(rgba(20,20,20,.45),rgba(20,20,20,.45)),url('/assets/images/tours/spots/02-heunginjimun.webp'); }
+.departure-hero { background-image: linear-gradient(rgba(20,20,20,.45),rgba(20,20,20,.45)),url('/assets/images/menu-heroes/transportation-hero.jpg'); }
 
 .checkin-hero h2, .transport-hero h2, .restaurants-hero h2, .guide-detail-hero h2 {
   word-break: keep-all;
