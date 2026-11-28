@@ -61,7 +61,7 @@ body *{letter-spacing:0}
 [data-screen="home"].screen{padding:0;background:#F1E9DC}
 .bottom{display:none}
 .top{width:min(480px,100%);height:72px;left:50%;transform:translateX(-50%);padding:0 20px;z-index:60;border:0;box-shadow:none;transition:background-color .32s ease,color .32s ease,border-color .32s ease,backdrop-filter .32s ease}
-.top h1{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:1;margin:0;font-family:var(--font-main);font-size:22px;font-weight:700;text-align:center;line-height:1;color:inherit}
+.top h1{position:absolute;left:50%;top:calc(50% + var(--safe-top) / 2);transform:translate(-50%,-50%);z-index:1;margin:0;font-family:var(--font-main);font-size:22px;font-weight:700;text-align:center;line-height:1;color:inherit}
 .top .icon-btn{width:38px;height:38px;border-radius:999px}
 body.is-home .top{position:fixed;top:0;background:transparent;color:#fff;grid-template-columns:38px minmax(0,1fr) auto;backdrop-filter:none;-webkit-backdrop-filter:none}
 body.is-home .top h1{order:1;text-shadow:0 2px 18px rgba(0,0,0,.34)}
@@ -845,7 +845,7 @@ body .wifi-network-card strong,body .wifi-network-card strong *{font-weight:800!
 /* Localized copy must remain inside the mobile canvas in every language. */
 .screen,.screen.active,.screen.active *{min-width:0}
 .full-i18n{display:inline;max-width:100%;white-space:normal;overflow-wrap:anywhere;word-break:normal}
-.screen.active :is(p,b,strong,small,h1,h2,h3,h4,li,label,figcaption,span:not(.mi)){max-width:100%;overflow-wrap:anywhere}
+.screen.active :is(p,b,strong,small,h1,h2,h3,h4,li,label,figcaption,span:not(.mi,.hero-photo)){max-width:100%;overflow-wrap:anywhere}
 html[lang="zh"] .screen.active :is(p,b,strong,small,h1,h2,h3,h4,li,label,figcaption,span:not(.mi)),
 html[lang="ja"] .screen.active :is(p,b,strong,small,h1,h2,h3,h4,li,label,figcaption,span:not(.mi)){word-break:break-word}
 .transport-screen :is(.transport-card,.airport-card,.airport-summary,.airport-card-body,.route-card,.route-infographic,.route-infographic-head,.route-line-map,.route-line-step,.route-line-copy,.destination-graphic,.destination-pin,.destination-grid,.destination-chip,.airport-copy){min-width:0;max-width:100%}
@@ -1254,9 +1254,35 @@ body.motion-ready.hero-carousel-ready .landing-hero .hero-photo{animation:none;t
 body.motion-ready.hero-carousel-ready .landing-hero:before{opacity:0}
 body.motion-ready.hero-carousel-ready .landing-hero .hero-photo.is-active{opacity:1}
 
-.brand-home{display:inline-flex;align-items:center;justify-content:center;gap:8px}
-.header-brand-logo{width:25px;height:28px;object-fit:contain;filter:brightness(0) invert(1);transition:filter .32s ease}
-body.is-home.hero-scrolled .header-brand-logo,body:not(.is-home) .header-brand-logo{filter:none}
+.top .brand-home {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 44px;
+  padding: 0;
+  white-space: nowrap;
+}
+.top .header-brand-logo {
+  display: block;
+  flex: none;
+  width: 82px;
+  height: auto;
+  transition: filter .32s ease;
+}
+.top .header-branch-name {
+  font: 600 10px/1.2 var(--font-main);
+  letter-spacing: .21em !important;
+}
+body.is-home .top .header-brand-logo { width: 110px; }
+body.is-home .top .header-branch-name { letter-spacing: .28em !important; }
+body.is-home:not(.hero-scrolled) .header-brand-logo {
+  filter: brightness(0) invert(1) drop-shadow(0 1px 4px rgba(20,20,20,.5));
+}
+body.is-home:not(.hero-scrolled) .header-branch-name {
+  text-shadow: 0 1px 8px rgba(0,0,0,.6);
+}
 .concierge-intro{grid-template-columns:minmax(0,1fr) 100px;align-items:center}
 .concierge-greeting{margin:8px 0 0;color:rgba(255,248,235,.7);font-size:11px;line-height:1.45;word-break:keep-all}
 .concierge-brand-logo{width:100px;height:88px;object-fit:contain;justify-self:end;filter:brightness(0) invert(1);opacity:.95}
@@ -1425,7 +1451,7 @@ body{font-size:17px;font-weight:600;line-height:1.55}
   body.hero-carousel-ready .landing-hero .hero-photo{opacity:0!important}
   body.hero-carousel-ready .landing-hero .hero-photo.is-active{opacity:1!important}
 }
-@media(max-width:390px){.top h1{font-size:19px}.brand-home{gap:6px}.header-brand-logo{width:22px;height:25px}.concierge-intro{grid-template-columns:minmax(0,1fr) 84px}.concierge-brand-logo{width:84px;height:78px}}
+@media(max-width:390px){.concierge-intro{grid-template-columns:minmax(0,1fr) 84px}.concierge-brand-logo{width:84px;height:78px}}
 /* Persistent logo launcher, shared by every guide screen. */
 .concierge-widget{position:fixed;--concierge-caption-space:calc(1.05rem + 12px);padding-bottom:var(--concierge-caption-space);right:max(16px,calc((100vw - 480px)/2 + 16px));bottom:calc(28px + env(safe-area-inset-bottom,0px));z-index:45}
 .concierge-launcher{position:relative;width:66px;height:66px;padding:10px;border:1px solid rgba(48,48,46,.22);border-radius:50%;background:#FFFFFF;box-shadow:0 6px 24px rgba(49,32,22,.2);display:grid;place-items:center;cursor:pointer;opacity:1;visibility:visible;transition:opacity .2s ease,box-shadow .2s ease}
@@ -1466,8 +1492,6 @@ body:not(.motion-ready) .concierge-widget,body:has(.menu-panel.open,.chat-panel.
 .landing-hero::after {
   background: rgba(20, 20, 20, .29);
 }
-.header-brand-logo { width: 45px; height: auto; object-fit: contain; }
-body.is-home:not(.hero-scrolled) .header-brand-logo { filter: brightness(0) invert(1); }
 .concierge-brand-logo, .menu-panel-logo { height: auto; object-fit: contain; }
 .menu-panel-logo { width: 112px; }
 .menu-panel-head { min-height: 70px; }
@@ -1583,44 +1607,47 @@ body:not(.is-home) .top {
 }
 
 .brand-intro {
-  position: absolute;
-  top: calc(84px + var(--safe-top));
-  left: 50%;
-  z-index: 6;
-  display: none;
-  width: min(120px, 30vw);
-  transform: translateX(-50%);
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: var(--background);
   pointer-events: none;
 }
-body.is-home .brand-intro.is-running {
+.brand-intro[hidden] { display: none; }
+.brand-intro-mark {
+  position: relative;
   display: block;
-  animation: briefBrandIntro .68s ease both;
+  width: min(66vw, 280px);
 }
-.brand-intro img {
+.brand-intro-mark img {
+  position: relative;
+  z-index: 1;
   display: block;
   width: 100%;
   height: auto;
-  filter: drop-shadow(0 2px 5px rgba(20,20,20,.5));
 }
-@keyframes briefBrandIntro {
-  0%, 100% { opacity: 0; }
-  28%, 62% { opacity: .92; }
+.brand-intro.is-running img { animation: extay-intro .68s ease both; }
+.brand-intro.is-leaving {
+  opacity: 0;
+  transition: opacity .38s cubic-bezier(.4,0,.2,1) .04s;
 }
-@media (prefers-reduced-motion: reduce) {
-  .brand-intro { display: none !important; }
+.brand-intro.is-leaving .brand-intro-mark img { animation: introLogoSignalDissolve .34s cubic-bezier(.4,0,.2,1) both; }
+.brand-intro.is-leaving .brand-intro-mark::before { animation: introSignalGrain .34s ease-out both; }
+.brand-intro.is-leaving .brand-intro-mark::after { animation: introSignalScan .34s ease-out both; }
+@keyframes extay-intro {
+  0% { opacity: 0; transform: translateY(6px); }
+  42%, 100% { opacity: 1; transform: translateY(0); }
 }
+.brand-intro-mark::before,.brand-intro-mark::after{content:"";position:absolute;inset:0;z-index:2;opacity:0;pointer-events:none;-webkit-mask:url('images/extay-logo.svg') center/contain no-repeat;mask:url('images/extay-logo.svg') center/contain no-repeat}
+.brand-intro-mark::before{background:repeating-linear-gradient(0deg,#15110f 0 1px,rgba(255,255,255,.92) 1px 2px,transparent 2px 4px),repeating-linear-gradient(90deg,rgba(117,72,54,.92) 0 2px,rgba(255,255,255,.86) 2px 3px,rgba(35,29,25,.78) 3px 5px,transparent 5px 8px);background-size:100% 7px,13px 100%;mix-blend-mode:multiply}
+.brand-intro-mark::after{background:repeating-linear-gradient(180deg,transparent 0 5%,rgba(255,255,255,.96) 5% 7%,rgba(29,23,20,.92) 7% 10%,transparent 10% 17%);mix-blend-mode:hard-light}
+@keyframes introLogoSignalDissolve{0%,34%{opacity:1;filter:none}68%{opacity:.78;filter:contrast(1.28) grayscale(.22) blur(.25px)}100%{opacity:0;filter:contrast(1.4) grayscale(.55) blur(1.4px)}}
+@keyframes introSignalGrain{0%{opacity:0}28%{opacity:.48}58%{opacity:.72}82%{opacity:.32}100%{opacity:0}}
+@keyframes introSignalScan{0%{opacity:0}36%{opacity:.32}64%{opacity:.58}100%{opacity:0}}
 
 @media (max-width: 360px) {
   .landing-hero .hero-panel { padding-bottom: calc(142px + var(--safe)); }
-  .top h1 {
-    position: static;
-    transform: none;
-    grid-column: 2;
-    grid-row: 1;
-    min-width: 0;
-    max-width: 100%;
-    justify-self: center;
-  }
-  .top .brand-home { padding-inline: 4px; gap: 5px; }
-  .top .header-brand-logo { width: 38px; }
 }
