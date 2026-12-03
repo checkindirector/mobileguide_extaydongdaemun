@@ -1641,7 +1641,7 @@ body:not(.is-home) .top {
 }
 
 .brand-intro {
-  --intro-fade-duration: 1.24s;
+  --intro-glitch-duration: .34s;
   position: fixed;
   inset: 0;
   z-index: 1000;
@@ -1664,17 +1664,17 @@ body:not(.is-home) .top {
   width: 100%;
   height: auto;
 }
-.brand-intro.is-running img { animation: extay-intro 1.62s ease both; }
+.brand-intro.is-running img { animation: extay-intro 1.95s cubic-bezier(.4,0,.2,1) both; }
 .brand-intro.is-leaving {
   opacity: 0;
-  transition: opacity var(--intro-fade-duration) cubic-bezier(.4,0,.2,1) .08s;
+  transition: opacity .38s cubic-bezier(.4,0,.2,1) .04s;
 }
-.brand-intro.is-leaving .brand-intro-mark img { animation: introLogoSignalDissolve var(--intro-fade-duration) cubic-bezier(.4,0,.2,1) both; }
-.brand-intro.is-leaving .brand-intro-mark::before { animation: introSignalGrain var(--intro-fade-duration) ease-out both; }
-.brand-intro.is-leaving .brand-intro-mark::after { animation: introSignalScan var(--intro-fade-duration) ease-out both; }
+.brand-intro.is-leaving .brand-intro-mark img { animation: introLogoSignalDissolve var(--intro-glitch-duration) cubic-bezier(.4,0,.2,1) both; }
+.brand-intro.is-leaving .brand-intro-mark::before { animation: introSignalGrain var(--intro-glitch-duration) ease-out both; }
+.brand-intro.is-leaving .brand-intro-mark::after { animation: introSignalScan var(--intro-glitch-duration) ease-out both; }
 @keyframes extay-intro {
-  0% { opacity: 0; transform: translateY(6px); }
-  19.6%, 100% { opacity: 1; transform: translateY(0); }
+  0% { opacity: 0; transform: translateY(8px) scale(.965); filter: blur(3px); }
+  58.26%, 100% { opacity: 1; transform: translateY(0) scale(1); filter: none; }
 }
 .brand-intro-mark::before,.brand-intro-mark::after{content:"";position:absolute;inset:0;z-index:2;opacity:0;pointer-events:none;-webkit-mask:url('images/extay-logo.svg') center/contain no-repeat;mask:url('images/extay-logo.svg') center/contain no-repeat}
 .brand-intro-mark::before{background:repeating-linear-gradient(0deg,#15110f 0 1px,rgba(255,255,255,.92) 1px 2px,transparent 2px 4px),repeating-linear-gradient(90deg,rgba(117,72,54,.92) 0 2px,rgba(255,255,255,.86) 2px 3px,rgba(35,29,25,.78) 3px 5px,transparent 5px 8px);background-size:100% 7px,13px 100%;mix-blend-mode:multiply}

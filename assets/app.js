@@ -283,7 +283,7 @@ function playBrandIntro() {
     intro.remove();
     return;
   }
-  const seenKey = 'extay-dongdaemun-brand-intro-v4';
+  const seenKey = 'extay-dongdaemun-brand-intro-v5';
   try {
     if (sessionStorage.getItem(seenKey) === '1') {
       intro.remove();
@@ -293,24 +293,12 @@ function playBrandIntro() {
   } catch {
     // The decorative entry animation can still play without storage.
   }
-  const image = $('img', intro);
-  const startExit = () => intro.classList.add('is-leaving');
-
-  function finish() {
-    clearTimeout(fallback);
-    image.removeEventListener('animationend', startExit);
-    intro.remove();
-  }
-
-  function onFadeEnd(event) {
-    if (event.target === intro && event.propertyName === 'opacity') finish();
-  }
-
-  const fallback = setTimeout(finish, 3500);
-  image.addEventListener('animationend', startExit, { once: true });
-  intro.addEventListener('transitionend', onFadeEnd);
   intro.hidden = false;
   intro.classList.add('is-running');
+  setTimeout(() => {
+    intro.classList.add('is-leaving');
+    setTimeout(() => intro.remove(), 460);
+  }, 1800);
 }
 
 function clearHeroSlideClasses(){document.body.classList.remove('hero-slide-2','hero-slide-3','hero-slide-4','hero-slide-5');}
