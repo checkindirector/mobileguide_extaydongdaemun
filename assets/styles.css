@@ -1655,7 +1655,7 @@ body:not(.is-home) .top {
 .brand-intro-mark {
   position: relative;
   display: block;
-  width: min(66vw, 280px);
+  width: min(88vw, 374px);
 }
 .brand-intro-mark img {
   position: relative;
