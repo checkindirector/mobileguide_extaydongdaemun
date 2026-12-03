@@ -251,7 +251,7 @@ function playBrandIntro() {
     intro.remove();
     return;
   }
-  const seenKey = 'extay-dongdaemun-brand-intro-v2';
+  const seenKey = 'extay-dongdaemun-brand-intro-v3';
   try {
     if (sessionStorage.getItem(seenKey) === '1') {
       intro.remove();
@@ -274,7 +274,7 @@ function playBrandIntro() {
     if (event.target === intro && event.propertyName === 'opacity') finish();
   }
 
-  const fallback = setTimeout(finish, 1600);
+  const fallback = setTimeout(finish, 2500);
   image.addEventListener('animationend', startExit, { once: true });
   intro.addEventListener('transitionend', onFadeEnd);
   intro.hidden = false;
