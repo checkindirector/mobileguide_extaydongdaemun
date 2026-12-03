@@ -1641,7 +1641,7 @@ body:not(.is-home) .top {
 }
 
 .brand-intro {
-  --intro-glitch-duration: .34s;
+  --intro-glitch-duration: 1.02s;
   position: fixed;
   inset: 0;
   z-index: 1000;
@@ -1667,7 +1667,7 @@ body:not(.is-home) .top {
 .brand-intro.is-running img { animation: extay-intro 1.95s cubic-bezier(.4,0,.2,1) both; }
 .brand-intro.is-leaving {
   opacity: 0;
-  transition: opacity .38s cubic-bezier(.4,0,.2,1) .04s;
+  transition: opacity 1.14s cubic-bezier(.4,0,.2,1) .12s;
 }
 .brand-intro.is-leaving .brand-intro-mark img { animation: introLogoSignalDissolve var(--intro-glitch-duration) cubic-bezier(.4,0,.2,1) both; }
 .brand-intro.is-leaving .brand-intro-mark::before { animation: introSignalGrain var(--intro-glitch-duration) ease-out both; }

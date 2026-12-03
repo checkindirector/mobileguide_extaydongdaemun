@@ -283,7 +283,7 @@ function playBrandIntro() {
     intro.remove();
     return;
   }
-  const seenKey = 'extay-dongdaemun-brand-intro-v5';
+  const seenKey = 'extay-dongdaemun-brand-intro-v6';
   try {
     if (sessionStorage.getItem(seenKey) === '1') {
       intro.remove();
@@ -297,7 +297,7 @@ function playBrandIntro() {
   intro.classList.add('is-running');
   setTimeout(() => {
     intro.classList.add('is-leaving');
-    setTimeout(() => intro.remove(), 460);
+    setTimeout(() => intro.remove(), 1380);
   }, 1800);
 }
 
