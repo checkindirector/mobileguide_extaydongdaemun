@@ -82,8 +82,73 @@
   </section>
 </main>
 <nav class="bottom"><button class="tab active" data-go="home"><span class="mi">home</span><span>홈</span></button><button class="tab" data-go="wifi"><span class="mi">wifi</span><span>와이파이</span></button><button class="tab" data-go="appliances"><span class="mi">robot_2</span><span>사용법</span></button><button class="tab" data-go="laundry"><span class="mi">local_laundry_service</span><span>세탁</span></button><button class="tab" data-go="trash"><span class="mi">delete</span><span>쓰레기</span></button></nav></div>
-<div class="menu-backdrop" id="menuBackdrop"></div><aside class="menu-panel" id="menuPanel" aria-label="전체 메뉴" inert><div class="menu-panel-head"><img class="menu-panel-logo" src="assets/images/extay-logo.svg" alt="EXTAY DONGDAEMUN"><button class="icon-btn" id="closeMenu" type="button" aria-label="메뉴 닫기"><span class="mi">close</span></button></div><nav class="menu-nav">
-  <a class="menu-link" id="menuBooking" data-go="booking" href="?guide=booking"><span class="menu-icon"><span class="mi" aria-hidden="true">event_available</span></span><span class="menu-copy"><strong>예약하기</strong><small>예약 플랫폼 선택</small></span><span class="menu-chevron"><span class="mi" aria-hidden="true">chevron_right</span></span></a><button class="menu-link" data-go="home"><span class="menu-icon"><span class="mi">home</span></span><span class="menu-copy"><strong>홈</strong><small>익스테이 동대문 처음 화면</small></span><span class="menu-chevron"><span class="mi">chevron_right</span></span></button><button class="menu-link" data-go="gallery"><span class="menu-icon"><span class="mi">photo_library</span></span><span class="menu-copy"><strong>객실 둘러보기</strong><small>공용 공간·객실·욕실 사진</small></span><span class="menu-chevron"><span class="mi">chevron_right</span></span></button><button class="menu-link" data-go="transport"><span class="menu-icon"><span class="mi">map</span></span><span class="menu-copy"><strong>찾아오는 길</strong><small>공항과 역에서 숙소까지</small></span><span class="menu-chevron"><span class="mi">chevron_right</span></span></button><button class="menu-link" data-go="checkin"><span class="menu-icon"><span class="mi">login</span></span><span class="menu-copy"><strong>체크인 · 체크아웃 안내</strong><small>입실·퇴실 방법과 이용 안내</small></span><span class="menu-chevron"><span class="mi">chevron_right</span></span></button><button class="menu-link" data-go="wifi"><span class="menu-icon"><span class="mi">wifi</span></span><span class="menu-copy"><strong>Wi-Fi</strong><small>네트워크 연결 안내</small></span><span class="menu-chevron"><span class="mi">chevron_right</span></span></button><button class="menu-link" data-go="appliances"><span class="menu-icon"><span class="mi">room_service</span></span><span class="menu-copy"><strong>객실 · 시설 이용</strong><small>냉난방·주방·가전 사용법</small></span><span class="menu-chevron"><span class="mi">chevron_right</span></span></button><button class="menu-link" data-go="laundry"><span class="menu-icon"><span class="mi">local_laundry_service</span></span><span class="menu-copy"><strong>세탁 안내</strong><small>세탁기·건조기 사용법</small></span><span class="menu-chevron"><span class="mi">chevron_right</span></span></button><button class="menu-link" data-go="trash"><span class="menu-icon"><span class="mi">delete_outline</span></span><span class="menu-copy"><strong>쓰레기 배출</strong><small>분리수거와 배출 안내</small></span><span class="menu-chevron"><span class="mi">chevron_right</span></span></button><button class="menu-link" data-go="restaurants"><span class="menu-icon"><span class="mi">restaurant</span></span><span class="menu-copy"><strong>주변 맛집</strong><small>EXTAY DONGDAEMUN가 고른 주변 맛집</small></span><span class="menu-chevron"><span class="mi">chevron_right</span></span></button><button class="menu-link" data-go="tours"><span class="menu-icon"><span class="mi">near_me</span></span><span class="menu-copy"><strong>추천 근교 투어</strong><small>서울에서 만나는 추천 21곳</small></span><span class="menu-chevron"><span class="mi">chevron_right</span></span></button></nav><div class="menu-footer-note"><span>A TRAVEL TO EXPERIENCE ENJOY</span><small>EXTAY DONGDAEMUN • DONGDAEMUN SEOUL</small></div></aside>
+<div class="menu-backdrop" id="menuBackdrop"></div>
+<aside class="menu-panel" id="menuPanel" aria-label="메뉴" inert>
+  <div class="menu-panel-head">
+    <img class="menu-panel-logo" src="assets/images/extay-logo.svg" alt="EXTAY DONGDAEMUN">
+    <button class="icon-btn" id="closeMenu" type="button" aria-label="메뉴 닫기"><span class="mi" aria-hidden="true">close</span></button>
+  </div>
+  <nav class="menu-nav">
+    <a class="menu-link" id="menuBooking" data-go="booking" href="?guide=booking">
+      <span class="menu-icon mi" aria-hidden="true">event_available</span>
+      <span class="menu-copy"><strong>예약하기</strong></span>
+      <span class="menu-chevron mi" aria-hidden="true">chevron_right</span>
+    </a>
+    <button class="menu-link" type="button" data-go="gallery">
+      <span class="menu-icon mi" aria-hidden="true">photo_library</span>
+      <span class="menu-copy"><strong>객실 둘러보기</strong></span>
+      <span class="menu-chevron mi" aria-hidden="true">chevron_right</span>
+    </button>
+    <button class="menu-link" type="button" data-go="transport">
+      <span class="menu-icon mi" aria-hidden="true">map</span>
+      <span class="menu-copy"><strong>찾아오는 길</strong></span>
+      <span class="menu-chevron mi" aria-hidden="true">chevron_right</span>
+    </button>
+    <button class="menu-link" type="button" data-go="checkin">
+      <span class="menu-icon mi" aria-hidden="true">login</span>
+      <span class="menu-copy"><strong>체크인·체크아웃</strong></span>
+      <span class="menu-chevron mi" aria-hidden="true">chevron_right</span>
+    </button>
+    <button class="menu-link" type="button" data-go="wifi">
+      <span class="menu-icon mi" aria-hidden="true">wifi</span>
+      <span class="menu-copy"><strong>Wi-Fi</strong></span>
+      <span class="menu-chevron mi" aria-hidden="true">chevron_right</span>
+    </button>
+    <details class="menu-group">
+      <summary class="menu-link" data-menu-group="facilities">
+        <span class="menu-icon mi" aria-hidden="true">room_service</span>
+        <span class="menu-copy"><strong>시설·세탁</strong></span>
+        <span class="menu-chevron mi" aria-hidden="true">chevron_right</span>
+      </summary>
+      <div class="menu-group-links">
+        <button class="menu-sub-link" type="button" data-go="appliances">객실·시설 이용</button>
+        <button class="menu-sub-link" type="button" data-go="laundry">세탁 안내</button>
+      </div>
+    </details>
+    <details class="menu-group">
+      <summary class="menu-link" data-menu-group="house">
+        <span class="menu-icon" aria-hidden="true"><span class="rules-check-icon"><i></i><i></i><i></i></span></span>
+        <span class="menu-copy"><strong>이용 규칙·분리배출</strong></span>
+        <span class="menu-chevron mi" aria-hidden="true">chevron_right</span>
+      </summary>
+      <div class="menu-group-links">
+        <button class="menu-sub-link" type="button" data-go="rules">숙소 이용 규칙</button>
+        <button class="menu-sub-link" type="button" data-go="trash">쓰레기 분리배출</button>
+      </div>
+    </details>
+    <details class="menu-group">
+      <summary class="menu-link" data-menu-group="nearby">
+        <span class="menu-icon mi" aria-hidden="true">near_me</span>
+        <span class="menu-copy"><strong>주변 맛집·투어</strong></span>
+        <span class="menu-chevron mi" aria-hidden="true">chevron_right</span>
+      </summary>
+      <div class="menu-group-links">
+        <button class="menu-sub-link" type="button" data-go="restaurants">주변 맛집</button>
+        <button class="menu-sub-link" type="button" data-go="tours">추천 근교 투어</button>
+      </div>
+    </details>
+  </nav>
+</aside>
 <div class="image-lightbox-backdrop" id="imageLightboxBackdrop"></div><section class="image-lightbox" id="imageLightbox" role="dialog" aria-modal="true" aria-label="사진 크게 보기"><button class="image-lightbox-close" id="closeImageLightbox" type="button" aria-label="닫기"><span class="mi">close</span></button><div class="image-lightbox-stage" id="imageLightboxStage"><button class="image-lightbox-nav image-lightbox-prev" id="lightboxPrev" type="button" aria-label="이전 사진"><span class="mi">chevron_left</span></button><img id="imageLightboxImg" alt="" draggable="false"><button class="image-lightbox-nav image-lightbox-next" id="lightboxNext" type="button" aria-label="다음 사진"><span class="mi">chevron_right</span></button></div><div class="image-lightbox-meta"><p class="image-lightbox-caption" id="imageLightboxCaption"></p><span class="image-lightbox-zoom-hint"><span class="mi">zoom_in</span><span>PINCH TO ZOOM</span></span><span class="image-lightbox-count" id="imageLightboxCount"></span><span class="image-lightbox-swipe"><span>SWIPE</span><span class="mi">swipe</span></span></div></section>
 <div class="concierge-widget" id="conciergeWidget">
 <div class="concierge-launcher-message" id="chatGreeting" hidden><button class="concierge-greeting-open" id="openChatGreeting" type="button" aria-controls="chatPanel"><small id="chatLauncherLabel">숙소 컨시어지</small><strong id="chatLauncherMessage">무엇을 도와드릴까요?</strong></button><button class="concierge-greeting-close" id="dismissChatGreeting" type="button" aria-label="말풍선 닫기"><span aria-hidden="true">×</span></button></div>

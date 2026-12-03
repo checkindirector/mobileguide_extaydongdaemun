@@ -50,12 +50,37 @@ en:{ask:'How can we help?',greeting:'Find the information you need right away.',
 ja:{ask:'何をお手伝いしましょうか？',greeting:'必要な情報をすぐに見つけます。',placeholder:'チェックイン・交通・Wi-Fiについて聞く',quick:['チェックイン','アクセス','Wi-Fi','設備案内'],naverMap:'Naver Maps',googleMap:'Google Maps',essTitle:'宿泊情報をひと目で',essSub:'到着前に必要な情報をまとめました。',links:['チェックイン情報を見る','住所を地図で見る'],gallery:'客室を見る',all:'すべて見る →',location:'場所と交通',airport:'空港からExtay Dongdaemunまで',nearby:'周辺グルメ',nearbyAll:'周辺グルメを見る',often:'滞在中によく使う情報',use:'客室・設備案内',laundry:'洗濯案内',trash:'ごみ分別案内',tabs:['ホーム','Wi-Fi','設備','洗濯','ごみ'],hello:'チェックイン、交通、Wi-Fi、設備についてお尋ねください。',note:'パスワードと入館コードは予約メッセージでご確認ください。',question:'質問を入力'},
 zh:{ask:'需要什么帮助？',greeting:'立即为您找到所需信息。',placeholder:'询问入住、交通或 Wi-Fi。',quick:['入住','交通路线','Wi-Fi','设施使用'],naverMap:'Naver Maps',googleMap:'Google Maps',essTitle:'住宿信息一览',essSub:'汇总抵达前必需的信息。',links:['查看入住信息','在地图中查看地址'],gallery:'客房浏览',all:'查看全部 →',location:'位置与交通',airport:'从机场前往Extay Dongdaemun',nearby:'周边美食',nearbyAll:'查看周边美食',often:'住宿期间常用信息',use:'客房与设施指南',laundry:'洗衣指南',trash:'垃圾分类指南',tabs:['首页','Wi-Fi','设备','洗衣','垃圾'],hello:'可询问入住、交通、Wi-Fi或设备使用。',note:'密码和门禁码请查看预订平台消息。',question:'输入问题'}, "zh-TW":{ask:"需要什麼幫助？",greeting:"立即為您找到所需資訊。",placeholder:"詢問入住、交通或 Wi-Fi。",quick:["入住","交通路線","Wi-Fi","設施使用"],naverMap:"Naver Maps",googleMap:"Google Maps",essTitle:"住宿資訊一覽",essSub:"彙總抵達前必需的資訊。",links:["檢視入住資訊","在地圖中檢視地址"],gallery:"客房瀏覽",all:"檢視全部 →",location:"位置與交通",airport:"從機場前往Extay Dongdaemun",nearby:"周邊美食",nearbyAll:"查看周邊美食",often:"住宿期間常用資訊",use:"客房與設施指南",laundry:"洗衣指南",trash:"垃圾分類指南",tabs:["首頁","Wi-Fi","裝置","洗衣","垃圾"],hello:"可詢問入住、交通、Wi-Fi或裝置使用。",note:"密碼和門禁碼請檢視預訂平台訊息。",question:"輸入問題"}
 };
-const tourPlaceCount=window.EXTAY_DONGDAEMUN_TOURS?.places?.length||20;
-const menuCopy={
-ko:[['홈','익스테이 동대문 처음 화면'],['객실 둘러보기','객실·테이블·세면 공간 사진'],['찾아오는 길','공항과 역에서 숙소까지'],['체크인 · 체크아웃 안내','입실·퇴실 방법과 이용 안내'],['Wi-Fi','네트워크 정보와 비밀번호'],['객실 · 시설 이용','냉난방과 공용 라운지'],['세탁 안내','공용 세탁기 안내'],['쓰레기 배출','분리수거와 배출 안내'],['숙소 이용 규칙','함께 지키는 숙소 이용 규칙'],['주변 맛집','EXTAY DONGDAEMUN가 고른 주변 맛집'],['추천 근교 투어',`서울에서 만나는 추천 ${tourPlaceCount}곳`]],
-en:[['Home','Extay Dongdaemun opening screen'],['Room Gallery','Rooms, seating and vanities'],['Transportation','From the airport or station to the stay'],['Check in/out Guide','Check-in, checkout, and stay information'],['Wi-Fi','Network details and password'],['Appliance guide','Heating, cooling and the shared lounge'],['Laundry','Shared laundry information'],['Trash','Recycling and disposal guide'],['House Rules','A considerate guide for everyone'],['Restaurants','Extay Dongdaemun nearby picks'],['Nearby Tours',`${tourPlaceCount} recommended places in Seoul`]],
-ja:[['ホーム','Extay Dongdaemunの最初の画面'],['客室を見る','客室・座席・洗面スペースの写真'],['交通案内','空港・駅から宿まで'],['チェックイン・アウト案内','入退室方法と利用案内'],['Wi-Fi','ネットワーク情報とパスワード'],['設備ガイド','空調と共用ラウンジの案内'],['ランドリー','共用洗濯機の案内'],['ごみ出し','分別と排出案内'],['宿泊ルール','みんなで守る宿泊ルール'],['周辺グルメ','Extay Dongdaemunおすすめの周辺グルメ'],['近郊おすすめツアー',`ソウルのおすすめ${tourPlaceCount}選`]],
-zh:[['首页','Extay Dongdaemun初始画面'],['客房浏览','客房、桌椅及洗手台照片'],['交通指南','从机场或车站前往住宿'],['入住·退房指南','入住、退房与使用说明'],['Wi-Fi','网络信息与密码'],['设备指南','空调及公共休息区'],['洗衣指南','公共洗衣机说明'],['垃圾处理','分类与投放说明'],['住宿规则','共同遵守的住宿规则'],['周边美食','Extay Dongdaemun精选周边美食'],['近郊推荐行程',`首尔${tourPlaceCount}处推荐`]], "zh-TW":[["首頁","Extay Dongdaemun初始畫面"],["客房瀏覽","客房、桌椅及洗手台照片"],["交通指南","從機場或車站前往住宿"],["入住·退房指南","入住、退房與使用說明"],["Wi-Fi","網路資訊與密碼"],["裝置指南","冷暖氣及公共休息區"],["洗衣指南","公共洗衣機說明"],["垃圾處理","分類與投放說明"],["住宿規則","共同遵守的住宿規則"],["周邊美食","Extay Dongdaemun精選周邊美食"],["近郊推薦行程",`首爾${tourPlaceCount}處推薦`]]
+const menuCopy = {
+  ko: {
+    gallery: '객실 둘러보기', transport: '찾아오는 길', checkin: '체크인·체크아웃', wifi: 'Wi-Fi',
+    facilities: '시설·세탁', appliances: '객실·시설 이용', laundry: '세탁 안내',
+    house: '이용 규칙·분리배출', rules: '숙소 이용 규칙', trash: '쓰레기 분리배출',
+    nearby: '주변 맛집·투어', restaurants: '주변 맛집', tours: '추천 근교 투어'
+  },
+  en: {
+    gallery: 'Room Gallery', transport: 'Directions', checkin: 'Check-in & Checkout', wifi: 'Wi-Fi',
+    facilities: 'Facilities & Laundry', appliances: 'Room & Facility Guide', laundry: 'Laundry',
+    house: 'House Rules & Recycling', rules: 'House Rules', trash: 'Trash & Recycling',
+    nearby: 'Dining & Tours', restaurants: 'Nearby Restaurants', tours: 'Nearby Tours'
+  },
+  ja: {
+    gallery: '客室を見る', transport: 'アクセス', checkin: 'チェックイン・アウト', wifi: 'Wi-Fi',
+    facilities: '設備・ランドリー', appliances: '客室・設備の案内', laundry: 'ランドリー',
+    house: '宿泊ルール・ごみ分別', rules: '宿泊ルール', trash: 'ごみの分別・出し方',
+    nearby: '周辺グルメ・ツアー', restaurants: '周辺グルメ', tours: '近郊おすすめツアー'
+  },
+  zh: {
+    gallery: '客房浏览', transport: '交通指南', checkin: '入住与退房', wifi: 'Wi-Fi',
+    facilities: '设施与洗衣', appliances: '客房与设施指南', laundry: '洗衣指南',
+    house: '住宿规则与垃圾分类', rules: '住宿规则', trash: '垃圾分类与投放',
+    nearby: '周边美食与游览', restaurants: '周边美食', tours: '近郊推荐行程'
+  },
+  'zh-TW': {
+    gallery: '客房瀏覽', transport: '交通指南', checkin: '入住與退房', wifi: 'Wi-Fi',
+    facilities: '設施與洗衣', appliances: '客房與設施指南', laundry: '洗衣指南',
+    house: '住宿規則與垃圾分類', rules: '住宿規則', trash: '垃圾分類與投放',
+    nearby: '周邊美食與遊覽', restaurants: '周邊美食', tours: '近郊推薦行程'
+  }
 };
 const rulesIconMarkup='<span class="rules-check-icon" aria-hidden="true"><i></i><i></i><i></i></span>';
 
@@ -64,8 +89,16 @@ function rulesEditorialMarkup(r) {
   return '<div class="rules-editorial"><ul class="rules-unordered">' +
     rules.map(rule => '<li>' + esc(rule) + '</li>').join('') + '</ul></div>';
 }
-function ensureRulesMenuItem(){if($('.menu-link[data-go="rules"]'))return;const trash=$('.menu-link[data-go="trash"]');if(!trash)return;trash.insertAdjacentHTML('afterend','<button class="menu-link" data-go="rules"><span class="menu-icon">'+rulesIconMarkup+'</span><span class="menu-copy"><strong>숙소 이용 규칙</strong><small>함께 지키는 숙소 이용 규칙</small></span><span class="menu-chevron"><span class="mi">chevron_right</span></span></button>')}
-function renderMenu(){ensureRulesMenuItem();const items=menuCopy[lang]||menuCopy.ko;document.querySelectorAll('.menu-link:not(#menuBooking)').forEach((el,i)=>{const item=items[i];if(!item)return;el.querySelector('.menu-copy strong').textContent=item[0];el.querySelector('.menu-copy small').textContent=item[1]});document.querySelectorAll('.home-language-option').forEach(el=>el.setAttribute('aria-checked',String(el.dataset.language===lang)))}
+function renderMenu() {
+  const labels = menuCopy[lang] || menuCopy.ko;
+  $$('.menu-nav :is([data-go]:not(#menuBooking), [data-menu-group])').forEach(item => {
+    const label = $('strong', item) || item;
+    label.textContent = labels[item.dataset.go || item.dataset.menuGroup];
+  });
+  $$('.home-language-option').forEach(option => {
+    option.setAttribute('aria-checked', String(option.dataset.language === lang));
+  });
+}
 const c=()=>copy[lang]||copy.ko;
 function steps(items){return '<ol class="steps">'+t(items).map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol>'}
 function imageFigure(src,alt){return src?'<figure class="figure"><button class="image-zoom" type="button" data-fullscreen-image="'+src+'" data-fullscreen-title="'+esc(alt)+'"><img src="'+src+'" alt="'+esc(alt)+'" loading="lazy"></button></figure>':''}
@@ -146,7 +179,6 @@ function renderBookingLinks() {
   $$('a[data-go="booking"]').forEach(link => link.href = bookingUrl);
   $('#heroBookingLabel').textContent = labels.title;
   $('#menuBooking strong').textContent = labels.title;
-  $('#menuBooking small').textContent = platforms;
   $('#bookingTitle').textContent = labels.title;
   $('#bookingSummary').textContent = labels.summary;
   $('#bookingOptions').setAttribute('aria-label', platforms);
@@ -251,7 +283,7 @@ function playBrandIntro() {
     intro.remove();
     return;
   }
-  const seenKey = 'extay-dongdaemun-brand-intro-v3';
+  const seenKey = 'extay-dongdaemun-brand-intro-v4';
   try {
     if (sessionStorage.getItem(seenKey) === '1') {
       intro.remove();
@@ -274,7 +306,7 @@ function playBrandIntro() {
     if (event.target === intro && event.propertyName === 'opacity') finish();
   }
 
-  const fallback = setTimeout(finish, 2500);
+  const fallback = setTimeout(finish, 3500);
   image.addEventListener('animationend', startExit, { once: true });
   intro.addEventListener('transitionend', onFadeEnd);
   intro.hidden = false;
@@ -353,7 +385,7 @@ ja:{scope:'Extay Dongdaemunの宿泊案内についてお答えします。',sug
 zh:{scope:'为您解答 Extay Dongdaemun 住宿相关问题。',suggestions:['几点可以入住？','Wi-Fi密码是什么？','从东大门站怎么走？'],copied:'已复制',menu:'菜单',close:'关闭菜单',language:'选择语言'},
 'zh-TW':{scope:'為您解答 Extay Dongdaemun 住宿相關問題。',suggestions:['幾點可以入住？','Wi-Fi密碼是什麼？','從東大門站怎麼走？'],copied:'已複製',menu:'選單',close:'關閉選單',language:'選擇語言'}
 }[lang];
-$('.chat-head p').textContent=ui.scope;$$('.suggestion').forEach((button,index)=>button.textContent=ui.suggestions[index]);$('#toast').textContent=ui.copied;$('#menuTop').setAttribute('aria-label',ui.menu);$('#closeMenu').setAttribute('aria-label',ui.close);$('#homeLangToggle').setAttribute('aria-label',ui.language);
+$('.chat-head p').textContent=ui.scope;$$('.suggestion').forEach((button,index)=>button.textContent=ui.suggestions[index]);$('#toast').textContent=ui.copied;$('#menuTop').setAttribute('aria-label',ui.menu);$('#menuPanel').setAttribute('aria-label',ui.menu);$('#closeMenu').setAttribute('aria-label',ui.close);$('#homeLangToggle').setAttribute('aria-label',ui.language);
 }
 function renderAll(){renderChatLauncher();renderChatLabels();document.documentElement.lang=lang;$('#homeLangText').textContent=langCode[lang];renderMenu();renderHome();$('#conciergeGreeting').textContent=c().greeting;renderStayStory();renderCheckin();renderRulesPage();renderBookingLinks();renderTransport();renderDeparture();renderRestaurants();renderWifi();renderGuides();renderGallery();renderGuidebook();$('.chat-log .msg.bot').textContent=c().hello;$('.chat-note').textContent=c().note;$('#chatInput').placeholder=c().question;}
 function show(name, push = true) {
@@ -377,8 +409,11 @@ function show(name, push = true) {
 }
 
 function openMenu() {
-  $('#menuPanel').inert = false;
-  $('#menuPanel').classList.add('open');
+  const panel = $('#menuPanel');
+  $$('.menu-group[open]', panel).forEach(group => { group.open = false; });
+  panel.scrollTop = 0;
+  panel.inert = false;
+  panel.classList.add('open');
   $('#menuBackdrop').classList.add('open');
   $('#menuTop').setAttribute('aria-expanded', 'true');
   $('#closeMenu').focus();
