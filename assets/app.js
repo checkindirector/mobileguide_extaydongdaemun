@@ -283,7 +283,7 @@ function playBrandIntro() {
     intro.remove();
     return;
   }
-  const seenKey = 'extay-dongdaemun-brand-intro-v6';
+  const seenKey = 'extay-dongdaemun-brand-intro-v7';
   try {
     if (sessionStorage.getItem(seenKey) === '1') {
       intro.remove();
@@ -297,8 +297,8 @@ function playBrandIntro() {
   intro.classList.add('is-running');
   setTimeout(() => {
     intro.classList.add('is-leaving');
-    setTimeout(() => intro.remove(), 1380);
-  }, 1800);
+    setTimeout(() => intro.remove(), 1440);
+  }, 2000);
 }
 
 function clearHeroSlideClasses(){document.body.classList.remove('hero-slide-2','hero-slide-3','hero-slide-4','hero-slide-5');}
