@@ -23,18 +23,22 @@
   const courses = [
     {
       name: { ko:'흥인지문과 동대문의 밤', en:'Heunginjimun and Dongdaemun at night', ja:'興仁之門と東大門の夜', zh:'兴仁之门与东大门夜景', 'zh-TW':'興仁之門與東大門夜景' },
+      walks: ['8–12', '5–8', '3–5'],
       stops: ['heunginjimun', 'ddp', 'doota-mall', 'cheonggyecheon'],
     },
     {
       name: { ko:'한양도성에서 대학로까지', en:'City walls to Daehangno', ja:'漢陽都城から大学路へ', zh:'从汉阳都城到大学路', 'zh-TW':'從漢陽都城到大學路' },
+      walks: ['15–20', '8–12', '10–15'],
       stops: ['wall-museum', 'naksan', 'ihwa', 'daehangno'],
     },
     {
       name: { ko:'동묘와 시장 골목', en:'Dongmyo and market alleys', ja:'東廟と市場の路地', zh:'东庙与市场小巷', 'zh-TW':'東廟與市場巷弄' },
+      walks: ['8–12', '12–18', '10–15'],
       stops: ['dongmyo', 'toy-market', 'shopping-complex', 'gwangjang'],
     },
     {
       name: { ko:'궁궐과 한옥 골목', en:'Palaces and hanok lanes', ja:'宮殿と韓屋の路地', zh:'宫殿与韩屋小巷', 'zh-TW':'宮殿與韓屋巷弄' },
+      walks: ['8–12', '5–10', '8–12'],
       stops: ['changdeokgung', 'seosulla', 'ikseon', 'insadong'],
     },
   ];
@@ -107,6 +111,7 @@
       <h3 id="tourCourseTitle">${esc(choose)}</h3>
       <div class="tour-course-options">${courses.map((course, index) =>
         `<button type="button" data-course="${index}" aria-pressed="${index === selectedCourse}" aria-controls="tourCourseStops">
+          <img loading="lazy" src="${esc(placesById.get(course.stops[0]).image)}" alt="">
           <small>COURSE ${String(index + 1).padStart(2, '0')}</small><strong>${esc(t(course.name))}</strong>
         </button>`
       ).join('')}</div>
@@ -118,11 +123,38 @@
     $$('[data-course]', root).forEach(button => {
       button.setAttribute('aria-pressed', String(Number(button.dataset.course) === selectedCourse));
     });
-    $('#tourCourseStops', root).innerHTML = courses[selectedCourse].stops.map(id => {
-      const place = placesById.get(id);
-      return `<li><a href="${esc(place.google)}" target="_blank" rel="noopener">
-        <span>${esc(t(place.name))}</span><span class="mi" aria-hidden="true">open_in_new</span>
-      </a></li>`;
+    const course = courses[selectedCourse];
+    const [fromStay, walk, minutes, route, map] = {
+      ko: ['숙소 출발', '도보 약 ', '분', '길찾기', '지도'],
+      en: ['From the stay', 'Walk ≈ ', ' min', 'Directions', 'Map'],
+      ja: ['宿から', '徒歩約', '分', '経路', '地図'],
+      zh: ['从住宿出发', '步行约', '分钟', '路线', '地图'],
+      'zh-TW': ['從住宿出發', '步行約', '分鐘', '路線', '地圖'],
+    }[lang()];
+    const stops = course.stops.map(id => placesById.get(id));
+    const queryFor = place => place.id === 'cheonggyecheon' ? '청계천 오간수교' :
+      new URL(place.google).searchParams.get('query');
+    $('#tourCourseStops', root).innerHTML = stops.map((place, i) => {
+      const previous = stops[i - 1];
+      const start = previous ? t(previous.name) : fromStay;
+      const travel = previous ? walk + course.walks[i - 1] + minutes : t(place.travel);
+      const params = new URLSearchParams({
+        api: '1',
+        origin: previous ? queryFor(previous) : '서울 종로구 종로 294',
+        destination: queryFor(place),
+        travelmode: place.id === 'changdeokgung' ? 'transit' : 'walking',
+      });
+      return `<li>
+        <div class="leg-info"><span>${esc(start)} →</span> <strong>${esc(travel)}</strong></div>
+        <div class="leg-place"><img loading="lazy" src="${esc(place.image)}" alt="">
+          <div><strong>${esc(t(place.name))}</strong>
+            <div class="leg-links">
+              <a href="https://www.google.com/maps/dir/?${esc(params.toString())}" target="_blank" rel="noopener">${route} ↗</a>
+              <a href="${esc(place.google)}" target="_blank" rel="noopener">${map} ↗</a>
+            </div>
+          </div>
+        </div>
+      </li>`;
     }).join('');
   }
 

@@ -13,13 +13,13 @@ Object.assign(window.EXTAY_DONGDAEMUN_DATA.pages, {
       "en": "We are on the 4th floor of Sunil Building, about 30 seconds from Dongdaemun Station Exit 6.",
       "ja": "東大門駅6番出口から徒歩約30秒、ソニルビル4階です。",
       "zh": "从东大门站6号出口步行约30秒，位于Sunil大厦4层。",
-      "zh-TW": "從東大門站6號出口步行約30秒，位於Sunil大廈5層。"
+      "zh-TW": "從東大門站6號出口步行約30秒，位於Sunil大廈4樓。"
     },
     "destination": {
       "name": {
         "ko": "익스테이 동대문",
         "en": "Extay Dongdaemun",
-        "ja": "アナザーハウス",
+        "ja": "エクステイ東大門",
         "zh": "Extay Dongdaemun",
         "zh-TW": "Extay Dongdaemun"
       },
@@ -42,7 +42,7 @@ Object.assign(window.EXTAY_DONGDAEMUN_DATA.pages, {
         "en": "About 30 sec on foot · Elevator to 4F",
         "ja": "徒歩約30秒 · エレベーターで4階",
         "zh": "步行约30秒 · 乘电梯至4层",
-        "zh-TW": "步行約30秒 · 乘電梯至5層"
+        "zh-TW": "步行約30秒 · 乘電梯至4樓"
       }
     },
     "sections": [
@@ -222,7 +222,7 @@ Object.assign(window.EXTAY_DONGDAEMUN_DATA.pages, {
                   "en": "Enter Sunil Building by the exit and take the elevator to 4F.",
                   "ja": "出口前のソニルビルに入り、4階へ上がります。",
                   "zh": "进入出口前的Sunil大厦，乘电梯到4层。",
-                  "zh-TW": "進入出口前的Sunil大廈，乘電梯到5層。"
+                  "zh-TW": "進入出口前的Sunil大廈，乘電梯到4樓。"
                 }
               }
             ]
@@ -355,7 +355,7 @@ Object.assign(window.EXTAY_DONGDAEMUN_DATA.pages, {
                   "en": "Check your live stop, then continue to Sunil Building 4F.",
                   "ja": "当日の降車停留所を確認し、ソニルビル4階へ移動します。",
                   "zh": "确认实时下车站后前往Sunil大厦4层。",
-                  "zh-TW": "確認即時下車站後前往Sunil大廈5層。"
+                  "zh-TW": "確認即時下車站後前往Sunil大廈4樓。"
                 }
               }
             ]
@@ -640,14 +640,14 @@ Object.assign(window.EXTAY_DONGDAEMUN_DATA.pages, {
                   "en": "Sunil Building 4F",
                   "ja": "ソニルビル4階",
                   "zh": "Sunil大厦4层",
-                  "zh-TW": "Sunil大廈5層"
+                  "zh-TW": "Sunil大廈4樓"
                 },
                 "body": {
                   "ko": "6번 출구 앞 건물, 엘리베이터로 4층입니다.",
                   "en": "The building is by Exit 6; take the elevator to 4F.",
                   "ja": "6番出口前の建物、エレベーターで4階です。",
                   "zh": "大厦在6号出口前，乘电梯到4层。",
-                  "zh-TW": "大廈在6號出口前，乘電梯到5層。"
+                  "zh-TW": "大廈在6號出口前，乘電梯到4樓。"
                 }
               }
             ]
@@ -780,7 +780,7 @@ Object.assign(window.EXTAY_DONGDAEMUN_DATA.pages, {
                   "en": "Go to Sunil Building 4F by the exit.",
                   "ja": "出口前のソニルビル4階へ上がります。",
                   "zh": "前往出口前Sunil大厦4层。",
-                  "zh-TW": "前往出口前Sunil大廈5層。"
+                  "zh-TW": "前往出口前Sunil大廈4樓。"
                 }
               }
             ]
@@ -1235,18 +1235,12 @@ Object.assign(window.EXTAY_DONGDAEMUN_DATA.pages, {
     { title: L('엘리베이터로 4층', 'Take the elevator to 4F', 'エレベーターで4階へ', '乘电梯到4楼', '搭電梯到4樓'), body: topStep },
   ];
   const [incheon, gimpo] = transport.sections;
-  incheon.routes[0].links = [normal('100'), direct];
+  incheon.routes[0].links = ['100', '110'].map((station, index) => ({
+    url: normal(station).url,
+    label: Object.fromEntries(Object.entries(normalLabel).map(([code, value]) => [code, 'T' + (index + 1) + ' · ' + value])),
+  })).concat(direct);
   incheon.routes[1].links = [bus];
   gimpo.routes[0].links = [normal('050')];
-  for (const airport of [incheon, gimpo]) {
-    for (const route of airport.routes) {
-      for (const step of route.steps) {
-        for (const lang of ['ko','en','ja','zh','zh-TW']) {
-          step.body[lang] = step.body[lang].replaceAll('2nd floor','4th floor');
-        }
-      }
-    }
-  }
   const busRoute = incheon.routes[1];
   busRoute.path = L('인천공항 → 6002번 → 동대문종합시장·종로6가', 'Incheon Airport → Bus 6002 → Dongdaemun Shopping Complex / Jongno 6-ga', '仁川空港 → 6002番 → 東大門総合市場・鍾路6街', '仁川机场 → 6002路 → 东大门综合市场・钟路6街', '仁川機場 → 6002 路 → 東大門綜合市場・鐘路6街');
   busRoute.steps[1].body = L('서울 방면 동대문종합시장·종로6가 정류장에서 내리세요. 출발 전 공식 노선 안내를 확인하세요.', 'Get off at Dongdaemun Shopping Complex / Jongno 6-ga on the Seoul-bound route. Check the official route before departure.', 'ソウル方面の東大門総合市場・鍾路6街で下車。出発前に公式ルートをご確認ください。', '在首尔方向的东大门综合市场・钟路6街站下车。出发前请查看官方线路。', '在首爾方向的東大門綜合市場・鐘路6街站下車。出發前請查閱官方路線。');
@@ -1266,7 +1260,82 @@ Object.assign(window.EXTAY_DONGDAEMUN_DATA.pages, {
     ],
   };
 
+  const [icn, gmp] = D.pages.departure.groups;
+  const metroMap = gmp.routes[0].links[0];
+  const dayBus = icn.routes[1];
+  const nightBus = icn.routes[2];
+  const taxiLabel = L('택시', 'Taxi', 'タクシー', '出租车', '計程車');
+  const fareLink = {url:'https://english.seoul.go.kr/policy/transportation/modes-of-transport/taxi/', label:L('택시 요금 안내', 'Taxi fares', 'タクシー料金', '出租车费率', '計程車費率')};
+  const taxiStep = L('선일빌딩 앞에서 택시에 타고 기사님께 항공편의 출발 터미널을 보여 주세요.', 'Take a taxi outside Sunil Building and show the driver your departure terminal.', 'ビル前から乗車し、出発ターミナルを運転手に見せてください。', '在大厦前乘车，向司机出示出发航站楼。', '在大樓前乘車，向司機出示出發航廈。');
+  const taxi = () => ({mode:'taxi', title:taxiLabel, text:taxiStep, links:[fareLink]});
+  icn.routes.push(taxi());
+  gmp.routes.unshift({
+    title: '4 → AREX',
+    text: L('동대문역에서 4호선으로 서울역까지 이동하세요. 공항철도 일반열차로 갈아타고 김포공항역에서 내리세요.', 'Take Line 4 to Seoul Station. Transfer to an AREX all-stop train and get off at Gimpo Airport.', '4号線でソウル駅へ。空港鉄道の一般列車に乗り換え、金浦空港駅で下車します。', '乘4号线至首尔站，换乘机场铁路普通列车至金浦机场站。', '搭4號線到首爾站，轉乘機場鐵路普通列車至金浦機場站。'),
+    links:[normal('010')],
+  });
+  gmp.routes.push(taxi());
+  gimpo.routes[1].links = [metroMap];
+  const railFare = L('일반 약 ₩5,000–6,000', 'All-stop ≈ ₩5,000–6,000', '一般 約₩5,000–6,000', '普通车约₩5,000–6,000', '普通車約₩5,000–6,000');
+  const metroFare = '≈ ₩1,850–2,050';
+  const compare = (inbound, outbound, fare) => {
+    inbound.fare = fare;
+    outbound.fare = fare;
+    outbound.tags = inbound.tags;
+    outbound.badge = inbound.badge;
+  };
+  compare(incheon.routes[0], icn.routes[0], railFare);
+  compare(gimpo.routes[0], gmp.routes[0], metroFare);
+  compare(gimpo.routes[1], gmp.routes[1], metroFare);
+  compare(incheon.routes[2], icn.routes[3], '≈ ₩60,000–90,000');
+  compare(gimpo.routes[2], gmp.routes[2], '≈ ₩25,000–40,000');
+  for (const airport of transport.sections) {
+    airport.routes[2].mode = 'taxi';
+    airport.routes[2].links = [fareLink];
+    airport.routes[0].links.push(metroMap);
+  }
+  for (const group of [icn,gmp]) group.routes[0].links.push(metroMap);
+  busRoute.fare = '₩17,000';
+  dayBus.fare = nightBus.fare = '₩18,000';
+  dayBus.badge = busRoute.badge;
+  nightBus.badge = L('심야', 'Overnight', '深夜', '夜间', '深夜');
+  dayBus.minutes = '90–120';
+  nightBus.minutes = '70–100';
+  dayBus.stop = '동대문역 JW 메리어트 동대문 스퀘어 서울';
+  nightBus.stop = '동대문디자인플라자 DDP';
+  dayBus.title = 'K Limousine 6702';
+  nightBus.title = 'K Limousine N6701';
+  icn.routes[0].title = '4 → AREX';
+  transport.airportNotes = {
+    estimates: L('성인 1명 기준 예상 시간·요금입니다. 택시는 차량당 예상 요금이며 정체, 통행료, 심야 할증에 따라 달라집니다.', 'Estimated time and adult fares. Taxi estimates are per car and vary with traffic, tolls and night surcharges.', '時間と大人1名の料金は目安です。タクシーは1台あたりで、渋滞・通行料・深夜割増により変動します。', '时间和成人票价为估算值。出租车按车计价，受路况、通行费和夜间附加费影响。', '時間和成人票價為估算值。計程車按車計費，依路況、通行費與深夜加成而異。'),
+    route: L('경로 보기','Directions','経路を見る','查看路线','查看路線'),
+    stop: L('승차 위치','Boarding point','乗り場','上车地点','上車地點'),
+    terminal: L('출발 터미널을 확인하고 하차하세요.', 'Get off at your departure terminal.', '利用するターミナルで降ります。', '请在出发航站楼下车。', '請在出發航廈下車。'),
+    minutes: L('분',' min','分','分钟','分鐘'),
+    express: L('직통열차는 서울역과 인천공항 사이만 운행합니다. 직통열차 요금은 별도이며 4호선은 교통카드를 이용하세요.', 'The express runs only between Seoul Station and Incheon Airport. Buy a separate express ticket and use a transit card on Line 4.', '直通列車はソウル駅と仁川空港のみを結びます。直通券を別途購入し、4号線は交通カードをご利用ください。', '直达列车仅往返首尔站和仁川机场，须单独购票。4号线请使用交通卡。', '直達列車僅往返首爾站與仁川機場，須另外購票。4號線請使用交通卡。'),
+  };
+
   const nearby = D.pages.nearby;
+  nearby.details = L('주소 · 영업정보', 'Address & hours', '住所・営業時間', '地址及营业时间', '地址與營業時間');
+  nearby.hoursNote = L('휴무와 영업시간은 방문 전 지도에서 확인해 주세요.', 'Check the map for current hours and closures.', '訪問前に地図で最新の営業時間・休業日をご確認ください。', '到访前请在地图上确认营业和休息时间。', '前往前請在地圖上確認營業時間及公休日。');
+  nearby.info = {
+    kyochon: {
+      address: '서울 종로구 종로 294, 2층',
+      hours: L('24시간 영업', 'Open 24 hours', '24時間営業', '24小时营业', '24小時營業'),
+      source: 'https://www.kyochon.com/shop/domestic_sch.asp?shop_id=508',
+    },
+    jinokhwa: {
+      address: '서울 종로구 종로40가길 18',
+      hours: L('10:30–다음 날 01:00 · 마지막 주문 23:30', '10:30–01:00 next day · Last order 23:30', '10:30–翌1:00・ラストオーダー23:30', '10:30–次日01:00 · 最后点餐23:30', '10:30–翌日01:00 · 最後點餐23:30'),
+      source: 'https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid=b7010924-3d20-4daa-a1e4-9175b77ab1d9',
+    },
+    buchon: {
+      address: '서울 종로구 종로 200-12',
+      hours: L('10:00–21:30 · 평일 휴식 16:00–17:00', '10:00–21:30 · Weekday break 16:00–17:00', '10:00–21:30・平日休憩16:00–17:00', '10:00–21:30 · 工作日休息16:00–17:00', '10:00–21:30 · 平日休息16:00–17:00'),
+      source: 'https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=192945',
+    },
+  };
+  nearby.summary = L('숙소와 같은 건물의 치킨집부터 닭한마리 골목과 광장시장까지, 걸어서 갈 수 있는 세 곳입니다.', 'Three walkable stops for fried chicken, dakhanmari and Gwangjang Market’s beef tartare.', '同じビルのチキン店からタッカンマリ横丁、広蔵市場まで、徒歩で行ける3軒です。', '步行可到的三家店，从同楼的炸鸡店到一只鸡胡同和广藏市场。', '步行可達的三家店，從同棟的炸雞店到一隻雞胡同和廣藏市場。');
   nearby.hostTitle = L('익스테이 동대문 추천', 'Extay Dongdaemun’s pick', 'エクステイ東大門のおすすめ', 'Extay 东大门推荐', 'Extay 東大門推薦');
   const kyochon = nearby.places.find(place => place.id === 'kyochon');
   kyochon.naver = 'https://map.naver.com/p/entry/place/11801976';
@@ -1278,6 +1347,7 @@ Object.assign(window.EXTAY_DONGDAEMUN_DATA.pages, {
 
   const tours = window.EXTAY_DONGDAEMUN_TOURS;
   if (tours) {
+    tours.summary = L('동대문에서 출발하는 서울 여행 코스 4개와 주변 명소 21곳을 소개합니다.', 'Explore four routes from Dongdaemun and 21 places around Seoul.', '東大門から出発する4つのコースとソウルの名所21か所をご紹介します。', '从东大门出发，探索4条路线和首尔的21个景点。', '從東大門出發，探索4條路線和首爾的21個景點。');
     const gate = tours.places.find(place => place.id === 'heunginjimun');
     const index = tours.places.indexOf(gate);
     tours.places.splice(index, 1);

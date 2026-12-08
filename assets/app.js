@@ -3,6 +3,13 @@
 const D = window.EXTAY_DONGDAEMUN_DATA;
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+const devicePages = ['climate', 'tv', 'lounge'];
+for (const id of devicePages) {
+  const page = document.createElement('section');
+  page.className = 'screen guide-detail-screen device-detail';
+  page.dataset.screen = id;
+  $('main').append(page);
+}
 const screens = new Map($$('.screen[data-screen]').map(screen => [screen.dataset.screen, screen]));
 const langCode = { ko:'KR', en:'EN', ja:'JP', zh:'CN', 'zh-TW':'TW' };
 const languageKey = 'extay-dongdaemun-lang';
@@ -40,7 +47,7 @@ retireLegacySiteCache();
 let revealObserver=null,motionMutationObserver=null,pageTransitionTimer=0,parallaxTick=false,heroAutoTimer=0,heroSlideIndex=0,heroAutoComplete=false,heroSwipeStartX=null;
 const heroAutoDelay=2400;
 const heroSlideCount = $$('.hero-slide-bar').length;
-const motionSelector='.hotel-section,.stay-story,.previous-gallery-preview,.concierge-hub,.quick-tile,.essential-item,.getting-card,.airport-access-card,.nearby-card,.stay-info-link,.checkin-hero,.checkin-text-section,.checkin-accordion,.checkin-guide-card,.rules-screen,.transport-hero,.transport-card,.station-walk-step,.wifi-hero,.wifi-card,.guidebook-hero,.guidebook-viewer,.gallery-head,.gallery-magazine-card,.restaurants-hero,.tours-hero,.restaurants-controls,.restaurant-host-pick,.restaurant-summary,.restaurant-card,.tour-card,.guide-detail-hero,.device,.contact-card,.menu-link';
+const motionSelector='.hotel-section,.stay-story,.previous-gallery-preview,.concierge-hub,.quick-tile,.essential-item,.getting-card,.airport-access-card,.nearby-card,.stay-info-link,.checkin-hero,.checkin-text-section,.checkin-accordion,.checkin-guide-card,.rules-screen,.transport-hero,.transport-card,.station-walk-step,.wifi-hero,.wifi-card,.guidebook-hero,.gallery-head,.gallery-magazine-card,.restaurants-hero,.tours-hero,.restaurants-controls,.restaurant-host-pick,.restaurant-summary,.restaurant-card,.tour-card,.guide-detail-hero,.device,.contact-card,.menu-panel .menu-link';
 const mediaSelector='.previous-gallery-mosaic button,.nearby-card-media,.tour-photo-cover,.restaurant-photo,.station-walk-step .image-zoom,.figure .image-zoom,.device-guide-visual,.gallery-magazine-card';
 const carouselSelector='.device-guide-carousel';
 const staggerGroups=['.quick-access-grid','.essentials-grid','.previous-gallery-mosaic','.nearby-list','.stay-info-links','.checkin-stack','.transport-stack','.wifi-stack','.restaurants-list','.device-card-stack','.guidebook-index','.station-walk-guide','.menu-panel'];
@@ -53,11 +60,11 @@ zh:{ask:'需要什么帮助？',greeting:'立即为您找到所需信息。',pla
 const menuEntries = [
   ['home', 'home'],
   ['gallery', 'photo_library'],
-  ['airport-transfers', 'flight'],
+  ['airport-transfers', 'flight_land'],
   ['transport', 'map'],
   ['checkin', 'login'],
   ['wifi', 'wifi'],
-  ['appliances', 'devices'],
+  ['appliances', 'tv'],
   ['facilities', 'room_service'],
   ['rules', 'checklist'],
   ['restaurants', 'restaurant'],
@@ -153,7 +160,29 @@ function menuIcon(name, className) {
   return '<span class="' + className + ' mi" aria-hidden="true">' + name + '</span>';
 }
 
+const quickTabs = [
+  ['home', 'home'], ['gallery', 'photo_library'], ['guidebook', 'menu_book'],
+  ['restaurants', 'map'], ['booking', 'event_available']
+];
+
+function renderQuickLinks() {
+  const nav = $('.bottom');
+  const labels = t(D.navigation.tabs);
+  nav.setAttribute('aria-label', t(D.navigation.label));
+  nav.innerHTML = quickTabs.map(([name, icon], i) =>
+    screenLink(name, menuIcon(icon, '') + '<span>' + esc(labels[i]) + '</span>', 'tab')
+  ).join('');
+  $$('.local-tabs').forEach(tabs => {
+    tabs.setAttribute('aria-label', labels[3]);
+    const active = tabs.closest('[data-screen]').dataset.screen;
+    tabs.innerHTML = ['restaurants', 'tours'].map((name, i) =>
+      screenLink(name, esc(menuText().entries[9 + i][0]), '', name === active ? ' aria-current="page"' : '')
+    ).join('');
+  });
+}
+
 function renderMenu() {
+  renderQuickLinks();
   const labels = menuText();
   $('#menuTitle').textContent = labels.menu[0];
   $('#menuTop').setAttribute('aria-label', labels.menu[0]);
@@ -179,13 +208,24 @@ function renderActiveNavigation(name) {
     'airport-departure': labels.travel[3],
     laundry: labels.facilities[3],
     trash: labels.facilities[2],
-    booking: labels.booking
+    booking: labels.booking,
+    guidebook: t(D.navigation.tabs)[2],
+    climate: t(D.pages.appliances.devices[0].name),
+    tv: t(D.pages.appliances.tv.name),
+    lounge: t(D.pages.appliances.devices[1].name)
   }[name];
   document.title = name !== 'home' && title
     ? title + ' | ' + (lang === 'ko' ? '익스테이 동대문' : 'EXTAY Dongdaemun')
     : homeTitle;
   const menuDestination = airportPages.includes(name) ? airportPages[0] :
-    facilityPages.includes(name) ? facilityPages[0] : name;
+    facilityPages.includes(name) ? facilityPages[0] :
+    devicePages.includes(name) ? 'appliances' : name;
+  const tab = name === 'tours' ? 'restaurants' :
+    quickTabs.some(([id]) => id === name) ? name : 'guidebook';
+  $$('.bottom .tab').forEach(link => {
+    if (link.dataset.go === tab) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
+  });
   $$('.menu-link', menuPanel).forEach(link => {
     if (link.dataset.go === menuDestination) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');
@@ -202,9 +242,9 @@ function renderAirportChoice() {
     menuIcon(icon, 'airport-icon') + '<span class="airport-copy"><b>' + esc(title) + '</b><span>' +
     esc(subtitle) + '</span></span>' + menuIcon('chevron_right', 'airport-chevron'), 'travel-choice');
   $('#airportChoiceContent').innerHTML = choice('airport', 'flight_land', arrive, arriveDirection) +
-    choice('airport-departure', 'flight_takeoff', depart, departDirection);
+    choice('airport-departure', 'flight_land', depart, departDirection);
   $('.transport-departure strong').textContent = menuText().entries[2][0];
-  return screenLink('airport-transfers', menuIcon('arrow_back', '') + esc(back), 'travel-back');
+  return screenLink('airport-transfers', menuIcon('arrow_forward', 'back-icon') + esc(back), 'travel-back');
 }
 
 function renderFacilities() {
@@ -220,7 +260,7 @@ function renderFacilities() {
   $('#facilitiesTitle').textContent = menuText().entries[7][0];
   const lounge = D.pages.appliances.devices[1];
   $('#facilitiesContent').innerHTML = '<article class="device"><div class="device-header"><span class="circle">' +
-    menuIcon('king_bed', '') + '</span><h3>' + esc(title) + '</h3></div><div class="device-body"><p>' + esc(details) +
+    menuIcon('hotel_class', '') + '</span><h3>' + esc(title) + '</h3></div><div class="device-body"><p>' + esc(details) +
     '</p></div></article>' + deviceCard(lounge, 'guestbox') +
     screenLink('rules', esc(menuText().entries[8][0]) + menuIcon('chevron_right', ''), 'travel-back');
 }
@@ -254,7 +294,21 @@ $('#homeNearby').innerHTML = picks.map(place =>
   esc(t(place.walk)) + '</span><strong>' + esc(t(place.name)) + '</strong><p>' +
   esc(t(place.text)) + '</p><span class="mi">arrow_forward</span></span></button>'
 ).join('');
-$$('.bottom .tab span:last-child').forEach((e,i)=>e.textContent=x.tabs[i]);}
+renderFaq();
+}
+
+function renderFaq() {
+  $('#faqHeading').textContent = t(D.faqTitle);
+  $('#faqList').innerHTML = D.faqs.map(([question, answer, name]) => {
+    const index = menuEntries.findIndex(([id]) => id === name);
+    const label = name === 'booking' ? menuText().booking : menuText().entries[index][0];
+    return `<details class="faq-item">
+      <summary>${esc(t(question))}${menuIcon('expand_more', '')}</summary>
+      <p>${esc(t(answer))}</p>
+      ${screenLink(name, esc(label) + menuIcon('chevron_right', ''))}
+    </details>`;
+  }).join('');
+}
 
 const bookingCopy = {
   ko: { title:'예약하기', summary:'예약 플랫폼을 선택하세요.', open:'예약 페이지 열기' },
@@ -294,8 +348,7 @@ function updateGuideUrl(name, replace = false) {
 }
 
 function renderStayStory(){const a=D.about;if(!a)return;const kicker=$('#stayStoryKicker'),title=$('#stayStoryTitle'),body=$('#stayStoryBody'),facts=$('#stayStoryFacts'),labels=['ROOMS','SHOWER','LOCATION'];if(kicker)kicker.textContent=a.kicker;if(title)title.textContent=a.title;if(body)body.textContent=t(a.body);if(facts)facts.innerHTML=(a.facts||[]).map((fact,i)=>'<div class="stay-story-fact"><small>'+labels[i]+'</small><span>'+esc(t(fact))+'</span></div>').join('')}
-function renderRulesPage(){const r=D.pages.rules,content=$('#rulesContent'),checkin=$('#checkinContent');if(!r||!content)return;$('.rules-hero .page-title').textContent=t(r.title);content.innerHTML='<article class="checkin-guide-card"><div class="checkin-card-header"><span class="checkin-card-icon">'+rulesIconMarkup+'</span><span class="airport-copy"><small>HOUSE RULES</small><b>'+esc(t(r.title))+'</b></span></div><div class="checkin-card-body"><p class="rules-editorial-intro">'+esc(t(r.summary))+'</p>'+rulesEditorialMarkup(r)+'</div></article>';if(!checkin)return;const checkinCards=$$('.checkin-guide-card',checkin),legacyRules=checkinCards.find(card=>card.querySelector('.airport-copy small')?.textContent==='HOUSE GUIDE'),departure=checkinCards.find(card=>card.querySelector('.airport-copy small')?.textContent==='DEPARTURE'),parking=$('.checkin-parking-card',checkin);legacyRules?.remove();if(departure&&parking)departure.after(parking)}
-function parkingOverviewMarkup(){const p=D.parking;if(!p)return '';return '<div class="checkin-info-row parking-overview-row"><span class="checkin-row-icon"><span class="mi">local_parking</span></span><small>'+esc(t(p.title))+'</small><div><strong>'+esc(t(p.onSite))+'</strong><p>'+esc(t(p.intro))+'</p></div></div>'}
+function renderRulesPage(){const r=D.pages.rules,content=$('#rulesContent');if(!r||!content)return;$('.rules-hero .page-title').textContent=t(r.title);content.innerHTML='<article class="checkin-guide-card"><div class="checkin-card-header"><span class="checkin-card-icon">'+rulesIconMarkup+'</span><span class="airport-copy"><small>HOUSE RULES</small><b>'+esc(t(r.title))+'</b></span></div><div class="checkin-card-body"><p class="rules-editorial-intro">'+esc(t(r.summary))+'</p>'+rulesEditorialMarkup(r)+'</div></article>';}
 function parkingGuideMarkup(){const p=D.parking;if(!p)return '';const places=(p.places||[]).map(place=>'<div class="parking-place-row"><span class="parking-place-icon"><span class="mi">local_parking</span></span><div><strong>'+esc(t(place.name))+'</strong><small>'+esc(t(place.address))+'</small><p>'+esc(t(place.note))+'</p></div></div>').join('');return '<details class="checkin-accordion checkin-compact-accordion checkin-parking-card"><summary class="airport-summary"><span class="airport-icon"><span class="mi">local_parking</span></span><span class="airport-copy"><small>'+esc(p.kicker)+'</small><b>'+esc(t(p.title))+'</b></span><span class="mi airport-chevron">expand_more</span></summary><div class="airport-card-body"><p class="parking-guide-intro"><strong>'+esc(t(p.onSite))+'</strong>'+esc(t(p.intro))+'</p><div class="parking-place-list">'+places+'</div></div></details>'}
 function renderBookingLinks() {
   const labels = bookingCopy[lang];
@@ -312,7 +365,7 @@ function renderBookingLinks() {
   const homeLogos = $('.home-support-card .platform-contact-logos');
   homeLogos.setAttribute('aria-label', platforms);
   homeLogos.innerHTML = linkMarkup;
-  const helpBody = $('#checkinContent .checkin-guide-card .checkin-card-body');
+  const helpBody = $('#stay-help .checkin-card-body');
   if (helpBody) {
     helpBody.insertAdjacentHTML('beforeend', '<div class="ota-booking-box"><p class="ota-booking-hint">' +
       esc(platforms) + '</p><nav class="ota-link-list" aria-label="' + esc(platforms) + '">' +
@@ -320,16 +373,52 @@ function renderBookingLinks() {
   }
 }
 function applianceNoticeMarkup(){const n=D.applianceNotice;if(!n)return '';return '<article class="checkin-guide-card appliance-notice-card"><div class="checkin-card-header"><span class="checkin-card-icon"><span class="mi">tv</span></span><span class="airport-copy"><small>TV · OTT</small><b>'+esc(t(n.title))+'</b></span></div><div class="checkin-card-body"><p>'+esc(t(n.body))+'</p></div></article>'}
-function renderCheckin(){const a=D.pages.checkin,o=D.pages.checkout,luggage=D.luggage;const stayType=t(D.roomsCount);const copy=({ko:{title:'입퇴실 안내',timeLabel:'이용 시간',time:'체크인 15:00 · 체크아웃 11:00',timeNote:'체크인은 오후 3시부터, 체크아웃은 오전 11시까지입니다.',address:'주소',entry:'입실 방식',entryValue:'셀프 체크인',stay:'숙소 유형',location:'위치'},en:{title:'Arrival & departure',timeLabel:'Stay hours',time:'Check-in 15:00 · Check-out 11:00',timeNote:'Check-in begins at 3:00 PM and check-out is by 11:00 AM.',address:'Address',entry:'Entry',entryValue:'Self check-in',stay:'Stay type',location:'Location'},ja:{title:'入退室案内',timeLabel:'利用時間',time:'チェックイン 15:00 · チェックアウト 11:00',timeNote:'チェックインは15時から、チェックアウトは11時までです。',address:'住所',entry:'入室方法',entryValue:'セルフチェックイン',stay:'宿泊タイプ',location:'場所'},zh:{title:'入住与退房',timeLabel:'使用时间',time:'入住 15:00 · 退房 11:00',timeNote:'15:00起可入住，请于11:00前退房。',address:'地址',entry:'入住方式',entryValue:'自助入住',stay:'住宿类型',location:'位置'}, "zh-TW":{title:"入住與退房",timeLabel:"使用時間",time:"入住 15:00 · 退房 11:00",timeNote:"15:00起可入住，請於11:00前退房。",address:"地址",entry:"入住方式",entryValue:"自助入住",stay:"住宿型別",location:"位置"}})[lang]||({title:'입퇴실 안내',timeLabel:'이용 시간',time:'체크인 15:00 · 체크아웃 11:00',timeNote:'체크인은 오후 3시부터, 체크아웃은 오전 11시까지입니다.',address:'주소',entry:'입실 방식',entryValue:'셀프 체크인',stay:'숙소 유형',location:'위치'});const card=(title,icon,kicker,body)=>'<article class="checkin-guide-card"><div class="checkin-card-header"><span class="checkin-card-icon"><span class="mi">'+icon+'</span></span><span class="airport-copy"><small>'+kicker+'</small><b>'+esc(title)+'</b></span></div><div class="checkin-card-body">'+body+'</div></article>';$('.checkin-hero h2').textContent=menuText().entries[4][0];const row=(icon,label,value,note='',className='')=>'<div class="checkin-info-row'+(className?' '+className:'')+'"><span class="checkin-row-icon"><span class="mi">'+icon+'</span></span><small>'+esc(label)+'</small><div><strong>'+esc(value)+'</strong>'+(note?'<p>'+esc(note)+'</p>':'')+'</div></div>';let html='<section class="checkin-text-section checkin-overview"><h3>'+esc(copy.title)+'</h3><div class="checkin-info-list">'+row('schedule',copy.timeLabel,copy.time,copy.timeNote)+row('location_on',copy.address,t(D.address))+row('key',copy.entry,t(D.essentials[2].label))+row('hotel_class',copy.stay,stayType)+row('near_me',copy.location,t(D.station))+(luggage?'<div class="checkin-info-row luggage-overview-row"><span class="checkin-row-icon"><span class="mi">luggage</span></span><div class="luggage-overview-copy"><small class="luggage-overview-label">'+esc(t(luggage.label))+'</small><strong>'+esc(t(luggage.value))+'</strong>'+(luggage.image?'<button class="luggage-overview-photo" type="button" data-fullscreen-image="'+esc(luggage.image)+'" data-fullscreen-title="'+esc(t(luggage.value))+'"><img src="'+esc(luggage.image)+'" alt="'+esc(t(luggage.value))+'" loading="lazy"></button>':'')+'</div></div>':'')+'</div></section>';const help=a.sections.find(s=>!s.steps),self=a.sections.find(s=>s.steps);if(help)html+=card(t(help.title),'support_agent','SUPPORT','<p>'+esc(t(help.body))+'</p>');if(self)html+=card(t(self.title),'login','SELF CHECK-IN',steps(self.steps)+imageFigure(a.doorlockImage,t(a.doorlockLabel||self.title))+(a.roomDoorlockImage?imageFigure(a.roomDoorlockImage,t(a.roomDoorlockLabel||self.title)):''));html+=card(t(o.title),'logout','DEPARTURE','<p class="page-sub">'+esc(t(o.summary))+'</p>'+o.sections.map(s=>'<h4>'+esc(t(s.title))+'</h4>'+steps(s.steps)).join(''));if(luggage)html+=card(t(luggage.label),'luggage','LUGGAGE STORAGE','<p>'+esc(t(luggage.value))+'</p>');const checkinContent=$('#checkinContent');checkinContent.innerHTML=html;const overviewList=checkinContent.querySelector('.checkin-overview .checkin-info-list');if(overviewList)overviewList.insertAdjacentHTML('beforeend',parkingOverviewMarkup());const overview=checkinContent.querySelector('.checkin-overview');if(overview)overview.insertAdjacentHTML('afterend',parkingGuideMarkup());}function renderTransport(){
-const p=D.pages.transport,back=renderAirportChoice(),sourceLabel=({ko:'공항 교통정보 보기',en:'View airport transport info',ja:'空港交通情報を見る',zh:'查看机场交通信息', "zh-TW":"檢視機場交通資訊"})[lang]||'공항 교통정보 보기';$('.transport-hero h2').textContent=menuText().entries[3][0];$('.transport-hero p:last-child').textContent=t(p.summary);
-const routeLinks = (links = []) => links.length
-  ? '<div class="route-sources">' + links.map(link =>
-    '<a class="transport-source-link" href="' + esc(link.url) + '" target="_blank" rel="noopener">' +
-    '<span class="mi">open_in_new</span>' + esc(t(link.label)) + '</a>'
-  ).join('') + '</div>' : '';
-const route=(r)=>'<article class="route-card"><div class="route-top"><h4>'+esc(t(r.title))+'</h4><span class="route-badge">'+esc(t(r.badge))+'</span></div><div class="route-meta">'+t(r.tags).map(x=>'<span>'+esc(x)+'</span>').join('')+'</div><div class="route-infographic compact"><div class="route-infographic-head"><strong>'+esc(t(r.path))+'</strong><span>'+esc(t(r.note))+'</span></div><div class="route-line-map">'+r.steps.map((s)=>'<div class="route-line-step"><span class="route-node" aria-hidden="true">'+transportIcon(s.icon)+'</span><div class="route-line-copy"><small>'+esc(t(s.label))+'</small><b>'+esc(t(s.title))+'</b><p>'+esc(t(s.body))+'</p></div></div>').join('')+'</div></div>'+routeLinks(r.links)+'</article>';
-const airport=(s)=>'<details class="transport-card airport-card"><summary class="airport-summary"><span class="airport-icon"><span class="mi">flight_land</span></span><span class="airport-copy"><b>'+esc(t(s.title))+'</b><span>'+esc(t(s.summary))+'</span></span><span class="mi airport-chevron">expand_more</span></summary><div class="airport-card-body">'+s.routes.map(route).join('')+'<a class="transport-source-link" href="'+esc(s.sourceUrl)+'" target="_blank" rel="noopener"><span class="mi">open_in_new</span><span>'+esc(sourceLabel)+'</span><span aria-hidden="true">↗</span></a></div></details>';
-const d=p.destination;
+function renderCheckin() {
+  const {checkin, checkout} = D.pages;
+  const self = checkin.sections.find(section => section.steps);
+  const help = checkin.sections.find(section => !section.steps);
+  const card = (id, title, icon, kicker, body) => `
+    <article id="${id}" class="checkin-guide-card" tabindex="-1" aria-labelledby="${id}-title">
+      <div class="checkin-card-header">
+        <span class="checkin-card-icon">${menuIcon(icon, '')}</span>
+        <span class="airport-copy"><small>${kicker}</small><b id="${id}-title">${esc(t(title))}</b></span>
+      </div>
+      <div class="checkin-card-body">${body}</div>
+    </article>`;
+  $('.checkin-hero h2').textContent = menuText().entries[4][0];
+  const shortcuts = [
+    ['stay-in', checkin.title, D.essentials[0].value],
+    ['stay-out', checkout.title, D.essentials[1].value],
+    ['stay-bags', D.luggage.label, D.navigation.storage],
+  ];
+  const jumps = shortcuts.map(([id, label, value]) =>
+    `<button type="button" aria-controls="${id}"><span>${esc(t(label))}</span><strong>${esc(t(value))}</strong>
+      ${menuIcon('keyboard_arrow_down', '')}</button>`).join('');
+  const root = $('#checkinContent');
+  root.innerHTML = '<div class="stay-jumps">' + jumps + '</div>' +
+    screenLink('transport', menuIcon('location_on', '') + '<span>' + esc(t(D.address)) + '<small>' +
+      esc(t(D.station)) + '</small></span>' + menuIcon('chevron_right', ''), 'stay-address') +
+    card('stay-in', self.title, 'login', 'SELF CHECK-IN', steps(self.steps) +
+      imageFigure(checkin.kioskImage, t(self.title))) +
+    card('stay-bags', D.luggage.label, 'luggage', 'LUGGAGE STORAGE', '<p>' + esc(t(D.luggage.value)) + '</p>') +
+    card('stay-out', checkout.title, 'logout', 'DEPARTURE', '<p class="page-sub">' + esc(t(checkout.summary)) +
+      '</p>' + checkout.sections.map(s => '<h4>' + esc(t(s.title)) + '</h4>' + steps(s.steps)).join('')) +
+    parkingGuideMarkup() + card('stay-help', help.title, 'support_agent', 'SUPPORT', '<p>' + esc(t(help.body)) + '</p>');
+  $$('.stay-jumps button', root).forEach(button => {
+    button.onclick = () => {
+      const target = document.getElementById(button.getAttribute('aria-controls'));
+      target.focus({preventScroll: true});
+      target.scrollIntoView({behavior: reduceMotion ? 'instant' : 'smooth', block: 'start'});
+    };
+  });
+}
+
+function renderTransport() {
+  const p = D.pages.transport;
+  const back = renderAirportChoice();
+  $('.transport-hero h2').textContent = menuText().entries[3][0];
+  $('.transport-hero p:last-child').textContent = t(p.summary);
+  const d=p.destination;
 const destination='<article class="transport-card transport-destination-card"><div class="destination-graphic"><div class="destination-pin"><span class="mi">location_on</span><div><small>DESTINATION</small><b>'+esc(t(d.name))+'</b></div></div><div class="destination-grid"><div class="destination-chip"><span class="mi">pin_drop</span><div><small>ADDRESS</small><b>'+esc(t(D.address))+'</b></div></div><div class="destination-chip"><span class="mi">near_me</span><div><small>LANDMARK</small><b>'+esc(t(d.landmark))+'</b></div></div><div class="destination-chip"><span class="mi">subway</span><div><small>NEAREST STATION</small><b>'+esc(t(d.station))+'</b></div></div><div class="destination-chip"><span class="mi">directions_walk</span><div><small>LAST MILE</small><b>'+esc(t(d.lastMile))+'</b></div></div></div><div class="transport-actions"><button class="hotel-btn" type="button" data-copy="'+esc(t(D.address))+'">'+esc(t(D.ui.copy))+'</button><a class="hotel-btn primary" href="'+esc(D.maps.naver)+'" target="_blank" rel="noopener">NAVER MAP ↗</a><a class="hotel-btn" href="'+esc(D.maps.google)+'" target="_blank" rel="noopener">GOOGLE MAP ↗</a></div></div></article>';
 
 const station = '<details class="transport-card airport-card transport-station-card" open>' +
@@ -340,29 +429,88 @@ const station = '<details class="transport-card airport-card transport-station-c
     '<figcaption><strong>' + esc(t(step.title)) + '</strong><p>' + esc(t(step.body)) + '</p></figcaption></figure>'
   ).join('') + '</div></div></details>';
 $('#transportContent').innerHTML = destination + station + parkingGuideMarkup();
-$('#arrivalContent').innerHTML = back + p.sections.map(airport).join('');
+  renderAirportRoutes($('#arrivalContent'), p.sections, back, false);
 }
+
+let selectedAirport = 0;
+const airportSelectors = new Map();
+
+function renderAirportRoutes(root, groups, back, departing) {
+  const notes = D.pages.transport.airportNotes;
+  const airports = D.pages.departure.groups;
+  root.innerHTML = back + '<div class="airport-tabs">' + airports.map((group, i) =>
+    `<button type="button" aria-pressed="${selectedAirport === i}">${esc(t(group.title))}</button>`
+  ).join('') + '</div><div class="route-list"></div>';
+  const tabs = $$('.airport-tabs button', root);
+  function selectAirport(index) {
+    selectedAirport = index;
+    tabs.forEach((button, i) => button.setAttribute('aria-pressed', String(index === i)));
+    const terminal = index === 0 ? '인천국제공항' : '김포국제공항';
+    const stay = '서울 종로구 종로 294';
+    const links = items => items.map(link =>
+      `<a class="transport-source-link" href="${esc(link.url)}" target="_blank" rel="noopener">
+        ${menuIcon('open_in_new', '')}${esc(t(link.label))}</a>`).join('');
+    const cards = groups[index].routes.map((route, i) => {
+      const taxi = route.mode === 'taxi';
+      const time = route.minutes ? '≈ ' + route.minutes + t(notes.minutes) : t(route.tags)[0];
+      const url = new URL('https://www.google.com/maps/dir/');
+      url.search = new URLSearchParams({
+        api: '1', origin: departing ? stay : terminal, destination: route.stop || (departing ? terminal : stay),
+        travelmode: route.stop ? 'walking' : taxi ? 'driving' : 'transit'
+      });
+      const directions = {url: url.href, label: route.stop ? notes.stop : notes.route};
+      const extra = index === 0 && i === 0 ? '<p>' + esc(t(notes.express)) + '</p>' : '';
+      const start = route.stop ? t(notes.stop) + ' · ' + route.stop : taxi ? t(D.address) : t(D.station);
+      const detail = departing
+        ? steps([start, t(route.text), t(notes.terminal)])
+        : `<div class="route-infographic compact">
+            <div class="route-infographic-head"><strong>${esc(t(route.path))}</strong><span>${esc(t(route.note))}</span></div>
+            <div class="route-line-map">${route.steps.map(step =>
+              `<div class="route-line-step"><span class="route-node" aria-hidden="true">${transportIcon(step.icon)}</span>
+                <div class="route-line-copy"><small>${esc(t(step.label))}</small><b>${esc(t(step.title))}</b><p>${esc(t(step.body))}</p></div>
+              </div>`).join('')}</div>
+          </div>`;
+      return `<details class="mode-card">
+        <summary><span><small>${esc(t(route.badge))}</small><strong>${esc(t(route.title))}</strong>
+          <span class="mode-estimates"><b>${esc(time)}</b><b>${esc(t(route.fare))}</b></span></span>
+          ${menuIcon('expand_more', '')}</summary>
+        <div class="mode-body">${detail}${extra}<div class="route-sources">${links([directions, ...route.links])}</div></div>
+      </details>`;
+    });
+    const info = D.pages.transport.sections[index];
+    $('.route-list', root).innerHTML = cards.join('') + '<p class="estimate-note">' + esc(t(notes.estimates)) +
+      '</p>' + links([{url: info.sourceUrl, label: info.sourceLabel}]);
+  }
+  airportSelectors.set(root, selectAirport);
+  tabs.forEach((button, i) => {
+    button.onclick = () => airportSelectors.forEach(select => select(i));
+  });
+  selectAirport(selectedAirport);
+}
+
 function renderDeparture() {
   const p = D.pages.departure;
   $('#departureTitle').textContent = t(p.title);
   $('#departureSummary').textContent = t(p.summary);
   $('.home-departure strong').textContent = t(p.title);
-  const back = screenLink('airport-transfers', menuIcon('arrow_back', '') + esc(menuText().travel[6]), 'travel-back');
-  $('#departureContent').innerHTML = back + p.groups.map(group =>
-    '<details class="transport-card airport-card"><summary class="airport-summary">' +
-    '<span class="airport-icon"><span class="mi">flight_takeoff</span></span><span class="airport-copy"><b>' +
-    esc(t(group.title)) + '</b></span><span class="mi airport-chevron">expand_more</span></summary>' +
-    '<div class="airport-card-body">' + group.routes.map(route =>
-      '<article class="route-card"><h4>' + esc(t(route.title)) + '</h4><p>' + esc(t(route.text)) +
-      '</p><div class="route-sources">' + route.links.map(link =>
-      '<a class="transport-source-link" target="_blank" rel="noopener" href="' + esc(link.url) + '">' +
-      '<span class="mi">open_in_new</span>' + esc(t(link.label)) + '</a>').join('') + '</div></article>'
-    ).join('') + '</div></details>'
-  ).join('');
+  const back = screenLink('airport-transfers', menuIcon('arrow_forward', 'back-icon') + esc(menuText().travel[6]), 'travel-back');
+  renderAirportRoutes($('#departureContent'), p.groups, back, true);
+}
+
+function restaurantDetails(place) {
+  const nearby = D.pages.nearby;
+  const info = nearby.info[place.id];
+  if (!info) return '';
+  return `<details class="place-details"><summary>${esc(t(nearby.details))}${menuIcon('expand_more', '')}</summary>
+    <address lang="ko">${esc(info.address)}</address>
+    <p>${esc(t(info.hours))}</p>
+    <small>${esc(t(nearby.hoursNote))}</small>
+    <a href="${esc(info.source)}" target="_blank" rel="noopener">${esc(restaurantLabels().detail)} ${menuIcon('open_in_new', '')}</a>
+  </details>`;
 }
 
 function restaurantLabels(){return({ko:{reviews:'리뷰',places:'곳',detail:'상세',empty:'검색 결과가 없습니다. 다른 키워드를 입력해 보세요.'},en:{reviews:'reviews',places:'places',detail:'Detail',empty:'No matches. Try another search.'},ja:{reviews:'口コミ',places:'店',detail:'詳細',empty:'検索結果がありません。別のキーワードをお試しください。'},zh:{reviews:'条评论',places:'家',detail:'详情',empty:'没有搜索结果，请尝试其他关键词。'}, "zh-TW":{reviews:"條評論",places:"家",detail:"詳情",empty:"沒有搜尋結果，請嘗試其他關鍵字。"}})[lang]}
-function renderRestaurantCards(){const p=D.pages.nearby,l=restaurantLabels(),q=restaurantQuery.trim().toLocaleLowerCase(lang);const places=p.places.filter(s=>{const category=restaurantCategory==='all'||(restaurantCategory==='host'?s.host:s.categories.includes(restaurantCategory));const hay=[t(s.name),t(s.category),t(s.text),...t(s.tags)].join(' ').toLocaleLowerCase(lang);return category&&(!q||hay.includes(q))});const list=$('#restaurantCards'),empty=$('#restaurantsEmpty');if(!list)return;const hostPick=$('#restaurantHostPick');if(hostPick){const showHostPick=restaurantCategory==='host';hostPick.hidden=!showHostPick;hostPick.style.display=showHostPick?'':'none'};list.innerHTML=places.map(s=>'<article class="restaurant-card '+(s.host?'is-host':'')+'"><figure class="restaurant-photo">'+placeMedia(s)+''+(s.host?'<span class="restaurant-photo-pick"><span class="mi">hotel_class</span> HOST’S PICK</span>':'')+'</figure><div class="restaurant-body"><div class="restaurant-top"><h3 class="restaurant-name">'+esc(t(s.name))+'</h3><span class="restaurant-badge">'+esc(t(s.category))+'</span></div><div class="restaurant-rating"><span>'+esc(t(s.walk))+'</span></div><p class="restaurant-note">'+esc(t(s.text))+'</p><div class="restaurant-tags">'+t(s.tags).map(tag=>'<span>'+esc(tag)+'</span>').join('')+'</div><div class="restaurant-actions"><a class="primary" href="'+esc(s.naver)+'" target="_blank" rel="noopener"><span class="mi">location_on</span>Naver</a><a href="'+esc(s.google)+'" target="_blank" rel="noopener"><span class="mi">map</span>Google</a>'+(s.detailUrl?'<a href="'+esc(s.detailUrl)+'" target="_blank" rel="noopener"><span class="mi">open_in_new</span>'+l.detail+'</a>':'')+'</div></div></article>').join('');empty.style.display=places.length?'none':'block';$('#restaurantCount').textContent=places.length;$('#restaurantCategoryLabel').textContent=t(p.categories.find(c=>c.id===restaurantCategory)?.label||p.categories[1].label)}
+function renderRestaurantCards(){const p=D.pages.nearby,l=restaurantLabels(),q=restaurantQuery.trim().toLocaleLowerCase(lang);const places=p.places.filter(s=>{const category=restaurantCategory==='all'||(restaurantCategory==='host'?s.host:s.categories.includes(restaurantCategory));const hay=[t(s.name),t(s.category),t(s.text),p.info[s.id]?.address,...t(s.tags)].join(' ').toLocaleLowerCase(lang);return category&&(!q||hay.includes(q))});const list=$('#restaurantCards'),empty=$('#restaurantsEmpty');if(!list)return;const hostPick=$('#restaurantHostPick');if(hostPick){const showHostPick=restaurantCategory==='host';hostPick.hidden=!showHostPick;hostPick.style.display=showHostPick?'':'none'};list.innerHTML=places.map(s=>'<article class="restaurant-card '+(s.host?'is-host':'')+'"><figure class="restaurant-photo">'+placeMedia(s)+''+(s.host?'<span class="restaurant-photo-pick"><span class="mi">hotel_class</span> HOST’S PICK</span>':'')+'</figure><div class="restaurant-body"><div class="restaurant-top"><h3 class="restaurant-name">'+esc(t(s.name))+'</h3><span class="restaurant-badge">'+esc(t(s.category))+'</span></div><div class="restaurant-rating"><span>'+esc(t(s.walk))+'</span></div><p class="restaurant-note">'+esc(t(s.text))+'</p><div class="restaurant-tags">'+t(s.tags).map(tag=>'<span>'+esc(tag)+'</span>').join('')+'</div>'+restaurantDetails(s)+'<div class="restaurant-actions"><a class="primary" href="'+esc(s.naver)+'" target="_blank" rel="noopener"><span class="mi">location_on</span>Naver</a><a href="'+esc(s.google)+'" target="_blank" rel="noopener"><span class="mi">map</span>Google</a>'+(s.detailUrl?'<a href="'+esc(s.detailUrl)+'" target="_blank" rel="noopener"><span class="mi">open_in_new</span>'+l.detail+'</a>':'')+'</div></div></article>').join('');empty.style.display=places.length?'none':'block';$('#restaurantCount').textContent=places.length;$('#restaurantCategoryLabel').textContent=t(p.categories.find(c=>c.id===restaurantCategory)?.label||p.categories[1].label)}
 function renderRestaurants(){const p=D.pages.nearby,l=restaurantLabels();$('.restaurants-hero .section-kicker').textContent=p.kicker;$('.restaurants-hero h2').textContent=t(p.title);$('.restaurants-hero p:last-child').textContent=t(p.summary);$('.restaurants-hero').style.backgroundImage="linear-gradient(180deg,rgba(35,26,18,.12),rgba(35,26,18,.86)),url('"+p.hero+"')";$('#restaurantsContent').innerHTML='<div class="restaurants-controls"><div class="restaurants-filter" role="tablist" aria-label="Restaurant categories">'+p.categories.map(cat=>'<button class="restaurant-chip '+(cat.id===restaurantCategory?'active':'')+'" type="button" data-restaurant-category="'+cat.id+'">'+esc(t(cat.label))+'</button>').join('')+'</div><label class="restaurant-search"><span class="mi">search</span><input id="restaurantSearch" type="search" value="'+esc(restaurantQuery)+'" placeholder="'+esc(t(p.searchPlaceholder))+'"></label></div><section class="restaurant-host-pick" id="restaurantHostPick"><div class="restaurant-host-pick-head"><span class="restaurant-host-pick-icon"><span class="mi">hotel_class</span></span><div><small>HOST’S PICK</small><strong>'+esc(t(p.hostTitle))+'</strong></div></div></section><div class="restaurant-summary"><b><span id="restaurantCount">0</span> '+l.places+'</b><span id="restaurantCategoryLabel"></span></div><div class="restaurants-list" id="restaurantCards"></div><div class="restaurants-empty" id="restaurantsEmpty">'+esc(l.empty)+'</div>';$$('[data-restaurant-category]').forEach(b=>b.onclick=()=>{restaurantCategory=b.dataset.restaurantCategory;$$('[data-restaurant-category]').forEach(x=>x.classList.toggle('active',x===b));renderRestaurantCards()});$('#restaurantSearch').oninput=e=>{restaurantQuery=e.target.value;renderRestaurantCards()};renderRestaurantCards()}
 
 function renderWifi() {
@@ -373,7 +521,7 @@ function renderWifi() {
     esc(t(wifi.networkLabel)) + '</span><strong>' + esc(wifi.network) + '</strong></div><button class="mini-btn" data-copy="' +
     esc(wifi.network) + '">' + esc(t(D.ui.copy)) + '</button></div><div class="wifi-network-card featured"><span class="mi">vpn_key</span>' +
     '<div class="wifi-access-label"><span>' + esc(t(wifi.accessLabel)) + '</span><p>' + esc(t(wifi.access)) +
-    '</p></div></div><div class="wifi-visual-grid wifi-network-tips"><div class="wifi-visual-card"><span class="mi">info</span><div><strong>' +
+    '</p></div></div><div class="wifi-visual-grid wifi-network-tips"><div class="wifi-visual-card"><span class="mi">wifi</span><div><strong>' +
     esc(t(wifi.tipLabel)) + '</strong><span>' + esc(t(wifi.tip)) + '</span></div></div></div></div></article>';
 }
 function sourceLink(d){const labels=({ko:['사용 설명서 보기','조작 도해 자료 보기'],en:['View user manual','View operation diagram'],ja:['取扱説明書を見る','操作図を見る'],zh:['查看使用说明书','查看操作图'], "zh-TW":["檢視使用說明書","檢視操作圖"]})[lang]||['사용 설명서 보기','조작 도해 자료 보기'];const links=[],manual=t(d.manualUrl),diagram=t(d.guideSourceUrl);if(manual)links.push([manual,labels[0]]);if(diagram)links.push([diagram,labels[1]]);return links.map(x=>'<a class="official-manual-link" href="'+esc(x[0])+'" target="_blank" rel="noopener"><span class="mi">menu_book</span><span>'+esc(x[1])+'</span><span aria-hidden="true">↗</span></a>').join('')}
@@ -382,8 +530,37 @@ function modelLine(d){if(!d.model)return '';const label=({ko:'모델명',en:'Mod
 function deviceIcon(key){const paths={climate:'<path d="M10 14.5V5a2 2 0 1 1 4 0v9.5a4 4 0 1 1-4 0Z"/><path d="M12 7v9"/><path d="M8 5H5M8 9H6"/>',microwave:'<rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M15 5v14M5.5 8.5h6v7h-6z"/><circle cx="18" cy="9" r="1"/><circle cx="18" cy="13" r="1"/><path d="M17 16.5h2"/>',cooktop:'<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="12" cy="11" r="5"/><circle cx="12" cy="11" r="2.5"/><path d="M7 18h10"/>',purifier:'<path d="M12 2C9 6 6 9.3 6 13a6 6 0 0 0 12 0c0-3.7-3-7-6-11Z"/><path d="M9 14.2c.7 1.2 1.7 1.8 3 1.8"/>',fridge:'<rect x="5" y="2.5" width="14" height="19" rx="2"/><path d="M5 11h14M9 6v2.5M9 14v3"/>',guestbox:'<path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="m3 7.5 9 4.5 9-4.5M12 12v9M8 5l9 4.5"/>',washer:'<rect x="3" y="2.5" width="18" height="19" rx="2"/><circle cx="12" cy="13" r="5.5"/><path d="M6 6h5M17 6h1M9 13c1 2 3 3 5 2"/>'};return '<svg class="device-icon-svg" viewBox="0 0 24 24" width="27" height="27" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+(paths[key]||paths.guestbox)+'</svg>'}
 function cautionBox(d){const value=t(d.caution);if(!value)return '';const label=({ko:'주의사항',en:'Caution',ja:'注意事項',zh:'注意事项', "zh-TW":"注意事項"})[lang]||'주의사항';return '<aside class="device-caution"><strong>'+esc(label)+'</strong><p>'+esc(value)+'</p></aside>'}
 function deviceCard(d,icon){return '<article class="device"><div class="device-header"><span class="circle">'+deviceIcon(icon)+'</span><div><h3>'+esc(t(d.name))+'</h3></div></div><div class="device-body">'+modelLine(d)+(d.summary?'<p class="device-summary">'+esc(t(d.summary))+'</p>':'')+(d.showPhoto?imageFigure(d.image,t(d.name)):'')+steps(d.steps)+cautionBox(d)+guideVisual(d)+sourceLink(d)+'</div></article>'}
-function laundryDevice(l){return Object.assign({},l,{name:l.title,image:l.photo||l.hero,showPhoto:true,steps:l.sections[0].steps})}
-function renderGuides(){const p=D.pages.appliances,l=D.pages.laundry,washer=laundryDevice(l);$('.screen[data-screen="appliances"] .page-title').textContent=menuText().entries[6][0];$('#appliancesContent').innerHTML=applianceNoticeMarkup()+deviceCard(p.devices[0],'climate')+screenLink('facilities',esc(menuText().entries[7][0])+menuIcon('chevron_right',''),'travel-back');renderFacilities();$('.screen[data-screen="laundry"] .page-title').textContent=t(l.title);$('#laundryContent').innerHTML=deviceCard(washer,'washer');const w=D.pages.trash;$('.screen[data-screen="trash"] .page-title').textContent=t(w.title);$('#trashContent').innerHTML='<article class="device trash-guide-card"><div class="device-header"><span class="circle"><span class="mi">delete_sweep</span></span><div><h3>'+esc(t(w.sections[0].title))+'</h3></div></div><div class="device-body"><p>'+esc(t(w.summary))+'</p>'+steps(w.sections[0].steps)+imageFigure(w.hero,t(w.title))+'</div></article>';}
+function laundryDevice(laundry) {
+  return {name: laundry.title, image: laundry.photo, showPhoto: true, steps: laundry.sections[0].steps};
+}
+function renderGuides() {
+  const p = D.pages.appliances;
+  const l = D.pages.laundry;
+  const washer = laundryDevice(l);
+  const [climate, lounge] = p.devices;
+  const devices = {climate, tv: p.tv, lounge, laundry: washer};
+  const labels = menuText().entries;
+  $('.screen[data-screen="appliances"] .page-title').textContent = labels[6][0];
+  const action = name => {
+    const device = devices[name];
+    return screenLink(name, '<img loading="lazy" src="' + esc(device.image) + '" alt=""><span>' +
+      esc(t(device.name)) + menuIcon('chevron_right', '') + '</span>', 'device-action');
+  };
+  $('#appliancesContent').innerHTML = applianceNoticeMarkup() +
+    '<div class="device-actions">' + Object.keys(devices).map(action).join('') + '</div>' +
+    screenLink('facilities', esc(labels[7][0]) + menuIcon('chevron_right', ''), 'travel-back');
+  for (const name of devicePages) {
+    const device = devices[name];
+    const icon = name === 'climate' ? deviceIcon('climate') : menuIcon(name === 'tv' ? 'tv' : 'room_service', '');
+    screens.get(name).innerHTML = screenLink('appliances', menuIcon('arrow_forward', 'back-icon') + esc(labels[6][0]), 'travel-back') +
+      '<article class="device"><div class="device-header"><span class="circle">' + icon +
+      '</span><h2>' + esc(t(device.name)) + '</h2></div><div class="device-body">' +
+      imageFigure(device.image, t(device.name)) + steps(device.steps) + '</div></article>' +
+      screenLink(name === 'lounge' ? 'facilities' : 'rules', esc(labels[name === 'lounge' ? 7 : 8][0]) +
+        menuIcon('chevron_right', ''), 'travel-back');
+  }
+  renderFacilities();
+  $('.screen[data-screen="laundry"] .page-title').textContent=t(l.title);$('#laundryContent').innerHTML=deviceCard(washer,'washer');const w=D.pages.trash;$('.screen[data-screen="trash"] .page-title').textContent=t(w.title);$('#trashContent').innerHTML='<article class="device trash-guide-card"><div class="device-header"><span class="circle"><span class="mi">delete_sweep</span></span><div><h3>'+esc(t(w.sections[0].title))+'</h3></div></div><div class="device-body"><p>'+esc(t(w.summary))+'</p>'+steps(w.sections[0].steps)+imageFigure(w.hero,t(w.title))+'</div></article>';}
 function currentGalleryCategory(){return D.galleryCategories?.find(category=>category.id===galleryCategory)||D.galleryCategories?.[0]||{id:'exterior',label:{ko:'전경',en:'Exterior',ja:'外観',zh:'外景', "zh-TW":"外景"},items:D.gallery};}
 function currentGalleryItems(){return currentGalleryCategory().items||D.gallery;}
 function renderGallery(){const categories=D.galleryCategories||[],items=currentGalleryItems(),tabs=$('#galleryCategoryTabs'),magazine=$('#galleryMagazine');if(tabs)tabs.innerHTML=categories.map(category=>'<button class="gallery-category '+(category.id===galleryCategory?'active':'')+'" type="button" role="tab" aria-selected="'+(category.id===galleryCategory?'true':'false')+'" data-gallery-category="'+category.id+'">'+esc(t(category.label))+'</button>').join('');if(magazine)magazine.innerHTML=items.map((item,index)=>'<button class="gallery-magazine-card" type="button" data-gallery-lightbox-index="'+index+'" data-fullscreen-image="'+esc(item[0])+'" data-fullscreen-title="'+esc(t(item[1]))+'" aria-label="'+esc(t(item[1]))+' 크게 보기"><img src="'+esc(item[0])+'" alt="'+esc(t(item[1]))+'" loading="lazy"><span>'+String(index+1).padStart(2,'0')+'</span></button>').join('');}
@@ -482,7 +659,21 @@ function initMotion() {
   });
 }
 
-function renderGuidebook(){const p=D.pages.guidebook;$('.guidebook-hero h2').textContent=t(p.title);$('.guidebook-hero p:last-child').textContent=t(p.summary);const pages=[['checkin','event_available',t(D.pages.checkin.title)],['transport','near_me',t(D.pages.transport.title)],['wifi','wifi','Wi-Fi'],['appliances','room_service',t(D.pages.appliances.title)],['laundry','local_laundry_service',t(D.pages.laundry.title)],['trash','delete',t(D.pages.trash.title)]];$('#guidebookContent').innerHTML='<div class="guidebook-index">'+pages.map(x=>'<button class="stay-info-link" data-go="'+x[0]+'"><span class="mi">'+x[1]+'</span><span>'+esc(x[2])+'</span></button>').join('')+'<button class="btn primary" id="printGuide"><span class="mi">menu_book</span>'+esc(t(D.ui.print))+'</button></div>';$('#printGuide').onclick=()=>print();}
+function renderGuidebook() {
+  const labels = menuText();
+  $('.guidebook-hero h2').textContent = t(D.navigation.tabs)[2];
+  $('.guidebook-hero p:last-child').textContent = t(D.navigation.guideIntro);
+  const rows = menuEntries.slice(2, 9).map(([name, icon], index) => {
+    const [title, subtitle] = labels.entries[index + 2];
+    return screenLink(name, menuIcon(icon, 'menu-icon') +
+      '<span class="menu-copy"><strong>' + esc(title) + '</strong><small>' + esc(subtitle) + '</small></span>' +
+      menuIcon('chevron_right', 'menu-chevron'), 'menu-link');
+  });
+  $('#guidebookContent').innerHTML = '<div class="guidebook-index">' + rows.join('') +
+    '<button class="btn primary" id="printGuide">' + menuIcon('menu_book', '') + esc(t(D.ui.print)) + '</button></div>';
+  $('#printGuide').onclick = () => print();
+}
+
 function renderChatLauncher(){const labels={ko:['익스테이 동대문 챗봇 열기','상담창 닫기'],en:['Open Extay Dongdaemun chat','Close chat'],ja:['Extay Dongdaemun チャットを開く','チャットを閉じる'],zh:['打开 Extay Dongdaemun 聊天','关闭聊天'], "zh-TW":["開啟 Extay Dongdaemun 聊天","關閉聊天"]};const [open,close]=labels[lang]||labels.en;const messages={ko:['숙소 컨시어지','무엇을 도와드릴까요?'],en:['Stay Concierge','How can I help you?'],ja:['宿泊案内','何かお困りですか？'],zh:['住宿助手','有什么可以帮您？'], "zh-TW":["住宿助手","有什麼可以幫您？"]};const [label,message]=messages[lang]||messages.en;$('#chatLauncherLabel').textContent=label;$('#chatLauncherMessage').textContent=message;$('#openChatFab').setAttribute('aria-label',message+' · '+label+' · '+open);$('#openChatFab').title=open;const compact={ko:'숙소 안내',en:'Stay Guide',ja:'宿泊案内',zh:'住宿指南', "zh-TW":"住宿指南"};const dismiss={ko:'말풍선 닫기',en:'Dismiss greeting',ja:'案内を閉じる',zh:'关闭提示', "zh-TW":"關閉提示"};$('#chatLauncherCompact').textContent=compact[lang]||compact.en;$('#dismissChatGreeting').setAttribute('aria-label',dismiss[lang]||dismiss.en);$('#closeChat').setAttribute('aria-label',close);}
 let chatReturnFocus=null;
 let chatGreetingTimer=null,chatGreetingObserver=null,chatGreetingStarted=false;
@@ -507,7 +698,7 @@ function show(name, push = true) {
   const previous = $('.screen.active')?.dataset.screen || '';
   markScreenExiting(previous, name);
   screens.forEach((screen, id) => screen.classList.toggle('active', id === name));
-  $$('.tab').forEach(tab => tab.classList.toggle('active', tab.dataset.go === name));
+
   renderActiveNavigation(name);
   const ready = document.body.classList.contains('motion-ready');
   const carouselReady = document.body.classList.contains('hero-carousel-ready');

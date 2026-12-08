@@ -51,7 +51,7 @@
   const roomsCount = L('호스텔 · 11객실', 'Hostel · 11 rooms', 'ホステル・全11室', '旅舍・11间客房', '旅館・11間客房');
   const pages = {
     checkin: {
-      title: checkin, summary: checkinSummary,
+      title: checkin, summary: checkinSummary, kioskImage: image('kiosk.webp'),
       sections: [
         { title: helpTitle, body: contact },
         { title: self, steps: list(checkinSummary,
@@ -79,13 +79,42 @@
       title: L('객실·시설 이용', 'Rooms & facilities', '客室・設備案内', '客房与设施', '客房與設施'),
       summary: climateSummary,
       devices: [
-        { name: L('냉방·난방', 'Heating & cooling', '冷暖房', '冷暖空调', '冷暖空調'), steps: list(climateSummary,
-          L('리모컨으로 전원을 켜고 냉방 또는 난방 모드와 온도를 선택하세요.', 'Use the remote to turn it on, then select cooling or heating and set the temperature.', 'リモコンで電源を入れ、冷房または暖房と設定温度を選んでください。', '用遥控器开机，选择制冷或制热并设置温度。', '用遙控器開機，選擇冷房或暖房並設定溫度。')) },
-        { name: L('공용 라운지', 'Shared lounge', '共用ラウンジ', '公共休息区', '公共休息區'), steps: list(
-          L('사용한 물품은 제자리에 두어 주세요. 취사는 불가합니다.', 'Return shared items when finished. Cooking is not permitted.', '備品は使ったあと元に戻してください。調理はできません。', '用完请将物品放回原处。不可烹饪。', '用完請將物品歸位。不可烹煮。')) },
+        {
+          name: L('냉방·난방', 'Heating & cooling', '冷暖房', '冷暖空调', '冷暖空調'),
+          image: image('rooms/012.webp'),
+          steps: list(
+            L('에어컨 리모컨으로 전원을 켜세요.', 'Turn on the air conditioner with the remote.', 'リモコンでエアコンの電源を入れます。', '用遥控器打开空调。', '用遙控器打開冷氣。'),
+            L('냉방 또는 난방을 선택하고 원하는 온도를 맞추세요.', 'Select cooling or heating, then set the temperature.', '冷房または暖房を選び、温度を調節します。', '选择制冷或制热，设置温度。', '選擇冷氣或暖氣，設定溫度。'),
+            L('퇴실할 때는 전원을 꺼 주세요.', 'Switch it off before check-out.', '退室時は電源を切ってください。', '退房前请关闭电源。', '退房前請關閉電源。')
+          ),
+        },
+        {
+          name: L('공용 라운지', 'Shared lounge', '共用ラウンジ', '公共休息区', '公共休息區'),
+          image: image('lounge.webp'),
+          steps: list(
+            L('라운지 안쪽 선반 오른편에 전자레인지와 정수기가 있습니다.', 'The microwave and water dispenser are on the right of the back counter.', '奥のカウンター右側に電子レンジと浄水器があります。', '休息区内侧台面右边有微波炉和饮水机。', '休息區內側檯面右邊有微波爐和飲水機。'),
+            L('사용한 물품은 제자리에 두어 주세요. 취사는 불가합니다.', 'Return shared items when finished. Cooking is not permitted.', '備品は使ったあと元に戻してください。調理はできません。', '用完请将物品放回原处。不可烹饪。', '用完請將物品歸位。不可烹煮。')
+          ),
+        },
       ],
+      tv: {
+        name: L('객실 TV', 'Room TV', '客室のテレビ', '客房电视', '客房電視'),
+        image: image('rooms/011.webp'),
+        steps: list(
+          L('벽걸이 TV는 리모컨의 전원 버튼으로 켜고 끌 수 있습니다.', 'Use the power button on the remote to turn the wall-mounted TV on or off.', 'リモコンの電源ボタンで壁掛けテレビをオン・オフにします。', '使用遥控器电源键开关壁挂电视。', '使用遙控器電源鍵開關壁掛電視。'),
+          L('화면이 나오지 않으면 TV 화면을 촬영해 예약 플랫폼 메시지로 보내 주세요.', 'If the picture does not appear, send us a photo of the screen via your booking platform.', '映らない場合は画面の写真を予約サイトのメッセージでお送りください。', '若没有画面，请通过预订平台发送屏幕照片。', '若沒有畫面，請透過訂房平台傳送螢幕照片。')
+        ),
+      },
     },
-    laundry: { title: L('세탁 안내', 'Laundry', 'ランドリー', '洗衣指南', '洗衣指南'), summary: laundrySummary, sections: [{ steps: list(laundrySummary) }] },
+    laundry: {
+      title: L('세탁 안내', 'Laundry', 'ランドリー', '洗衣指南', '洗衣指南'),
+      summary: laundrySummary,
+      photo: image('laundry.webp'),
+      sections: [{ steps: list(
+        L('공용 라운지 창가에서 세탁기를 찾으세요.', 'Find the washer by the window in the shared lounge.', '共用ラウンジの窓際に洗濯機があります。', '洗衣机在公共休息区窗边。', '洗衣機在公共休息區窗邊。'),
+        L('사용 전 예약 플랫폼 메시지로 이용 방법과 세제 위치를 문의해 주세요.', 'Before starting, message us on your booking platform for instructions and the detergent location.', 'ご利用前に予約サイトのメッセージで使い方と洗剤の場所をお問い合わせください。', '使用前，请通过预订平台询问操作方法和洗衣液位置。', '使用前，請透過訂房平台詢問操作方法和洗衣精位置。')
+      ) }],
+    },
     trash: {
       title: L('쓰레기 분리배출', 'Waste & recycling', 'ごみの分別', '垃圾分类', '垃圾分類'), summary: trashSummary,
       sections: [{ title: L('배출 장소와 시간', 'Where and when', '場所と時間', '投放地点和时间', '投放地點與時間'), steps: list(
@@ -114,6 +143,32 @@
       body: L('흥인지문과 동대문역 사이, 선일빌딩 4층에 자리한 아늑한 호스텔입니다. 객실에는 상·하단이 각각 더블 사이즈인 벙커 침대와 전용 욕실이 있습니다. 일부 객실에서는 창밖으로 흥인지문을 볼 수 있습니다.', 'A cozy hostel on the fourth floor of Sunil Building, next to Heunginjimun Gate and Dongdaemun Station. Rooms have a double mattress on each bunk and a private bathroom. Some rooms look out toward the gate.', '東大門駅と興仁之門のそば、ソニルビル4階のホステルです。客室には上下段ともダブルサイズの二段ベッドと専用バスルームがあり、一部の客室からは興仁之門を望めます。', '旅舍位于东大门站和兴仁之门旁 Sunil 大厦4楼。客房配有上下层均为双人尺寸的双层床及独立浴室。部分客房可看到兴仁之门。', '旅館位於東大門站及興仁之門旁的 Sunil 大樓4樓。客房設有上下層皆為雙人尺寸的上下舖與獨立衛浴。部分客房可眺望興仁之門。'),
       facts: [roomsCount, L('객실마다 전용 욕실', 'Private bathroom in every room', '全室専用バスルーム', '每间客房有独立浴室', '每間客房皆有獨立衛浴'), station],
     },
+    navigation: {
+      label: L('빠른 메뉴', 'Quick links', 'クイックメニュー', '快捷菜单', '快捷選單'),
+      tabs: list(
+        L('홈', 'Home', 'ホーム', '首页', '首頁'),
+        L('공간', 'Rooms', '客室', '客房', '客房'),
+        L('투숙 가이드', 'Stay guide', '宿泊ガイド', '入住指南', '住宿指南'),
+        L('로컬 노트', 'Local notes', '周辺案内', '周边推荐', '周邊推薦'),
+        L('예약하기', 'Book', '予約', '预订', '訂房')
+      ),
+      storage: L('104호 앞', 'By room 104', '104号室前', '104室门前', '104室門前'),
+      guideIntro: L('숙소에 오는 길부터 퇴실까지 필요한 안내를 모았습니다.', 'Plan your arrival, stay and check-out.', 'アクセスからチェックアウトまでのご案内です。', '查看从抵达到退房的实用信息。', '查看從抵達到退房的實用資訊。'),
+    },
+    faqTitle: L('예약 전 자주 묻는 질문', 'Before you book', 'ご予約前のよくある質問', '预订前常见问题', '訂房前常見問題'),
+    faqs: [
+      [L('몇 명까지 묵을 수 있나요?', 'How many guests can stay?', '何人まで泊まれますか？', '可以住多少人？', '可以住多少人？'),
+        L('총 11개 객실에 최대 44명까지 머물 수 있습니다. 객실마다 위아래가 더블 사이즈인 벙커 침대와 전용 욕실이 있습니다.', 'The 11 rooms accommodate up to 44 guests in total. Each has a private bathroom and a bunk bed with a double mattress on each level.', '全11室で最大44名まで宿泊できます。各室に上下ともダブルサイズの二段ベッドと専用バスルームがあります。', '共11间客房，最多容纳44人。每间均设上下铺双人床和独立卫浴。', '共11間客房，最多可住44人。每間均設上下舖雙人床和獨立衛浴。'), 'gallery'],
+      [L('엘리베이터와 주차장이 있나요?', 'Is there a lift or parking?', 'エレベーターや駐車場はありますか？', '有电梯和停车场吗？', '有電梯和停車場嗎？'),
+        L('입구에서 계단 몇 칸을 오르면 4층으로 가는 엘리베이터가 있습니다. 주차는 인근 유료 주차장을 이용해 주세요.', 'A few steps lead to the lift to the fourth floor. There is no on-site parking. Paid parking is available nearby.', '入口の数段の階段を上がると4階へのエレベーターがあります。駐車には近隣の有料駐車場をご利用ください。', '入口上几级台阶后可乘电梯到4楼。楼内无停车场，请使用附近的收费停车场。', '入口上幾級台階後可搭電梯到4樓。樓內無停車場，請使用附近的收費停車場。'), 'transport'],
+      [L('체크인과 체크아웃은 몇 시인가요?', 'When can I check in and out?', 'チェックイン・チェックアウトは何時ですか？', '几点入住和退房？', '幾點入住和退房？'),
+        L('체크인은 15:00부터, 체크아웃은 11:00까지입니다. 조기 입실과 늦은 퇴실은 어렵습니다.', 'Check in from 15:00 and check out by 11:00. Early check-in and late check-out are unavailable.', 'チェックインは15時から、チェックアウトは11時までです。時間外の入退室はできません。', '15:00起入住，11:00前退房。不提供提前入住或延迟退房。', '15:00起入住，11:00前退房。恕無法提前入住或延遲退房。'), 'checkin'],
+      [L('입실 전이나 퇴실 후에 짐을 맡길 수 있나요?', 'Can I leave luggage before check-in or after check-out?', '入室前や退室後に荷物を預けられますか？', '入住前或退房后能寄存行李吗？', '入住前或退房後能寄放行李嗎？'), luggage, 'checkin'],
+      [L('공용 라운지에서 요리할 수 있나요?', 'Can I cook in the lounge?', 'ラウンジで調理できますか？', '休息区可以做饭吗？', '休息區可以烹飪嗎？'),
+        L('숙소에서는 취사가 불가합니다. 공용 라운지에서 사용한 물품은 제자리에 놓아 주세요.', 'Cooking is not allowed. Please return shared items to their places after use.', '館内での調理はできません。共用品は使用後に元の場所へお戻しください。', '住宿内禁止烹饪。公共物品用完后请归位。', '住宿內禁止烹飪。公共物品用完後請歸位。'), 'facilities'],
+      [L('예약과 문의는 어디에서 하나요?', 'How do I book or contact the host?', '予約・問い合わせ方法は？', '如何预订或联系房东？', '如何訂房或聯絡房東？'),
+        L('예약하기에서 플랫폼을 선택해 날짜와 요금을 확인하세요. 이미 예약하셨다면 해당 플랫폼의 메시지로 문의해 주세요.', 'Choose a platform under Book to see dates and prices. For an existing stay, message us on the platform you booked through.', '予約ページでサイトを選び、日程と料金をご確認ください。ご予約後は予約サイトのメッセージでお問い合わせください。', '请在预订页面选择平台查看日期和价格。已预订的客人可通过原平台留言。', '請在訂房頁面選擇平台查看日期和房價。已訂房的旅客可透過原平台傳訊。'), 'booking'],
+    ],
     essentials: [
       { label: checkin, value: '15:00' }, { label: checkout, value: '11:00' }, { label: self, value: roomsCount },
       { label: L('위치', 'Location', '場所', '位置', '位置'), value: station },
