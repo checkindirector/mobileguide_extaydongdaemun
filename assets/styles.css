@@ -233,7 +233,13 @@ body:not(.is-home):not(.is-gallery):not(.is-checkin):not(.is-wifi):not(.is-trans
 .nearby-title{margin:0 0 16px;color:#141414;font-size:26px;line-height:1.2;font-weight:800}
 .nearby-list{display:grid;gap:9px}
 .nearby-card{position:relative;width:100%;padding:0;font:inherit;cursor:pointer;height:142px;min-height:142px;border:1px solid #dfd2c1;border-radius:14px;overflow:hidden;background:#FFFFFF;color:#141414;display:grid;grid-template-columns:1fr 1fr;text-align:left}
-.nearby-card-media{min-width:0;overflow:hidden;background:#e7ddd0}
+.nearby-card-media {
+  margin: 0;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--bronze-soft);
+}
 .nearby-card-media img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .35s ease}
 .nearby-card-copy{position:relative;min-width:0;padding:16px 36px 17px 14px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
 .nearby-card-label{color:#7b6b5c;font-size:10px;font-weight:800;line-height:1.2;letter-spacing:.05em!important}
@@ -574,7 +580,7 @@ body.guidebook-fullscreen-open{overflow:hidden;touch-action:none}
 .restaurants-list{display:grid;gap:12px}
 .restaurant-card{overflow:hidden;background:#FFFFFF;border:1px solid rgba(228,225,220,.72);border-radius:22px;box-shadow:0 12px 32px rgba(58,43,30,.08)}
 .restaurant-photo{margin:0;position:relative;aspect-ratio:16/10;background:#E9DCC9;overflow:hidden}
-.restaurant-photo img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.01)}.restaurant-photo-pick{position:absolute;left:12px;top:12px;display:flex;align-items:center;gap:5px;padding:7px 10px;border-radius:999px;background:rgba(20,20,20,.86);color:#fff;font-family:Oxanium,var(--font-ko);font-size:10px;font-weight:700;letter-spacing:.05em;backdrop-filter:blur(8px)}.restaurant-photo-pick .mi{font-size:15px;color:#f2a786}
+.restaurant-photo img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.01)}
 .restaurant-body{padding:18px}
 .restaurant-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:10px}
 .restaurant-name{margin:0;font-size:19px;line-height:1.28;color:#141414}
@@ -1016,11 +1022,6 @@ html[lang="ko"] p,html[lang="ko"] small,html[lang="ko"] li,html[lang="ko"] input
 /* Nearby tours: the restaurant-guide visual system, adapted for route cards. */
 .tour-home-preview{margin-top:32px;padding-top:30px;border-top:1px solid rgba(228,225,220,.72)}
 .tours-screen{background:#F1E9DC;min-height:calc(100dvh - 72px)}
-.tour-card-cover{min-height:214px;padding:20px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff}
-.tour-card-cover>.mi{position:absolute;right:18px;top:18px;font-size:54px;font-variation-settings:"wght" 200;color:rgba(255,255,255,.5)}
-.tour-cover-number{position:absolute;left:20px;top:18px;font-family:'Oxanium',sans-serif;font-size:12px;font-weight:500;letter-spacing:.14em;color:rgba(255,255,255,.72)}
-.tour-cover-kicker{display:block;margin-bottom:8px;font-family:'Oxanium',sans-serif;font-size:9px;font-weight:500;letter-spacing:.16em;color:rgba(255,255,255,.76)}
-.tour-cover-name{display:block;max-width:88%;font-size:27px;line-height:1.08;letter-spacing:-.035em;color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.18)}
 .tour-tone-walnut{background:linear-gradient(145deg,#141414 0%,#4B372F 100%)}
 .tour-tone-terracotta{background:linear-gradient(145deg,#7E3827 0%,#C3613F 100%)}
 .tour-tone-sage{background:linear-gradient(145deg,#3F5248 0%,#7B8C77 100%)}
@@ -1036,32 +1037,11 @@ html[lang="ko"] p,html[lang="ko"] small,html[lang="ko"] li,html[lang="ko"] input
 .tour-travel>.mi{font-size:21px}
 .tour-travel small,.tour-travel strong{display:block}.tour-travel small{margin-bottom:2px;font-size:8px;font-weight:700;letter-spacing:.12em}.tour-travel strong{font-size:13px}
 .restaurant-copy{margin:0 0 13px;color:#665646;font-size:13px;line-height:1.62;word-break:keep-all}
-.tour-mini{position:relative;flex:0 0 98px;align-self:stretch;min-height:92px;padding:12px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;color:#fff}
-.tour-mini>.mi{position:absolute;right:8px;top:8px;font-size:28px;color:rgba(255,255,255,.48)}
-.tour-mini .tour-cover-number{left:10px;top:9px;font-size:8px}
-.tour-mini .tour-cover-kicker{display:none}
-.tour-mini .tour-cover-name{display:none}
 .tour-home-card{padding:0;overflow:hidden}
 .tour-home-card .nearby-card-copy{padding:14px 3px}
-@media(max-width:380px){.tour-cover-name{font-size:24px}.tour-card .restaurant-actions a{font-size:10px}.tour-mini{flex-basis:86px}}
-
-
-/* Use a font-independent route mark so unsupported Material glyph names never appear. */
-.tour-card-cover>.mi,.tour-mini>.mi{font-family:'Oxanium',sans-serif;font-size:0!important}
-.tour-card-cover>.mi::before,.tour-mini>.mi::before{content:"↗";display:block;font-size:42px;font-weight:300;line-height:1}
-.tour-mini>.mi::before{font-size:25px}
-
-
-/* Keep the closed drawer fully hidden even beside the centered mobile canvas on wide screens. */
-
-
-
-/* Editorial tour photography and compact source credits. */
-.tour-photo-cover{position:relative;margin:0;isolation:isolate;background:#141414;overflow:hidden}
-.tour-photo-cover>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.01);z-index:-2}
-.tour-photo-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(22,15,12,.08) 22%,rgba(22,15,12,.82) 100%);z-index:-1}
-.tour-photo-cover :is(.tour-cover-number,.tour-cover-kicker,.tour-cover-name){z-index:1}
-.tour-mini .tour-photo-shade{background:linear-gradient(90deg,rgba(22,15,12,.18),rgba(22,15,12,.62))}
+@media (max-width: 380px) {
+  .tour-card .restaurant-actions a { font-size: 10px; }
+}
 
 
 /* Arrival, gallery, and device-card refinements */
@@ -1606,14 +1586,17 @@ body:not(.motion-ready) .concierge-widget,body:has(.menu-panel.open,.chat-panel.
 .hero-photo-primary { background-position: 53% center; }
 .hero-photo-secondary { background-position: 55% center; }
 .hero-photo-tertiary { background-position: 53% center; }
-.nearby-card .nearby-card-media:has(.mi), .restaurant-photo:has(> .place-placeholder) {
-  background: #E4E1DC;
-  color: #4B372F;
-  display: grid;
-  place-items: center;
+.site-info {
+  margin: 16px 18px 0;
+  border-top: 1px solid rgb(255 255 255 / 22%);
+  font-size: 13px;
+  font-weight: 500;
 }
-.nearby-card .nearby-card-media > .mi, .place-placeholder { font-size: 36px; }
-.photo-credit { display: inline-block; margin-top: 12px; font-size: 11px; color: #62605E; text-decoration: underline; }
+.site-info summary { padding: 12px; cursor: pointer; }
+#photoSources { text-align: left; overflow-wrap: anywhere; }
+#photoSources h3, #photoSources h4 { margin: 12px 0 4px; }
+#photoSources ul { list-style: none; padding: 0; margin: 0; }
+#photoSources a { display: block; padding: 9px 0; text-decoration: underline; text-underline-offset: 3px; }
 .route-sources { display: flex; flex-wrap: wrap; gap: 7px; }
 .route-sources .transport-source-link { margin: 6px 0 0; }
 .wifi-network-card .wifi-access-label { grid-column: 2 / -1; }
@@ -1682,7 +1665,17 @@ body:not(.is-home) .top {
   gap: 17px;
   margin-top: 27px;
 }
-.hero-entry-actions .scroll-cue { margin-top: 0; }
+.hero-entry-actions .scroll-cue {
+  position: absolute;
+  right: var(--home-gutter);
+  bottom: 14px;
+  min-width: 54px;
+  min-height: 44px;
+  margin: 0;
+  place-content: center;
+  justify-items: center;
+  text-shadow: 0 1px 5px rgb(0 0 0 / 65%);
+}
 .hero-booking-link {
   display: inline-flex;
   align-items: center;
@@ -2092,7 +2085,10 @@ body:is(:not(.is-home), .hero-scrolled) .concierge-launcher-message { right: 60p
   pointer-events: none;
   transform: translateY(10px);
 }
-body.is-home:not(.hero-scrolled) .concierge-launcher-message { display: none; }
+body.is-home:not(.hero-scrolled) .concierge-widget {
+  display: none;
+  visibility: hidden;
+}
 @media (prefers-reduced-motion: reduce) {
   .concierge-widget, .hero-slide-bar::before { transition: none; }
 }

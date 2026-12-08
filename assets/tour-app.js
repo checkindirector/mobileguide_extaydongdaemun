@@ -61,14 +61,12 @@
     return inCategory && (!query || normalized(place).includes(query.toLowerCase()));
   });
 
-  const cover = (place, compact = false) => `
-    <figure class="${compact ? 'tour-mini' : 'restaurant-photo tour-card-cover'} tour-photo-cover">
-      <img src="${esc(place.image)}" alt="${esc(t(place.name))}" loading="${compact ? 'eager' : 'lazy'}">
-      <span class="tour-photo-shade" aria-hidden="true"></span>
-      <span class="tour-cover-number">${esc(place.number)}</span>
-      <span class="tour-cover-kicker">${place.host ? 'HOST’S PICK' : 'LOCAL ROUTE'}</span>
-      <strong class="tour-cover-name">${esc(t(place.name))}</strong>
+  function cover(place, compact = false) {
+    const className = compact ? 'nearby-card-media' : 'restaurant-photo';
+    return `<figure class="${className}">
+      <img src="${esc(place.image)}" alt="${esc(t(place.name))}" loading="${compact ? 'eager' : 'lazy'}" decoding="async">
     </figure>`;
+  }
 
   function card(place) {
     const l = labels();
@@ -84,7 +82,6 @@
           <a href="${esc(place.google)}" target="_blank" rel="noopener"><span class="mi">map</span>GOOGLE</a>
           ${place.official ? `<a href="${esc(place.official)}" target="_blank" rel="noopener"><span class="mi">open_in_new</span>${esc(l.official)}</a>` : ''}
         </div>
-        ${place.creditUrl ? `<a class="photo-credit" href="${esc(place.creditUrl)}" target="_blank" rel="noopener">${esc(place.credit)}</a>` : ''}
       </div>
     </article>`;
   }

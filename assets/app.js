@@ -49,7 +49,7 @@ let revealObserver=null,motionMutationObserver=null,pageTransitionTimer=0,parall
 const heroAutoDelay=2400;
 const heroSlideCount = $$('.hero-slide-bar').length;
 const motionSelector='.hotel-section,.stay-story,.previous-gallery-preview,.concierge-hub,.quick-tile,.essential-item,.getting-card,.airport-access-card,.nearby-card,.stay-info-link,.checkin-hero,.checkin-text-section,.checkin-accordion,.checkin-guide-card,.rules-screen,.transport-hero,.transport-card,.station-walk-step,.wifi-hero,.wifi-card,.guidebook-hero,.gallery-head,.gallery-magazine-card,.restaurants-hero,.tours-hero,.restaurants-controls,.restaurant-host-pick,.restaurant-summary,.restaurant-card,.tour-card,.guide-detail-hero,.device,.contact-card,.menu-panel .menu-link';
-const mediaSelector='.previous-gallery-mosaic button,.nearby-card-media,.tour-photo-cover,.restaurant-photo,.station-walk-step .image-zoom,.figure .image-zoom,.device-guide-visual,.gallery-magazine-card';
+const mediaSelector='.previous-gallery-mosaic button,.station-walk-step .image-zoom,.figure .image-zoom,.device-guide-visual,.gallery-magazine-card';
 const carouselSelector='.device-guide-carousel';
 const staggerGroups=['.quick-access-grid','.essentials-grid','.previous-gallery-mosaic','.nearby-list','.stay-info-links','.checkin-stack','.transport-stack','.wifi-stack','.restaurants-list','.device-card-stack','.guidebook-index','.station-walk-guide','.menu-panel'];
 const copy={
@@ -271,9 +271,27 @@ function steps(items){return '<ol class="steps">'+t(items).map(x=>'<li>'+esc(x)+
 function imageFigure(src,alt){return src?'<figure class="figure"><button class="image-zoom" type="button" data-fullscreen-image="'+src+'" data-fullscreen-title="'+esc(alt)+'"><img src="'+src+'" alt="'+esc(alt)+'" loading="lazy"></button></figure>':''}
 function transportIcon(name){const common='viewBox="0 0 24 24" aria-hidden="true"';const icons={airport_shuttle:'<svg '+common+'><rect x="3" y="6" width="18" height="11" rx="2"/><path d="M6 17v2m12-2v2M5 10h14M7 13h2m6 0h2"/></svg>',local_taxi:'<svg '+common+'><path d="M5 10l2-4h10l2 4M4 10h16v7H4zM7 17v2m10-2v2M7 13h.01M17 13h.01"/></svg>',directions_walk:'<svg '+common+'><circle cx="13" cy="4" r="2"/><path d="M11 8l3 2 2 3m-5-5l-2 5 3 2-2 5m2-5l4 5"/></svg>',flight_land:'<svg '+common+'><path d="M3 18h18M4 8l6 4 2-7 2 1-1 7 6 3"/></svg>',sync_alt:'<svg '+common+'><path d="M7 7h11l-3-3m3 3l-3 3M17 17H6l3 3m-3-3l3-3"/></svg>',local_activity:'<svg '+common+'><path d="M4 7a2 2 0 002-2h12a2 2 0 002 2v2a2 2 0 000 4v4a2 2 0 01-2 2H6a2 2 0 01-2-2v-4a2 2 0 000-4zM9 9h6m-6 4h6"/></svg>',content_paste_search:'<svg '+common+'><rect x="5" y="4" width="12" height="16" rx="2"/><path d="M9 4V2h4v2m-5 5h6m-6 4h4"/><circle cx="16" cy="16" r="3"/><path d="M18 18l2 2"/></svg>',subway:'<svg '+common+'><rect x="5" y="3" width="14" height="15" rx="3"/><path d="M8 7h8M8 12h.01M16 12h.01M8 18l-2 3m10-3l2 3M8 21h8"/></svg>',train:'<svg '+common+'><rect x="5" y="3" width="14" height="15" rx="3"/><path d="M8 7h8M8 12h.01M16 12h.01M8 18l-2 3m10-3l2 3M8 21h8"/></svg>'};return icons[name]||icons.train}
 function placeMedia(place, loading = 'lazy') {
-  return place.image
-    ? '<img src="' + esc(place.image) + '" alt="' + esc(t(place.name)) + '" loading="' + loading + '">'
-    : '<span class="mi place-placeholder" aria-hidden="true">restaurant</span>';
+  return `<img src="${esc(place.image)}" alt="${esc(t(place.name))}" loading="${loading}" decoding="async">`;
+}
+
+function renderPhotoSources() {
+  const [title, heading] = {
+    ko: ['사이트 정보', '사진 출처'],
+    en: ['Site information', 'Photo credits'],
+    ja: ['サイト情報', '写真の出典'],
+    zh: ['网站信息', '图片来源'],
+    'zh-TW': ['網站資訊', '圖片來源'],
+  }[lang];
+  const group = (label, places) => {
+    const links = places.filter(place => place.creditUrl).map(place =>
+      `<li><a href="${esc(place.creditUrl)}" rel="noopener noreferrer" target="_blank">${esc(t(place.name))} · ${esc(place.credit)}</a></li>`
+    );
+    return `<h4>${esc(label)}</h4><ul>${links.join('')}</ul>`;
+  };
+  $('#siteInfoTitle').textContent = title;
+  $('#photoSources').innerHTML = `<h3>${esc(heading)}</h3>` +
+    group(t(D.pages.nearby.title), D.pages.nearby.places) +
+    group(t(window.EXTAY_DONGDAEMUN_TOURS.title), window.EXTAY_DONGDAEMUN_TOURS.places);
 }
 
 function renderEditorial() {
@@ -294,11 +312,12 @@ function renderHome(){renderEditorial();const x=c();$('#essentialsMap').href=lan
 const picks = D.pages.nearby.homePicks.map(id => D.pages.nearby.places.find(place => place.id === id));
 $('#homeNearby').innerHTML = picks.map(place =>
   '<button class="nearby-card" type="button" data-go="restaurants" data-place="' + esc(place.id) + '"><span class="nearby-card-media">' +
-  placeMedia(place) + '</span><span class="nearby-card-copy"><span class="nearby-card-label">' +
+  placeMedia(place, 'eager') + '</span><span class="nearby-card-copy"><span class="nearby-card-label">' +
   esc(t(place.walk)) + '</span><strong>' + esc(t(place.name)) + '</strong><p>' +
   esc(t(place.text)) + '</p><span class="mi">arrow_forward</span></span></button>'
 ).join('');
 renderFaq();
+renderPhotoSources();
 }
 
 function renderFaq() {
@@ -559,7 +578,7 @@ function restaurantDetails(place) {
 }
 
 function restaurantLabels(){return({ko:{reviews:'리뷰',places:'곳',detail:'상세',empty:'검색 결과가 없습니다. 다른 키워드를 입력해 보세요.'},en:{reviews:'reviews',places:'places',detail:'Detail',empty:'No matches. Try another search.'},ja:{reviews:'口コミ',places:'店',detail:'詳細',empty:'検索結果がありません。別のキーワードをお試しください。'},zh:{reviews:'条评论',places:'家',detail:'详情',empty:'没有搜索结果，请尝试其他关键词。'}, "zh-TW":{reviews:"條評論",places:"家",detail:"詳情",empty:"沒有搜尋結果，請嘗試其他關鍵字。"}})[lang]}
-function renderRestaurantCards(){const p=D.pages.nearby,l=restaurantLabels(),q=restaurantQuery.trim().toLocaleLowerCase(lang);const places=p.places.filter(s=>{const category=restaurantCategory==='all'||(restaurantCategory==='host'?s.host:s.categories.includes(restaurantCategory));const hay=[...Object.values(s.name),t(s.category),t(s.text),p.info[s.id]?.address,...t(s.tags)].join(' ').toLocaleLowerCase(lang);return category&&(!q||hay.includes(q))});const list=$('#restaurantCards'),empty=$('#restaurantsEmpty');if(!list)return;const hostPick=$('#restaurantHostPick');if(hostPick){const showHostPick=restaurantCategory==='host';hostPick.hidden=!showHostPick;hostPick.style.display=showHostPick?'':'none'};list.innerHTML=places.map(s=>'<article tabindex="-1" data-place-id="'+esc(s.id)+'" class="restaurant-card '+(s.host?'is-host':'')+'"><figure class="restaurant-photo">'+placeMedia(s)+''+(s.host?'<span class="restaurant-photo-pick"><span class="mi">hotel_class</span> HOST’S PICK</span>':'')+'</figure><div class="restaurant-body"><div class="restaurant-top"><h3 class="restaurant-name">'+esc(t(s.name))+'</h3><span class="restaurant-badge">'+esc(t(s.category))+'</span></div><div class="restaurant-rating"><span>'+esc(t(s.walk))+'</span></div><p class="restaurant-note">'+esc(t(s.text))+'</p><div class="restaurant-tags">'+t(s.tags).map(tag=>'<span>'+esc(tag)+'</span>').join('')+'</div>'+restaurantDetails(s)+'<div class="restaurant-actions"><a class="primary" href="'+esc(s.naver)+'" target="_blank" rel="noopener"><span class="mi">location_on</span>Naver</a><a href="'+esc(s.google)+'" target="_blank" rel="noopener"><span class="mi">map</span>Google</a>'+(s.detailUrl?'<a href="'+esc(s.detailUrl)+'" target="_blank" rel="noopener"><span class="mi">open_in_new</span>'+l.detail+'</a>':'')+'</div></div></article>').join('');empty.style.display=places.length?'none':'block';$('#restaurantCount').textContent=places.length;$('#restaurantCategoryLabel').textContent=t(p.categories.find(c=>c.id===restaurantCategory)?.label||p.categories[1].label)}
+function renderRestaurantCards(){const p=D.pages.nearby,l=restaurantLabels(),q=restaurantQuery.trim().toLocaleLowerCase(lang);const places=p.places.filter(s=>{const category=restaurantCategory==='all'||(restaurantCategory==='host'?s.host:s.categories.includes(restaurantCategory));const hay=[...Object.values(s.name),t(s.category),t(s.text),p.info[s.id]?.address,...t(s.tags)].join(' ').toLocaleLowerCase(lang);return category&&(!q||hay.includes(q))});const list=$('#restaurantCards'),empty=$('#restaurantsEmpty');if(!list)return;const hostPick=$('#restaurantHostPick');if(hostPick){const showHostPick=restaurantCategory==='host';hostPick.hidden=!showHostPick;hostPick.style.display=showHostPick?'':'none'};list.innerHTML=places.map(s=>'<article tabindex="-1" data-place-id="'+esc(s.id)+'" class="restaurant-card '+(s.host?'is-host':'')+'"><figure class="restaurant-photo">'+placeMedia(s)+'</figure><div class="restaurant-body"><div class="restaurant-top"><h3 class="restaurant-name">'+esc(t(s.name))+'</h3><span class="restaurant-badge">'+esc(t(s.category))+'</span></div><div class="restaurant-rating"><span>'+esc(t(s.walk))+'</span></div><p class="restaurant-note">'+esc(t(s.text))+'</p><div class="restaurant-tags">'+t(s.tags).map(tag=>'<span>'+esc(tag)+'</span>').join('')+'</div>'+restaurantDetails(s)+'<div class="restaurant-actions"><a class="primary" href="'+esc(s.naver)+'" target="_blank" rel="noopener"><span class="mi">location_on</span>Naver</a><a href="'+esc(s.google)+'" target="_blank" rel="noopener"><span class="mi">map</span>Google</a>'+(s.detailUrl?'<a href="'+esc(s.detailUrl)+'" target="_blank" rel="noopener"><span class="mi">open_in_new</span>'+l.detail+'</a>':'')+'</div></div></article>').join('');empty.style.display=places.length?'none':'block';$('#restaurantCount').textContent=places.length;$('#restaurantCategoryLabel').textContent=t(p.categories.find(c=>c.id===restaurantCategory)?.label||p.categories[1].label)}
 function renderRestaurants(){const p=D.pages.nearby,l=restaurantLabels();$('.restaurants-hero .section-kicker').textContent=p.kicker;$('.restaurants-hero h2').textContent=t(p.title);$('.restaurants-hero p:last-child').textContent=t(p.summary);$('.restaurants-hero').style.backgroundImage="linear-gradient(180deg,rgba(35,26,18,.12),rgba(35,26,18,.86)),url('"+p.hero+"')";$('#restaurantsContent').innerHTML='<div class="restaurants-controls"><div class="restaurants-filter" role="group" aria-label="Restaurant categories">'+p.categories.map(cat=>'<button class="restaurant-chip '+(cat.id===restaurantCategory?'active':'')+'" type="button" data-restaurant-category="'+cat.id+'">'+esc(t(cat.label))+'</button>').join('')+'</div><label class="restaurant-search"><span class="mi">search</span><input id="restaurantSearch" type="search" value="'+esc(restaurantQuery)+'" placeholder="'+esc(t(p.searchPlaceholder))+'"></label></div><section class="restaurant-host-pick" id="restaurantHostPick"><div class="restaurant-host-pick-head"><span class="restaurant-host-pick-icon"><span class="mi">hotel_class</span></span><div><small>HOST’S PICK</small><strong>'+esc(t(p.hostTitle))+'</strong></div></div></section><div class="restaurant-summary"><b><span id="restaurantCount">0</span> '+l.places+'</b><span id="restaurantCategoryLabel"></span></div><div class="restaurants-list" id="restaurantCards"></div><div class="restaurants-empty" id="restaurantsEmpty">'+esc(l.empty)+'</div>';
   const search = $('#restaurantSearch');
   const filters = $$('[data-restaurant-category]');

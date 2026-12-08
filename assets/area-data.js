@@ -988,6 +988,9 @@ Object.assign(window.EXTAY_DONGDAEMUN_DATA.pages, {
     "places": [
       {
         "id": "kyochon",
+        "image": "/assets/images/restaurants/kyochon.webp",
+        "credit": "어나더하우스 동대문",
+        "creditUrl": "https://anotherhouse-guide.vercel.app/assets/images/restaurants/kyochon.webp",
         "naver": "https://map.naver.com/p/search/%EA%B5%90%EC%B4%8C%EC%B9%98%ED%82%A8%20%EB%8F%99%EB%8C%80%EB%AC%B81%ED%98%B8%EC%A0%90%20%EC%A2%85%EB%A1%9C%20294",
         "google": "https://www.google.com/maps/search/?api=1&query=%EA%B5%90%EC%B4%8C%EC%B9%98%ED%82%A8%20%EB%8F%99%EB%8C%80%EB%AC%B81%ED%98%B8%EC%A0%90%20%EC%A2%85%EB%A1%9C%20294",
         "host": true,
@@ -1054,6 +1057,9 @@ Object.assign(window.EXTAY_DONGDAEMUN_DATA.pages, {
       },
       {
         "id": "jinokhwa",
+        "image": "/assets/images/restaurants/jinokhwa.webp",
+        "credit": "jjyan79b · Naver Blog",
+        "creditUrl": "https://m.blog.naver.com/jjyan79b/224505444104",
         "naver": "https://map.naver.com/p/search/%EC%A7%84%EC%98%A5%ED%99%94%ED%95%A0%EB%A7%A4%EC%9B%90%EC%A1%B0%EB%8B%AD%ED%95%9C%EB%A7%88%EB%A6%AC",
         "google": "https://www.google.com/maps/search/?api=1&query=%EC%A7%84%EC%98%A5%ED%99%94%ED%95%A0%EB%A7%A4%EC%9B%90%EC%A1%B0%EB%8B%AD%ED%95%9C%EB%A7%88%EB%A6%AC",
         "query": "진옥화할매원조닭한마리",
@@ -1120,6 +1126,9 @@ Object.assign(window.EXTAY_DONGDAEMUN_DATA.pages, {
       },
       {
         "id": "buchon",
+        "image": "/assets/images/restaurants/buchon.webp",
+        "credit": "부촌육회 · Naver Map",
+        "creditUrl": "https://m.place.naver.com/restaurant/36428555/menu",
         "naver": "https://map.naver.com/p/search/%EB%B6%80%EC%B4%8C%EC%9C%A1%ED%9A%8C%20%EB%B3%B8%EC%A0%90",
         "google": "https://www.google.com/maps/search/?api=1&query=%EB%B6%80%EC%B4%8C%EC%9C%A1%ED%9A%8C%20%EB%B3%B8%EC%A0%90",
         "query": "부촌육회 본점",
@@ -1342,7 +1351,6 @@ Object.assign(window.EXTAY_DONGDAEMUN_DATA.pages, {
   kyochon.google = mapSearch('교촌치킨 동대문 1호점');
   kyochon.walk = L('같은 건물 2층', 'Same building, 2F', '同じビルの2階', '同一栋楼2层', '同一棟樓2樓');
   kyochon.text = L('선일빌딩 2층에 있는 교촌치킨 동대문 1호점입니다. 한국식 프라이드치킨을 즐길 수 있습니다.', 'Try Korean fried chicken at Kyochon’s Dongdaemun branch on the second floor of Sunil Building.', 'ソニルビル2階のキョチョンチキン東大門1号店で、韓国式フライドチキンを楽しめます。', '在 Sunil 大厦2楼的桥村炸鸡东大门1号店品尝韩式炸鸡。', '在 Sunil 大樓2樓的橋村炸雞東大門1號店品嚐韓式炸雞。');
-  kyochon.image = '/assets/images/building-entrance.webp';
   nearby.homePicks = ['kyochon', 'jinokhwa'];
 
   const tours = window.EXTAY_DONGDAEMUN_TOURS;
