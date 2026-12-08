@@ -30,13 +30,52 @@
   const bed = L('더블 벙커 침대', 'Double bunk bed', 'ダブルの二段ベッド', '双人双层床', '雙人上下舖');
   const seating = L('객실 테이블과 좌석', 'In-room table and seating', '客室のテーブルと座席', '客房桌椅', '客房桌椅');
   const vanity = L('객실 세면 공간', 'In-room vanity', '客室の洗面スペース', '客房洗手台', '客房洗手台');
-  const galleryCategory = (id, label, photos) => ({
-    id, label, items: photos.map(([number, caption]) => [image('rooms/' + number + '.webp'), caption]),
-  });
+  const roomPhotos = (numbers, label) => numbers.map(number => [image('rooms/' + number + '.webp'), label]);
+  const space = (name, caption) => [image('spaces/' + name + '.webp'), caption];
+  const lounge = L('공용 라운지', 'Lounge', 'ラウンジ', '公共休息区', '公共休息區');
+  const hall = L('객실 복도', 'Guest room corridor', '客室フロアの廊下', '客房走廊', '客房走廊');
+  const exterior = L('외관', 'Exterior', '外観', '外观', '外觀');
   const galleryCategories = [
-    galleryCategory('rooms', L('객실', 'Rooms', '客室', '客房', '客房'), [['001', room], ['017', room], ['006', bed], ['012', bed], ['018', bed], ['036', room], ['037', room], ['046', room], ['014', room]]),
-    galleryCategory('seating', L('테이블·좌석', 'Tables & seating', 'テーブル・座席', '桌椅', '桌椅'), ['002', '008', '010', '011', '015', '016', '019'].map(number => [number, seating])),
-    galleryCategory('vanity', L('세면 공간', 'Vanities', '洗面スペース', '洗手台', '洗手台'), ['003', '009', '020', '039', '040'].map(number => [number, vanity])),
+    {
+      id: 'rooms', label: L('객실', 'Rooms', '客室', '客房', '客房'),
+      items: [
+        ...roomPhotos(['001', '017'], room),
+        ...roomPhotos(['006', '012', '018'], bed),
+        ...roomPhotos(['036', '037', '046', '014'], room),
+        ...roomPhotos(['002', '008', '010', '011', '015', '016', '019'], seating),
+      ],
+    },
+    {
+      id: 'bathroom', label: L('욕실', 'Bathroom', '浴室', '浴室', '浴室'),
+      items: [
+        space('bathroom', L('객실 전용 욕실', 'Private bathroom', '客室専用バスルーム', '独立卫浴', '獨立衛浴')),
+        space('shower', L('샤워 공간', 'Shower', 'シャワー', '淋浴间', '淋浴間')),
+        ...roomPhotos(['003', '009', '020', '039', '040'], vanity),
+      ],
+    },
+    {
+      id: 'lounge', label: lounge,
+      items: [
+        space('lounge-wide', lounge), space('lounge-table', lounge),
+        space('window-seats', L('라운지 창가 좌석', 'Lounge window seats', '窓際の席', '窗边座位', '窗邊座位')),
+        [image('lounge.webp'), lounge],
+      ],
+    },
+    {
+      id: 'facilities', label: L('편의시설', 'Facilities', '館内設備', '设施', '設施'),
+      items: [
+        [image('kiosk.webp'), L('체크인 키오스크', 'Check-in kiosk', 'チェックイン機', '入住自助机', '入住自助機')],
+        [image('laundry.webp'), L('공용 세탁시설', 'Laundry facilities', '共用ランドリー', '洗衣设施', '洗衣設施')],
+        space('hallway', hall), space('floor-signs', hall), space('guest-floor', hall),
+      ],
+    },
+    {
+      id: 'exterior', label: exterior,
+      items: [
+        space('exterior', L('선일빌딩 외관', 'Sunil Building exterior', 'ソニルビル外観', 'Sunil大厦外观', 'Sunil大樓外觀')),
+        [image('building-entrance.webp'), L('건물 입구', 'Building entrance', '建物入口', '大楼入口', '大樓入口')],
+      ],
+    },
   ];
   const checkin = L('체크인', 'Check-in', 'チェックイン', '入住', '入住');
   const checkout = L('체크아웃', 'Check-out', 'チェックアウト', '退房', '退房');

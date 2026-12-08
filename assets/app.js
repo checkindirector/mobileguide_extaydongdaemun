@@ -10,6 +10,7 @@ for (const id of devicePages) {
   page.dataset.screen = id;
   $('main').append(page);
 }
+const tours = window.extayTours;
 const screens = new Map($$('.screen[data-screen]').map(screen => [screen.dataset.screen, screen]));
 const langCode = { ko:'KR', en:'EN', ja:'JP', zh:'CN', 'zh-TW':'TW' };
 const languageKey = 'extay-dongdaemun-lang';
@@ -289,7 +290,7 @@ function renderEditorial() {
 function renderHome(){renderEditorial();const x=c();$('#essentialsMap').href=lang==='ko'?D.maps.naver:D.maps.google;const heroEyebrow=$('.landing-hero .eyebrow');if(heroEyebrow)heroEyebrow.textContent=t(D.heroSubtitle);const gallerySub=$('.previous-gallery-subtitle');if(gallerySub)gallerySub.textContent=x.gallery;const galleryHeadline=$('.gallery-head h2');if(galleryHeadline)galleryHeadline.textContent=x.gallery;$('#aiTitle').textContent=x.ask;$('#conciergeAskInput').placeholder=x.placeholder;$$('.quick-tile b').forEach((e,i)=>e.textContent=x.quick[i]);$('.essentials-title').textContent=x.essTitle;$('.essentials-sub').textContent=x.essSub;$$('.essentials-link span:first-child').forEach((e,i)=>e.textContent=x.links[i]);const gh=$('.home-gallery-head h2');if(gh)gh.textContent=x.gallery;const ga=$('.home-gallery-all');if(ga)ga.textContent=x.all;const homeGallery=D.homeGallery||D.gallery;$$('.previous-gallery-mosaic img').forEach((e,i)=>{if(homeGallery[i]){e.src=homeGallery[i][0];e.alt=t(homeGallery[i][1])}});$('.getting-title').textContent=x.location;$$('.getting-actions a span:last-child').forEach((e,i)=>e.textContent=[x.naverMap,x.googleMap][i]);$('.airport-access-copy strong').textContent=x.airport;$('.nearby-title').textContent=x.nearby;$('.nearby-all span:first-child').textContent=x.nearbyAll;$('.stay-guide-title').textContent=x.often;const info=$$('#stayGuide .stay-info-link span:last-child');[x.use,x.laundry,x.trash].forEach((v,i)=>info[i].textContent=v);$('#homeAddress').textContent=t(D.address);$('#homeStation').textContent=t(D.station);$('#homeContact').textContent=t(D.contact);const homeHelp=D.pages.checkin.sections.find(s=>!s.steps),homeHelpTitle=$('#homeHelpTitle');if(homeHelp&&homeHelpTitle)homeHelpTitle.textContent=t(homeHelp.title);$('#essentialsGrid').innerHTML=D.essentials.map((e,i)=>'<div class="essential-item"><span class="essential-icon"><span class="mi">'+['login','logout','key','location_on'][i]+'</span></span><span class="essential-copy"><small>'+esc(t(e.label))+'</small><strong>'+esc(t(e.value))+'</strong></span></div>').join('');
 const picks = D.pages.nearby.homePicks.map(id => D.pages.nearby.places.find(place => place.id === id));
 $('#homeNearby').innerHTML = picks.map(place =>
-  '<button class="nearby-card" type="button" data-go="restaurants"><span class="nearby-card-media">' +
+  '<button class="nearby-card" type="button" data-go="restaurants" data-place="' + esc(place.id) + '"><span class="nearby-card-media">' +
   placeMedia(place) + '</span><span class="nearby-card-copy"><span class="nearby-card-label">' +
   esc(t(place.walk)) + '</span><strong>' + esc(t(place.name)) + '</strong><p>' +
   esc(t(place.text)) + '</p><span class="mi">arrow_forward</span></span></button>'
@@ -339,10 +340,55 @@ function guideUrl(name) {
   return url;
 }
 
+// Keep each visit independent, including repeated visits to the same list.
+history.scrollRestoration = 'manual';
+const visits = new Map();
+let currentEntry = history.state?.entry ?? 0;
+let lastEntry = currentEntry;
+
+function rememberVisit() {
+  const screen = $('.screen.active');
+  const state = { y: window.scrollY, open: $$('details', screen).map(item => item.open) };
+  switch (screen.dataset.screen) {
+    case 'restaurants':
+      state.category = restaurantCategory;
+      state.query = restaurantQuery;
+      break;
+    case 'tours':
+      state.tour = tours.state();
+      break;
+    case 'gallery':
+      state.gallery = galleryCategory;
+      break;
+    case 'airport':
+    case 'airport-departure':
+      state.airport = selectedAirport;
+      break;
+  }
+  visits.set(currentEntry, state);
+}
+
+function restoreVisit(name, state) {
+  if (!state) return;
+  if (name === 'restaurants') {
+    restaurantCategory = state.category;
+    restaurantQuery = state.query;
+    renderRestaurants();
+  }
+  if (state.tour) tours.restore(state.tour);
+  if (state.gallery) {
+    galleryCategory = state.gallery;
+    renderGallery();
+  }
+  if (state.airport != null) airportSelectors.forEach(select => select(state.airport));
+  $$('details', screens.get(name)).forEach((item, i) => { item.open = !!state.open[i]; });
+}
+
 function updateGuideUrl(name, replace = false) {
   const url = guideUrl(name);
   if (!replace && url.href === location.href) return;
-  const state = { screen: name, language: lang };
+  if (!replace) currentEntry = ++lastEntry;
+  const state = { screen: name, language: lang, entry: currentEntry };
   if (replace) history.replaceState(state, '', url);
   else history.pushState(state, '', url);
 }
@@ -510,8 +556,32 @@ function restaurantDetails(place) {
 }
 
 function restaurantLabels(){return({ko:{reviews:'리뷰',places:'곳',detail:'상세',empty:'검색 결과가 없습니다. 다른 키워드를 입력해 보세요.'},en:{reviews:'reviews',places:'places',detail:'Detail',empty:'No matches. Try another search.'},ja:{reviews:'口コミ',places:'店',detail:'詳細',empty:'検索結果がありません。別のキーワードをお試しください。'},zh:{reviews:'条评论',places:'家',detail:'详情',empty:'没有搜索结果，请尝试其他关键词。'}, "zh-TW":{reviews:"條評論",places:"家",detail:"詳情",empty:"沒有搜尋結果，請嘗試其他關鍵字。"}})[lang]}
-function renderRestaurantCards(){const p=D.pages.nearby,l=restaurantLabels(),q=restaurantQuery.trim().toLocaleLowerCase(lang);const places=p.places.filter(s=>{const category=restaurantCategory==='all'||(restaurantCategory==='host'?s.host:s.categories.includes(restaurantCategory));const hay=[t(s.name),t(s.category),t(s.text),p.info[s.id]?.address,...t(s.tags)].join(' ').toLocaleLowerCase(lang);return category&&(!q||hay.includes(q))});const list=$('#restaurantCards'),empty=$('#restaurantsEmpty');if(!list)return;const hostPick=$('#restaurantHostPick');if(hostPick){const showHostPick=restaurantCategory==='host';hostPick.hidden=!showHostPick;hostPick.style.display=showHostPick?'':'none'};list.innerHTML=places.map(s=>'<article class="restaurant-card '+(s.host?'is-host':'')+'"><figure class="restaurant-photo">'+placeMedia(s)+''+(s.host?'<span class="restaurant-photo-pick"><span class="mi">hotel_class</span> HOST’S PICK</span>':'')+'</figure><div class="restaurant-body"><div class="restaurant-top"><h3 class="restaurant-name">'+esc(t(s.name))+'</h3><span class="restaurant-badge">'+esc(t(s.category))+'</span></div><div class="restaurant-rating"><span>'+esc(t(s.walk))+'</span></div><p class="restaurant-note">'+esc(t(s.text))+'</p><div class="restaurant-tags">'+t(s.tags).map(tag=>'<span>'+esc(tag)+'</span>').join('')+'</div>'+restaurantDetails(s)+'<div class="restaurant-actions"><a class="primary" href="'+esc(s.naver)+'" target="_blank" rel="noopener"><span class="mi">location_on</span>Naver</a><a href="'+esc(s.google)+'" target="_blank" rel="noopener"><span class="mi">map</span>Google</a>'+(s.detailUrl?'<a href="'+esc(s.detailUrl)+'" target="_blank" rel="noopener"><span class="mi">open_in_new</span>'+l.detail+'</a>':'')+'</div></div></article>').join('');empty.style.display=places.length?'none':'block';$('#restaurantCount').textContent=places.length;$('#restaurantCategoryLabel').textContent=t(p.categories.find(c=>c.id===restaurantCategory)?.label||p.categories[1].label)}
-function renderRestaurants(){const p=D.pages.nearby,l=restaurantLabels();$('.restaurants-hero .section-kicker').textContent=p.kicker;$('.restaurants-hero h2').textContent=t(p.title);$('.restaurants-hero p:last-child').textContent=t(p.summary);$('.restaurants-hero').style.backgroundImage="linear-gradient(180deg,rgba(35,26,18,.12),rgba(35,26,18,.86)),url('"+p.hero+"')";$('#restaurantsContent').innerHTML='<div class="restaurants-controls"><div class="restaurants-filter" role="tablist" aria-label="Restaurant categories">'+p.categories.map(cat=>'<button class="restaurant-chip '+(cat.id===restaurantCategory?'active':'')+'" type="button" data-restaurant-category="'+cat.id+'">'+esc(t(cat.label))+'</button>').join('')+'</div><label class="restaurant-search"><span class="mi">search</span><input id="restaurantSearch" type="search" value="'+esc(restaurantQuery)+'" placeholder="'+esc(t(p.searchPlaceholder))+'"></label></div><section class="restaurant-host-pick" id="restaurantHostPick"><div class="restaurant-host-pick-head"><span class="restaurant-host-pick-icon"><span class="mi">hotel_class</span></span><div><small>HOST’S PICK</small><strong>'+esc(t(p.hostTitle))+'</strong></div></div></section><div class="restaurant-summary"><b><span id="restaurantCount">0</span> '+l.places+'</b><span id="restaurantCategoryLabel"></span></div><div class="restaurants-list" id="restaurantCards"></div><div class="restaurants-empty" id="restaurantsEmpty">'+esc(l.empty)+'</div>';$$('[data-restaurant-category]').forEach(b=>b.onclick=()=>{restaurantCategory=b.dataset.restaurantCategory;$$('[data-restaurant-category]').forEach(x=>x.classList.toggle('active',x===b));renderRestaurantCards()});$('#restaurantSearch').oninput=e=>{restaurantQuery=e.target.value;renderRestaurantCards()};renderRestaurantCards()}
+function renderRestaurantCards(){const p=D.pages.nearby,l=restaurantLabels(),q=restaurantQuery.trim().toLocaleLowerCase(lang);const places=p.places.filter(s=>{const category=restaurantCategory==='all'||(restaurantCategory==='host'?s.host:s.categories.includes(restaurantCategory));const hay=[...Object.values(s.name),t(s.category),t(s.text),p.info[s.id]?.address,...t(s.tags)].join(' ').toLocaleLowerCase(lang);return category&&(!q||hay.includes(q))});const list=$('#restaurantCards'),empty=$('#restaurantsEmpty');if(!list)return;const hostPick=$('#restaurantHostPick');if(hostPick){const showHostPick=restaurantCategory==='host';hostPick.hidden=!showHostPick;hostPick.style.display=showHostPick?'':'none'};list.innerHTML=places.map(s=>'<article tabindex="-1" data-place-id="'+esc(s.id)+'" class="restaurant-card '+(s.host?'is-host':'')+'"><figure class="restaurant-photo">'+placeMedia(s)+''+(s.host?'<span class="restaurant-photo-pick"><span class="mi">hotel_class</span> HOST’S PICK</span>':'')+'</figure><div class="restaurant-body"><div class="restaurant-top"><h3 class="restaurant-name">'+esc(t(s.name))+'</h3><span class="restaurant-badge">'+esc(t(s.category))+'</span></div><div class="restaurant-rating"><span>'+esc(t(s.walk))+'</span></div><p class="restaurant-note">'+esc(t(s.text))+'</p><div class="restaurant-tags">'+t(s.tags).map(tag=>'<span>'+esc(tag)+'</span>').join('')+'</div>'+restaurantDetails(s)+'<div class="restaurant-actions"><a class="primary" href="'+esc(s.naver)+'" target="_blank" rel="noopener"><span class="mi">location_on</span>Naver</a><a href="'+esc(s.google)+'" target="_blank" rel="noopener"><span class="mi">map</span>Google</a>'+(s.detailUrl?'<a href="'+esc(s.detailUrl)+'" target="_blank" rel="noopener"><span class="mi">open_in_new</span>'+l.detail+'</a>':'')+'</div></div></article>').join('');empty.style.display=places.length?'none':'block';$('#restaurantCount').textContent=places.length;$('#restaurantCategoryLabel').textContent=t(p.categories.find(c=>c.id===restaurantCategory)?.label||p.categories[1].label)}
+function renderRestaurants(){const p=D.pages.nearby,l=restaurantLabels();$('.restaurants-hero .section-kicker').textContent=p.kicker;$('.restaurants-hero h2').textContent=t(p.title);$('.restaurants-hero p:last-child').textContent=t(p.summary);$('.restaurants-hero').style.backgroundImage="linear-gradient(180deg,rgba(35,26,18,.12),rgba(35,26,18,.86)),url('"+p.hero+"')";$('#restaurantsContent').innerHTML='<div class="restaurants-controls"><div class="restaurants-filter" role="group" aria-label="Restaurant categories">'+p.categories.map(cat=>'<button class="restaurant-chip '+(cat.id===restaurantCategory?'active':'')+'" type="button" data-restaurant-category="'+cat.id+'">'+esc(t(cat.label))+'</button>').join('')+'</div><label class="restaurant-search"><span class="mi">search</span><input id="restaurantSearch" type="search" value="'+esc(restaurantQuery)+'" placeholder="'+esc(t(p.searchPlaceholder))+'"></label></div><section class="restaurant-host-pick" id="restaurantHostPick"><div class="restaurant-host-pick-head"><span class="restaurant-host-pick-icon"><span class="mi">hotel_class</span></span><div><small>HOST’S PICK</small><strong>'+esc(t(p.hostTitle))+'</strong></div></div></section><div class="restaurant-summary"><b><span id="restaurantCount">0</span> '+l.places+'</b><span id="restaurantCategoryLabel"></span></div><div class="restaurants-list" id="restaurantCards"></div><div class="restaurants-empty" id="restaurantsEmpty">'+esc(l.empty)+'</div>';
+  const search = $('#restaurantSearch');
+  const filters = $$('[data-restaurant-category]');
+  function filterBy(category) {
+    restaurantCategory = category;
+    filters.forEach(button => {
+      const selected = button.dataset.restaurantCategory === category;
+      button.classList.toggle('active', selected);
+      button.setAttribute('aria-pressed', String(selected));
+    });
+    renderRestaurantCards();
+  }
+  filters.forEach(button => {
+    button.onclick = () => {
+      search.value = restaurantQuery = '';
+      filterBy(button.dataset.restaurantCategory);
+    };
+  });
+  search.oninput = () => {
+    restaurantQuery = search.value;
+    filterBy('all');
+  };
+  search.setAttribute('aria-label', t(p.searchPlaceholder));
+  filterBy(restaurantCategory);
+}
 
 function renderWifi() {
   const wifi = D.pages.wifi;
@@ -563,7 +633,12 @@ function renderGuides() {
   $('.screen[data-screen="laundry"] .page-title').textContent=t(l.title);$('#laundryContent').innerHTML=deviceCard(washer,'washer');const w=D.pages.trash;$('.screen[data-screen="trash"] .page-title').textContent=t(w.title);$('#trashContent').innerHTML='<article class="device trash-guide-card"><div class="device-header"><span class="circle"><span class="mi">delete_sweep</span></span><div><h3>'+esc(t(w.sections[0].title))+'</h3></div></div><div class="device-body"><p>'+esc(t(w.summary))+'</p>'+steps(w.sections[0].steps)+imageFigure(w.hero,t(w.title))+'</div></article>';}
 function currentGalleryCategory(){return D.galleryCategories?.find(category=>category.id===galleryCategory)||D.galleryCategories?.[0]||{id:'exterior',label:{ko:'전경',en:'Exterior',ja:'外観',zh:'外景', "zh-TW":"外景"},items:D.gallery};}
 function currentGalleryItems(){return currentGalleryCategory().items||D.gallery;}
-function renderGallery(){const categories=D.galleryCategories||[],items=currentGalleryItems(),tabs=$('#galleryCategoryTabs'),magazine=$('#galleryMagazine');if(tabs)tabs.innerHTML=categories.map(category=>'<button class="gallery-category '+(category.id===galleryCategory?'active':'')+'" type="button" role="tab" aria-selected="'+(category.id===galleryCategory?'true':'false')+'" data-gallery-category="'+category.id+'">'+esc(t(category.label))+'</button>').join('');if(magazine)magazine.innerHTML=items.map((item,index)=>'<button class="gallery-magazine-card" type="button" data-gallery-lightbox-index="'+index+'" data-fullscreen-image="'+esc(item[0])+'" data-fullscreen-title="'+esc(t(item[1]))+'" aria-label="'+esc(t(item[1]))+' 크게 보기"><img src="'+esc(item[0])+'" alt="'+esc(t(item[1]))+'" loading="lazy"><span>'+String(index+1).padStart(2,'0')+'</span></button>').join('');}
+function renderGallery(){
+  const categories=D.galleryCategories,items=currentGalleryItems(),tabs=$('#galleryCategoryTabs'),magazine=$('#galleryMagazine');
+  tabs.setAttribute('aria-label', c().gallery);
+  magazine.dataset.category = galleryCategory;
+  const zoom = {ko:'크게 보기',en:'Enlarge',ja:'拡大',zh:'放大', 'zh-TW':'放大'}[lang];
+  if(tabs)tabs.innerHTML=categories.map(category=>'<button class="gallery-category '+(category.id===galleryCategory?'active':'')+'" type="button" aria-pressed="'+(category.id===galleryCategory?'true':'false')+'" data-gallery-category="'+category.id+'">'+esc(t(category.label))+'</button>').join('');if(magazine)magazine.innerHTML=items.map((item,index)=>'<button class="gallery-magazine-card" type="button" data-gallery-lightbox-index="'+index+'" data-fullscreen-image="'+esc(item[0])+'" data-fullscreen-title="'+esc(t(item[1]))+'" aria-label="'+esc(t(item[1]))+' '+zoom+' '+(index+1)+'"><img src="'+esc(item[0])+'" alt="'+esc(t(item[1]))+'" loading="lazy"><span>'+String(index+1).padStart(2,'0')+'</span></button>').join('');}
 function clampLightbox(value,min,max){return Math.max(min,Math.min(max,value));}
 function applyLightboxTransform(){const image=$('#imageLightboxImg'),lightbox=$('#imageLightbox'),stage=$('#imageLightboxStage');if(!image||!lightbox||!stage||!lightboxBaseWidth||!lightboxBaseHeight)return;const width=lightboxBaseWidth*lightboxScale,height=lightboxBaseHeight*lightboxScale,maxX=Math.max(0,(width-stage.clientWidth)/2),maxY=Math.max(0,(height-stage.clientHeight)/2);lightboxOffsetX=clampLightbox(lightboxOffsetX,-maxX,maxX);lightboxOffsetY=clampLightbox(lightboxOffsetY,-maxY,maxY);image.style.setProperty('--lightbox-width',width.toFixed(1)+'px');image.style.setProperty('--lightbox-height',height.toFixed(1)+'px');image.style.setProperty('--lightbox-x',lightboxOffsetX.toFixed(1)+'px');image.style.setProperty('--lightbox-y',lightboxOffsetY.toFixed(1)+'px');lightbox.classList.toggle('is-zoomed',lightboxScale>1.01);}
 function measureLightboxImage(){const image=$('#imageLightboxImg'),lightbox=$('#imageLightbox'),stage=$('#imageLightboxStage');if(!image?.naturalWidth||!image.naturalHeight||!stage?.clientWidth||!stage.clientHeight)return;const fit=Math.min(stage.clientWidth/image.naturalWidth,stage.clientHeight/image.naturalHeight);lightboxBaseWidth=image.naturalWidth*fit;lightboxBaseHeight=image.naturalHeight*fit;applyLightboxTransform();lightbox.classList.add('is-image-ready');}
@@ -617,7 +692,59 @@ function armHeroCarousel() {
   scheduleHeroAuto();
 }
 
+const launcher = $('#conciergeWidget');
+let lastScroll = 0;
+let launcherFrame = 0;
+
+function resetLauncherPosition() {
+  lastScroll = Math.max(0, window.scrollY);
+  launcher.classList.remove('scroll-hidden');
+  launcher.style.removeProperty('--lift');
+  positionLauncher();
+}
+
+function positionLauncher() {
+  if (launcherFrame) return;
+  launcherFrame = requestAnimationFrame(() => {
+    launcherFrame = 0;
+    if (launcher.classList.contains('scroll-hidden')) return;
+    if (document.body.matches('.is-home:not(.hero-scrolled)')) {
+      launcher.style.removeProperty('--lift');
+      return;
+    }
+    // Clear map actions and other controls that share the bottom right corner.
+    const left = launcher.getBoundingClientRect().left;
+    const bottom = $('.bottom').getBoundingClientRect().top - 12;
+    const actions = $$('.screen.active :is(.restaurant-actions,.leg-links,.route-sources,.getting-actions,.transport-actions,.transport-source-link,.ota-link-list,.place-details a)');
+    const rects = actions.map(el => el.getBoundingClientRect())
+      .filter(rect => rect.right > left && rect.top < bottom && rect.bottom > bottom - 180)
+      .sort((a, b) => b.bottom - a.bottom);
+    let lift = 0;
+    for (const rect of rects) {
+      if (rect.bottom > bottom - lift - 52 && rect.top < bottom - lift) {
+        lift = bottom - rect.top + 8;
+      }
+    }
+    launcher.style.setProperty('--lift', lift + 'px');
+  });
+}
+
+function onGuideScroll() {
+  const y = Math.max(0, window.scrollY);
+  if (Math.abs(y - lastScroll) >= 8 || y === 0) {
+    const hide = y > lastScroll && y > 24;
+    launcher.classList.toggle('scroll-hidden', hide);
+    if (hide && !$('#chatGreeting').hidden) dismissChatGreeting();
+    lastScroll = y;
+  }
+  positionLauncher();
+}
+
 function initMotion() {
+  window.addEventListener('scroll', onGuideScroll, { passive: true });
+  window.addEventListener('resize', positionLauncher);
+  document.addEventListener('toggle', positionLauncher, true);
+  document.addEventListener('click', positionLauncher);
   window.addEventListener('scroll', updateHeroMotion, { passive: true });
   window.addEventListener('resize', updateHeroMotion);
   document.body.classList.add('motion-ready');
@@ -692,10 +819,21 @@ zh:{scope:'为您解答 Extay Dongdaemun 住宿相关问题。',suggestions:['�
 }[lang];
 $('.chat-head p').textContent=ui.scope;$$('.suggestion').forEach((button,index)=>button.textContent=ui.suggestions[index]);$('#toast').textContent=ui.copied;$('#menuTop').setAttribute('aria-label',ui.menu);$('#menuPanel').setAttribute('aria-label',ui.menu);$('#closeMenu').setAttribute('aria-label',ui.close);$('#homeLangToggle').setAttribute('aria-label',ui.language);
 }
-function renderAll(){renderChatLauncher();renderChatLabels();document.documentElement.lang=lang;$('#homeLangText').textContent=langCode[lang];renderMenu();renderHome();$('#conciergeGreeting').textContent=c().greeting;renderStayStory();renderCheckin();renderRulesPage();renderBookingLinks();renderTransport();renderDeparture();renderRestaurants();renderWifi();renderGuides();renderGallery();renderGuidebook();$('.chat-log .msg.bot').textContent=c().hello;$('.chat-note').textContent=c().note;$('#chatInput').placeholder=c().question;}
-function show(name, push = true) {
+function renderAll(){renderChatLauncher();renderChatLabels();document.documentElement.lang=lang;$('#homeLangText').textContent=langCode[lang];renderMenu();renderHome();$('#conciergeGreeting').textContent=c().greeting;renderStayStory();renderCheckin();renderRulesPage();renderBookingLinks();renderTransport();renderDeparture();renderRestaurants();tours.render();renderWifi();renderGuides();renderGallery();renderGuidebook();$('.chat-log .msg.bot').textContent=c().hello;$('.chat-note').textContent=c().note;$('#chatInput').placeholder=c().question;}
+function show(name, push = true, placeId = '') {
+  if (push) rememberVisit();
+  const visit = push ? null : visits.get(currentEntry);
   if (!screens.has(name)) name = 'home';
   const previous = $('.screen.active')?.dataset.screen || '';
+  restoreVisit(name, visit);
+  if (placeId && name === 'restaurants') {
+    restaurantCategory = 'all';
+    restaurantQuery = '';
+    renderRestaurants();
+  }
+  if (placeId && name === 'tours') {
+    tours.restore({selectedCourse: 0, category: 'all', query: ''});
+  }
   markScreenExiting(previous, name);
   screens.forEach((screen, id) => screen.classList.toggle('active', id === name));
 
@@ -707,13 +845,27 @@ function show(name, push = true) {
   updateHeroSlideState();
   closeHomeLanguage();
   closeMenu();
-  window.scrollTo({ top: 0, behavior: 'instant' });
+  const card = placeId && $$('[data-place-id]', screens.get(name)).find(item => item.dataset.placeId === placeId);
+  if (card) {
+    if (!$('#chatGreeting').hidden) dismissChatGreeting();
+    const details = $('details', card);
+    if (details) details.open = true;
+    card.classList.add('is-visible');
+    // Scroll the window only. The exiting page temporarily overflows the app wrapper.
+    const top = window.scrollY + card.getBoundingClientRect().top - $('.top').offsetHeight - 14;
+    window.scrollTo({top, behavior: 'instant'});
+    card.focus({ preventScroll: true });
+  } else {
+    window.scrollTo({ top: visit?.y ?? 0, behavior: 'instant' });
+  }
+  updateHeroMotion();
+  resetLauncherPosition();
   refreshMotionForScreen(name);
   if (name === 'home') scheduleHeroAuto();
   else clearTimeout(heroAutoTimer);
   if (push) {
     updateGuideUrl(name);
-    focusScreen(name);
+    if (!card) focusScreen(name);
   }
 }
 
@@ -749,9 +901,9 @@ document.addEventListener('click',e=>{const go=e.target.closest('[data-go]');if(
     if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
   }
-  show(go.dataset.go);
+  show(go.dataset.go, true, go.dataset.place);
   return;
-}const categoryButton=e.target.closest('[data-gallery-category]');if(categoryButton){galleryCategory=categoryButton.dataset.galleryCategory;renderGallery();observeMotionTargets($('.screen[data-screen="gallery"]'));return}const cp=e.target.closest('[data-copy]');if(cp){
+}const categoryButton=e.target.closest('[data-gallery-category]');if(categoryButton){galleryCategory=categoryButton.dataset.galleryCategory;renderGallery();$('#galleryCategoryTabs .active').focus({preventScroll:true});observeMotionTargets($('.screen[data-screen="gallery"]'));return}const cp=e.target.closest('[data-copy]');if(cp){
   navigator.clipboard?.writeText(cp.dataset.copy).then(()=>{
     $('#toast').textContent=t(D.ui.copied);
     $('#toast').classList.add('show');
@@ -886,6 +1038,9 @@ async function ask(question) {
 }
 $('#chatForm').onsubmit=e=>{e.preventDefault();ask($('#chatInput').value)};$('#conciergeAskForm').onsubmit=e=>{e.preventDefault();ask($('#conciergeAskInput').value);$('#conciergeAskInput').value=''};$$('.suggestion').forEach(b=>b.onclick=()=>ask(b.textContent));
 window.addEventListener('popstate', event => {
+  rememberVisit();
+  currentEntry = event.state?.entry ?? 0;
+  lastEntry = Math.max(currentEntry, lastEntry);
   const nextLanguage = languageFromLocation(event.state);
   if (nextLanguage !== lang) {
     lang = nextLanguage;

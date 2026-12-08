@@ -72,7 +72,7 @@
 
   function card(place) {
     const l = labels();
-    return `<article class="restaurant-card tour-card">
+    return `<article class="restaurant-card tour-card" tabindex="-1" data-place-id="${esc(place.id)}">
       ${cover(place)}
       <div class="restaurant-card-body">
         <div class="restaurant-card-top"><div><p class="restaurant-category">${esc((t(place.tags) || []).slice(0, 2).join(' · '))}</p><h3>${esc(t(place.name))}</h3></div>${place.host ? '<span class="restaurant-pick-badge"><span class="mi">hotel_class</span> PICK</span>' : ''}</div>
@@ -211,17 +211,26 @@
     if (homeTitle) homeTitle.textContent = homeLabels[0];
     if (browseLabel) browseLabel.textContent = homeLabels[1];
     root.innerHTML = DATA.places.filter((place) => place.host).slice(0, 2).map((place) => `
-      <button class="nearby-card tour-home-card" type="button" data-go="tours">
+      <button class="nearby-card tour-home-card" type="button" data-go="tours" data-place="${esc(place.id)}">
         ${cover(place, true)}
         <span class="nearby-card-copy"><small>${esc(t(place.travel))}</small><strong>${esc(t(place.name))}</strong><span>${esc((t(place.tags) || []).slice(0, 2).join(' · '))}</span></span>
         <span class="mi">arrow_forward</span>
       </button>`).join('');
   }
 
-  renderTours();
-  renderHomeTours();
-  new MutationObserver(() => {
-    renderTours();
-    renderHomeTours();
-  }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+  window.extayTours = {
+    render() {
+      renderTours();
+      renderHomeTours();
+    },
+    state() {
+      return { selectedCourse, category, query };
+    },
+    restore(state) {
+      selectedCourse = state.selectedCourse;
+      category = state.category;
+      query = state.query;
+      renderTours();
+    },
+  };
 })();
