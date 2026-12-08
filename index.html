@@ -24,7 +24,7 @@
   <link rel="preload" href="/assets/font/oxanium-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/font/material-symbols-outlined.woff2" as="font" type="font/woff2" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/styles.css?v=20261208-ux2">
+  <link rel="stylesheet" href="/assets/styles.css?v=20261208-quick6">
   <script type="application/ld+json">
     {"@context":"https://schema.org","@type":"Hostel","name":"익스테이 동대문","alternateName":"Extay Dongdaemun","url":"https://extaydongdaemun-guide.vercel.app/","checkinTime":"15:00","checkoutTime":"11:00","image":"https://extaydongdaemun-guide.vercel.app/assets/images/extay-dongdaemun-og.jpg","address":{"@type":"PostalAddress","streetAddress":"종로 294 선일빌딩 4층","addressLocality":"종로구","addressRegion":"서울특별시","addressCountry":"KR"}}
   </script>
@@ -41,7 +41,20 @@
   <a class="hero-booking-link" data-go="booking" href="?guide=booking"><span class="mi" aria-hidden="true">event_available</span><span id="heroBookingLabel">예약하기</span></a>
   <button class="scroll-cue" type="button" data-scroll-target="#quickAccess">SCROLL<span class="mi">keyboard_arrow_down</span></button>
 </div></div></section>
-<section class="hotel-section" id="quickAccess"><div class="concierge-hub"><div class="concierge-intro"><div><p class="concierge-kicker">EXTAY DONGDAEMUN CONCIERGE</p><h2 class="concierge-heading" id="aiTitle">무엇을 도와드릴까요?</h2><p class="concierge-greeting" id="conciergeGreeting">필요한 정보를 바로 찾아드릴게요.</p></div><img class="concierge-brand-logo" src="assets/images/extay-logo.svg" alt="EXTAY DONGDAEMUN"></div><form class="concierge-ask" id="conciergeAskForm"><input id="conciergeAskInput" type="text" aria-label="숙소 안내 검색" autocomplete="off" placeholder="체크인, 교통, Wi-Fi를 물어보세요."><button type="submit" aria-label="질문 보내기"><span class="mi">arrow_upward</span></button></form><div class="quick-access-grid"><button class="quick-tile" type="button" data-go="checkin"><span class="mi">login</span><b>체크인</b></button><button class="quick-tile" type="button" data-go="transport"><span class="mi">near_me</span><b>찾아오는 길</b></button><button class="quick-tile" type="button" data-go="wifi"><span class="mi">wifi</span><b>Wi-Fi</b></button><button class="quick-tile" type="button" data-go="appliances"><span class="mi">room_service</span><b>시설 이용</b></button></div></div></section>
+<section class="hotel-section" id="quickAccess"><div class="concierge-hub"><div class="concierge-intro"><div><p class="concierge-kicker">EXTAY DONGDAEMUN CONCIERGE</p><h2 class="concierge-heading" id="aiTitle">무엇을 도와드릴까요?</h2><p class="concierge-greeting" id="conciergeGreeting">필요한 정보를 바로 찾아드릴게요.</p></div><img class="concierge-brand-logo" src="assets/images/extay-logo.svg" alt="EXTAY DONGDAEMUN"></div><form class="concierge-ask" id="conciergeAskForm"><input id="conciergeAskInput" type="text" aria-label="숙소 안내 검색" autocomplete="off" placeholder="체크인, 교통, Wi-Fi를 물어보세요."><button type="submit" aria-label="질문 보내기"><span class="mi">arrow_upward</span></button></form>
+  <div class="quick-access-heading">
+    <span id="quickAccessTitle">자주 찾는 안내</span>
+    <span class="quick-access-count" aria-hidden="true">TOP 6</span>
+  </div>
+  <div class="quick-access-grid" role="group" aria-labelledby="quickAccessTitle">
+    <button class="quick-tile" type="button" data-go="checkin"><span class="mi" aria-hidden="true">login</span><b>체크인</b></button>
+    <button class="quick-tile" type="button" data-go="transport"><span class="mi" aria-hidden="true">near_me</span><b>찾아오는 길</b></button>
+    <button class="quick-tile" type="button" data-go="airport-transfers"><span class="mi" aria-hidden="true">flight_land</span><b>공항 교통편</b></button>
+    <button class="quick-tile" type="button" data-go="wifi"><span class="mi" aria-hidden="true">wifi</span><b>Wi-Fi</b></button>
+    <button class="quick-tile" type="button" data-go="appliances"><span class="mi" aria-hidden="true">tv</span><b>가전기기</b></button>
+    <button class="quick-tile" type="button" data-go="laundry"><span class="mi" aria-hidden="true">local_laundry_service</span><b>세탁 안내</b></button>
+  </div>
+</div></section>
 <section class="hotel-section stay-essentials"><div class="essentials-head"><p class="essentials-kicker">STAY ESSENTIALS</p><h2 class="essentials-title">숙소 정보 한 눈에 보기</h2><p class="essentials-sub">도착 전 꼭 필요한 정보만 모았습니다.</p></div><div class="essentials-grid" id="essentialsGrid"></div><div class="essentials-links"><button class="essentials-link" type="button" data-go="checkin"><span>체크인 정보 확인하기</span><span class="mi">chevron_right</span></button><a class="essentials-link" id="essentialsMap" href="https://map.naver.com/p/entry/place/1927545036" target="_blank" rel="noopener noreferrer"><span>숙소 주소 지도 바로 보기</span><span class="mi" aria-hidden="true">open_in_new</span></a></div></section>
 
 <section class="previous-gallery-preview"><div class="previous-gallery-heading"><div class="previous-gallery-title-copy"><h2>A stay in<br>Dongdaemun.</h2><p class="previous-gallery-kicker">ROOM PHOTOS</p><p class="previous-gallery-subtitle">객실 둘러보기</p></div><button type="button" data-go="gallery">VIEW ALL ↗</button></div><div class="previous-gallery-mosaic"><button type="button" data-go="gallery"><img src="assets/images/rooms/017.webp" alt="객실 전경"></button><button type="button" data-go="gallery"><img src="assets/images/rooms/037.webp" alt="객실 내 벙커 침대"></button><button type="button" data-go="gallery"><img src="assets/images/rooms/003.webp" alt="객실 세면대"></button></div></section>
@@ -126,10 +139,10 @@
 <button class="concierge-launcher" id="openChatFab" type="button" aria-label="익스테이 동대문 챗봇 열기" aria-controls="chatPanel" aria-expanded="false" aria-haspopup="dialog"><img src="assets/images/extay-logo.svg" alt="" width="38" height="44"><span class="concierge-launcher-caption" id="chatLauncherCompact">숙소 안내</span></button>
 </div>
 <div class="chat-backdrop" id="chatBackdrop"></div><section class="chat-panel" id="chatPanel" role="dialog" aria-modal="true" aria-label="EXTAY DONGDAEMUN CONCIERGE" inert><header class="chat-head"><div><h2>EXTAY DONGDAEMUN CONCIERGE</h2><p>숙소 이용 안내만 답변합니다.</p></div><button class="chat-close" id="closeChat" type="button" aria-label="상담창 닫기"><span class="mi">close</span></button></header><div class="chat-log" id="chatLog"><div class="msg bot">안녕하세요. 체크인, 교통, Wi-Fi, 기기 사용법을 물어보세요.</div></div><div><div class="chat-suggestions"><button class="suggestion">체크인은 몇 시야?</button><button class="suggestion">와이파이 알려줘</button><button class="suggestion">동대문역에서 어떻게 가?</button></div><div class="chat-note">비밀번호와 출입 코드는 예약 플랫폼 메시지에서 확인해 주세요.</div><form class="chat-form" id="chatForm"><textarea id="chatInput" rows="1" placeholder="질문을 입력하세요"></textarea><button class="send-btn"><span class="mi">arrow_upward</span></button></form></div></section><div class="toast" id="toast">복사했습니다</div>
-<script src="/assets/site-data.js?v=20261208-ux2"></script>
+<script src="/assets/site-data.js?v=20261208-quick6"></script>
 <script src="/assets/tour-data.js"></script>
 <script src="/assets/area-data.js?v=20261208-guide3"></script>
 <script src="/assets/tour-app.js?v=20261208-ux2"></script>
-<script src="/assets/app.js?v=20261208-ux2"></script>
+<script src="/assets/app.js?v=20261208-quick6"></script>
 </body>
 </html>
