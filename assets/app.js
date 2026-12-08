@@ -50,38 +50,94 @@ en:{ask:'How can we help?',greeting:'Find the information you need right away.',
 ja:{ask:'何をお手伝いしましょうか？',greeting:'必要な情報をすぐに見つけます。',placeholder:'チェックイン・交通・Wi-Fiについて聞く',quick:['チェックイン','アクセス','Wi-Fi','設備案内'],naverMap:'Naver Maps',googleMap:'Google Maps',essTitle:'宿泊情報をひと目で',essSub:'到着前に必要な情報をまとめました。',links:['チェックイン情報を見る','住所を地図で見る'],gallery:'客室を見る',all:'すべて見る →',location:'場所と交通',airport:'空港からExtay Dongdaemunまで',nearby:'周辺グルメ',nearbyAll:'周辺グルメを見る',often:'滞在中によく使う情報',use:'客室・設備案内',laundry:'洗濯案内',trash:'ごみ分別案内',tabs:['ホーム','Wi-Fi','設備','洗濯','ごみ'],hello:'チェックイン、交通、Wi-Fi、設備についてお尋ねください。',note:'パスワードと入館コードは予約メッセージでご確認ください。',question:'質問を入力'},
 zh:{ask:'需要什么帮助？',greeting:'立即为您找到所需信息。',placeholder:'询问入住、交通或 Wi-Fi。',quick:['入住','交通路线','Wi-Fi','设施使用'],naverMap:'Naver Maps',googleMap:'Google Maps',essTitle:'住宿信息一览',essSub:'汇总抵达前必需的信息。',links:['查看入住信息','在地图中查看地址'],gallery:'客房浏览',all:'查看全部 →',location:'位置与交通',airport:'从机场前往Extay Dongdaemun',nearby:'周边美食',nearbyAll:'查看周边美食',often:'住宿期间常用信息',use:'客房与设施指南',laundry:'洗衣指南',trash:'垃圾分类指南',tabs:['首页','Wi-Fi','设备','洗衣','垃圾'],hello:'可询问入住、交通、Wi-Fi或设备使用。',note:'密码和门禁码请查看预订平台消息。',question:'输入问题'}, "zh-TW":{ask:"需要什麼幫助？",greeting:"立即為您找到所需資訊。",placeholder:"詢問入住、交通或 Wi-Fi。",quick:["入住","交通路線","Wi-Fi","設施使用"],naverMap:"Naver Maps",googleMap:"Google Maps",essTitle:"住宿資訊一覽",essSub:"彙總抵達前必需的資訊。",links:["檢視入住資訊","在地圖中檢視地址"],gallery:"客房瀏覽",all:"檢視全部 →",location:"位置與交通",airport:"從機場前往Extay Dongdaemun",nearby:"周邊美食",nearbyAll:"查看周邊美食",often:"住宿期間常用資訊",use:"客房與設施指南",laundry:"洗衣指南",trash:"垃圾分類指南",tabs:["首頁","Wi-Fi","裝置","洗衣","垃圾"],hello:"可詢問入住、交通、Wi-Fi或裝置使用。",note:"密碼和門禁碼請檢視預訂平台訊息。",question:"輸入問題"}
 };
+const menuEntries = [
+  ['home', 'home'],
+  ['gallery', 'photo_library'],
+  ['airport-transfers', 'flight'],
+  ['transport', 'map'],
+  ['checkin', 'login'],
+  ['wifi', 'wifi'],
+  ['appliances', 'devices'],
+  ['facilities', 'room_service'],
+  ['rules', 'checklist'],
+  ['restaurants', 'restaurant'],
+  ['tours', 'near_me']
+];
 const menuCopy = {
   ko: {
-    gallery: '객실 둘러보기', transport: '찾아오는 길', checkin: '체크인·체크아웃', wifi: 'Wi-Fi',
-    facilities: '시설·세탁', appliances: '객실·시설 이용', laundry: '세탁 안내',
-    house: '이용 규칙·분리배출', rules: '숙소 이용 규칙', trash: '쓰레기 분리배출',
-    nearby: '주변 맛집·투어', restaurants: '주변 맛집', tours: '추천 근교 투어'
+    menu: ['전체 메뉴', '메뉴 닫기'], booking: '예약하기',
+    entries: [
+      ['홈', '익스테이 동대문 처음 화면'],
+      ['객실 둘러보기', '객실·공용 공간·욕실 사진'],
+      ['공항 교통편', '인천·김포공항 왕복'],
+      ['숙소 찾아오기', '주소·건물 입구·주차'],
+      ['체크인·체크아웃 및 짐 보관', '키오스크 이용과 보관 위치'],
+      ['Wi-Fi', '투숙객 네트워크 연결'],
+      ['가전기기 안내', '객실 냉난방과 TV 안내'],
+      ['공용 시설 안내', '객실·라운지, 쓰레기 배출, 세탁'],
+      ['숙소 이용 규칙', '함께 지켜 주실 투숙 규칙'],
+      ['주변 맛집', '동대문·광장시장 주변'],
+      ['추천 근교 투어', '동대문에서 출발하는 서울 산책']
+    ],
+    travel: ['이동 방향을 선택해 주세요.', '숙소로 오기', '인천·김포공항 → 익스테이 동대문', '공항으로 가기', '익스테이 동대문 → 인천·김포공항', '공항에서 숙소로', '공항 교통편으로 돌아가기'],
+    facilities: ['공용 시설 상세 안내','객실·라운지', '쓰레기 배출', '세탁', '객실 이용', '객실마다 전용 욕실이 있습니다. 사용한 수건은 객실의 타월 수거함에 넣어 주세요.']
   },
   en: {
-    gallery: 'Room Gallery', transport: 'Directions', checkin: 'Check-in & Checkout', wifi: 'Wi-Fi',
-    facilities: 'Facilities & Laundry', appliances: 'Room & Facility Guide', laundry: 'Laundry',
-    house: 'House Rules & Recycling', rules: 'House Rules', trash: 'Trash & Recycling',
-    nearby: 'Dining & Tours', restaurants: 'Nearby Restaurants', tours: 'Nearby Tours'
+    menu: ['All pages', 'Close menu'], booking: 'Book your stay',
+    entries: [
+      ['Home', 'EXTAY Dongdaemun at a glance'], ['Rooms', 'Rooms, shared spaces and bathrooms'],
+      ['Airport transfers', 'To and from Incheon and Gimpo'], ['Getting here', 'Address, entrance and parking'],
+      ['Check-in, checkout & luggage', 'Kiosk instructions and luggage storage'], ['Wi-Fi', 'Connect to the guest network'],
+      ['Appliances', 'Room climate control and TV'], ['Shared facilities', 'Rooms, lounge, waste and laundry'],
+      ['House rules', 'House rules for your stay'], ['Dining nearby', 'Dongdaemun and Gwangjang Market'],
+      ['Recommended tours', 'Explore Seoul from Dongdaemun']
+    ],
+    travel: ['Choose your direction.', 'To the property', 'Incheon or Gimpo Airport → EXTAY Dongdaemun', 'To the airport', 'EXTAY Dongdaemun → Incheon or Gimpo Airport', 'From the airport', 'Back to airport transfers'],
+    facilities: ['Shared facility guides','Room & lounge', 'Waste & recycling', 'Laundry', 'Your room', 'Each room has a private bathroom. Please put used towels in the room’s towel hamper.']
   },
   ja: {
-    gallery: '客室を見る', transport: 'アクセス', checkin: 'チェックイン・アウト', wifi: 'Wi-Fi',
-    facilities: '設備・ランドリー', appliances: '客室・設備の案内', laundry: 'ランドリー',
-    house: '宿泊ルール・ごみ分別', rules: '宿泊ルール', trash: 'ごみの分別・出し方',
-    nearby: '周辺グルメ・ツアー', restaurants: '周辺グルメ', tours: '近郊おすすめツアー'
+    menu: ['全メニュー', 'メニューを閉じる'], booking: '予約する',
+    entries: [
+      ['ホーム', 'EXTAY 東大門のトップ'], ['客室を見る', '客室・共用スペース・浴室の写真'],
+      ['空港アクセス', '仁川・金浦空港との往復'], ['宿への行き方', '住所・建物入口・駐車場'],
+      ['チェックイン・アウトと荷物預かり', '端末の操作と荷物置き場'], ['Wi-Fi', 'ゲスト用ネットワークに接続'],
+      ['家電の使い方', '客室の冷暖房とテレビ'], ['共用設備案内', '客室・ラウンジ、ごみ・洗濯'],
+      ['宿泊ルール', 'ご滞在中のお願い'], ['周辺グルメ', '東大門・広蔵市場周辺'], ['おすすめ観光コース', '東大門から歩くソウル']
+    ],
+    travel: ['移動する方向をお選びください。', '宿へ行く', '仁川・金浦空港 → EXTAY 東大門', '空港へ行く', 'EXTAY 東大門 → 仁川・金浦空港', '空港から宿へ', '空港アクセスに戻る'],
+    facilities: ['共用設備の詳細','客室・ラウンジ', 'ごみの分別', '洗濯', '客室のご利用', '各客室に専用バスルームがあります。使用済みタオルは客室の回収かごへ入れてください。']
   },
   zh: {
-    gallery: '客房浏览', transport: '交通指南', checkin: '入住与退房', wifi: 'Wi-Fi',
-    facilities: '设施与洗衣', appliances: '客房与设施指南', laundry: '洗衣指南',
-    house: '住宿规则与垃圾分类', rules: '住宿规则', trash: '垃圾分类与投放',
-    nearby: '周边美食与游览', restaurants: '周边美食', tours: '近郊推荐行程'
+    menu: ['全部菜单', '关闭菜单'], booking: '预订住宿',
+    entries: [
+      ['首页', 'EXTAY 东大门首页'], ['浏览客房', '客房、公共空间及浴室照片'],
+      ['机场交通', '往返仁川及金浦机场'], ['前往住宿', '地址、入口与停车'],
+      ['入住、退房与行李寄存', '自助机操作及寄存位置'], ['Wi-Fi', '连接住客网络'],
+      ['电器指南', '客房空调与电视'], ['公共设施', '客房、休息区、垃圾与洗衣'],
+      ['住宿规则', '入住期间须知'], ['周边美食', '东大门与广藏市场周边'], ['推荐游览路线', '从东大门出发探索首尔']
+    ],
+    travel: ['请选择出行方向。', '前往住宿', '仁川或金浦机场 → EXTAY 东大门', '前往机场', 'EXTAY 东大门 → 仁川或金浦机场', '从机场前往住宿', '返回机场交通'],
+    facilities: ['公共设施详情','客房与休息区', '垃圾分类', '洗衣', '客房使用', '每间客房均有独立浴室。请将用过的毛巾放入客房内的毛巾回收篮。']
   },
   'zh-TW': {
-    gallery: '客房瀏覽', transport: '交通指南', checkin: '入住與退房', wifi: 'Wi-Fi',
-    facilities: '設施與洗衣', appliances: '客房與設施指南', laundry: '洗衣指南',
-    house: '住宿規則與垃圾分類', rules: '住宿規則', trash: '垃圾分類與投放',
-    nearby: '周邊美食與遊覽', restaurants: '周邊美食', tours: '近郊推薦行程'
+    menu: ['全部選單', '關閉選單'], booking: '預訂住宿',
+    entries: [
+      ['首頁', 'EXTAY 東大門首頁'], ['瀏覽客房', '客房、共用空間及浴室照片'],
+      ['機場交通', '往返仁川及金浦機場'], ['前往住宿', '地址、入口與停車'],
+      ['入住、退房與行李寄放', '自助機操作及寄放位置'], ['Wi-Fi', '連線房客網路'],
+      ['電器指南', '客房冷暖氣與電視'], ['共用設施', '客房、休息區、垃圾與洗衣'],
+      ['住宿規則', '入住期間須知'], ['周邊美食', '東大門與廣藏市場周邊'], ['推薦遊覽路線', '從東大門出發探索首爾']
+    ],
+    travel: ['請選擇移動方向。', '前往住宿', '仁川或金浦機場 → EXTAY 東大門', '前往機場', 'EXTAY 東大門 → 仁川或金浦機場', '從機場前往住宿', '返回機場交通'],
+    facilities: ['共用設施詳情','客房與休息區', '垃圾分類', '洗衣', '客房使用', '每間客房均有獨立浴室。請將用過的毛巾放入客房內的毛巾回收籃。']
   }
 };
+const menuText = () => menuCopy[lang];
+const menuPanel = $('#menuPanel');
+const homeTitle = document.title;
+const airportPages = ['airport-transfers', 'airport', 'airport-departure'];
+const facilityPages = ['facilities', 'trash', 'laundry'];
+
 const rulesIconMarkup='<span class="rules-check-icon" aria-hidden="true"><i></i><i></i><i></i></span>';
 
 function rulesEditorialMarkup(r) {
@@ -89,16 +145,86 @@ function rulesEditorialMarkup(r) {
   return '<div class="rules-editorial"><ul class="rules-unordered">' +
     rules.map(rule => '<li>' + esc(rule) + '</li>').join('') + '</ul></div>';
 }
+function screenLink(name, content, className = '', attributes = '') {
+  return '<a class="' + className + '" href="' + esc(guideUrl(name).href) + '" data-go="' + name + '"' + attributes + '>' + content + '</a>';
+}
+
+function menuIcon(name, className) {
+  return '<span class="' + className + ' mi" aria-hidden="true">' + name + '</span>';
+}
+
 function renderMenu() {
-  const labels = menuCopy[lang] || menuCopy.ko;
-  $$('.menu-nav :is([data-go]:not(#menuBooking), [data-menu-group])').forEach(item => {
-    const label = $('strong', item) || item;
-    label.textContent = labels[item.dataset.go || item.dataset.menuGroup];
-  });
+  const labels = menuText();
+  $('#menuTitle').textContent = labels.menu[0];
+  $('#menuTop').setAttribute('aria-label', labels.menu[0]);
+  $('#closeMenu').setAttribute('aria-label', labels.menu[1]);
+  const row = (name, icon, title, subtitle = '') => screenLink(name,
+    menuIcon(icon, 'menu-icon') + '<span class="menu-copy"><strong>' + esc(title) + '</strong>' +
+    (subtitle ? '<small>' + esc(subtitle) + '</small>' : '') + '</span>' +
+    menuIcon('chevron_right', 'menu-chevron'), 'menu-link');
+  $('.menu-nav', menuPanel).innerHTML = menuEntries.map(([name, icon], index) =>
+    row(name, icon, ...labels.entries[index])
+  ).join('') + row('booking', 'event_available', labels.booking);
   $$('.home-language-option').forEach(option => {
     option.setAttribute('aria-checked', String(option.dataset.language === lang));
   });
+  renderActiveNavigation($('.screen.active').dataset.screen);
 }
+
+function renderActiveNavigation(name) {
+  const labels = menuText();
+  const index = menuEntries.findIndex(([destination]) => destination === name);
+  const title = index >= 0 ? labels.entries[index][0] : {
+    airport: labels.travel[5],
+    'airport-departure': labels.travel[3],
+    laundry: labels.facilities[3],
+    trash: labels.facilities[2],
+    booking: labels.booking
+  }[name];
+  document.title = name !== 'home' && title
+    ? title + ' | ' + (lang === 'ko' ? '익스테이 동대문' : 'EXTAY Dongdaemun')
+    : homeTitle;
+  const menuDestination = airportPages.includes(name) ? airportPages[0] :
+    facilityPages.includes(name) ? facilityPages[0] : name;
+  $$('.menu-link', menuPanel).forEach(link => {
+    if (link.dataset.go === menuDestination) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
+  });
+}
+
+function renderAirportChoice() {
+  const [summary, arrive, arriveDirection, depart, departDirection, arrivalTitle, back] = menuText().travel;
+  $('#airportChoiceTitle').textContent = menuText().entries[2][0];
+  $('#airportChoiceSummary').textContent = summary;
+  $('#arrivalTitle').textContent = arrivalTitle;
+  $('#arrivalSummary').textContent = arriveDirection;
+  const choice = (name, icon, title, subtitle) => screenLink(name,
+    menuIcon(icon, 'airport-icon') + '<span class="airport-copy"><b>' + esc(title) + '</b><span>' +
+    esc(subtitle) + '</span></span>' + menuIcon('chevron_right', 'airport-chevron'), 'travel-choice');
+  $('#airportChoiceContent').innerHTML = choice('airport', 'flight_land', arrive, arriveDirection) +
+    choice('airport-departure', 'flight_takeoff', depart, departDirection);
+  $('.transport-departure strong').textContent = menuText().entries[2][0];
+  return screenLink('airport-transfers', menuIcon('arrow_back', '') + esc(back), 'travel-back');
+}
+
+function renderFacilities() {
+  const [navLabel, room, waste, laundry, title, details] = menuText().facilities;
+  $$('.facility-tabs').forEach(nav => {
+    nav.setAttribute('aria-label', navLabel);
+    const current = nav.closest('[data-screen]').dataset.screen;
+    nav.innerHTML = [room, waste, laundry].map((label, index) => {
+      const name = facilityPages[index];
+      return screenLink(name, esc(label), '', current === name ? ' aria-current="page"' : '');
+    }).join('');
+  });
+  $('#facilitiesTitle').textContent = menuText().entries[7][0];
+  const lounge = D.pages.appliances.devices[1];
+  $('#facilitiesContent').innerHTML = '<article class="device"><div class="device-header"><span class="circle">' +
+    menuIcon('king_bed', '') + '</span><h3>' + esc(title) + '</h3></div><div class="device-body"><p>' + esc(details) +
+    '</p></div></article>' + deviceCard(lounge, 'guestbox') +
+    screenLink('rules', esc(menuText().entries[8][0]) + menuIcon('chevron_right', ''), 'travel-back');
+}
+
 const c=()=>copy[lang]||copy.ko;
 function steps(items){return '<ol class="steps">'+t(items).map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol>'}
 function imageFigure(src,alt){return src?'<figure class="figure"><button class="image-zoom" type="button" data-fullscreen-image="'+src+'" data-fullscreen-title="'+esc(alt)+'"><img src="'+src+'" alt="'+esc(alt)+'" loading="lazy"></button></figure>':''}
@@ -178,7 +304,6 @@ function renderBookingLinks() {
   const bookingUrl = guideUrl('booking');
   $$('a[data-go="booking"]').forEach(link => link.href = bookingUrl);
   $('#heroBookingLabel').textContent = labels.title;
-  $('#menuBooking strong').textContent = labels.title;
   $('#bookingTitle').textContent = labels.title;
   $('#bookingSummary').textContent = labels.summary;
   $('#bookingOptions').setAttribute('aria-label', platforms);
@@ -195,8 +320,8 @@ function renderBookingLinks() {
   }
 }
 function applianceNoticeMarkup(){const n=D.applianceNotice;if(!n)return '';return '<article class="checkin-guide-card appliance-notice-card"><div class="checkin-card-header"><span class="checkin-card-icon"><span class="mi">tv</span></span><span class="airport-copy"><small>TV · OTT</small><b>'+esc(t(n.title))+'</b></span></div><div class="checkin-card-body"><p>'+esc(t(n.body))+'</p></div></article>'}
-function renderCheckin(){const a=D.pages.checkin,o=D.pages.checkout,r=D.pages.rules,luggage=D.luggage;const stayType=t(D.roomsCount);const copy=({ko:{hero:'체크인 • 체크아웃 안내',title:'입퇴실 안내',timeLabel:'이용 시간',time:'체크인 15:00 · 체크아웃 11:00',timeNote:'체크인은 오후 3시부터, 체크아웃은 오전 11시까지입니다.',address:'주소',entry:'입실 방식',entryValue:'셀프 체크인',stay:'숙소 유형',location:'위치'},en:{hero:'Check-in • Check-out Guide',title:'Arrival & departure',timeLabel:'Stay hours',time:'Check-in 15:00 · Check-out 11:00',timeNote:'Check-in begins at 3:00 PM and check-out is by 11:00 AM.',address:'Address',entry:'Entry',entryValue:'Self check-in',stay:'Stay type',location:'Location'},ja:{hero:'チェックイン • チェックアウト案内',title:'入退室案内',timeLabel:'利用時間',time:'チェックイン 15:00 · チェックアウト 11:00',timeNote:'チェックインは15時から、チェックアウトは11時までです。',address:'住所',entry:'入室方法',entryValue:'セルフチェックイン',stay:'宿泊タイプ',location:'場所'},zh:{hero:'入住 • 退房指南',title:'入住与退房',timeLabel:'使用时间',time:'入住 15:00 · 退房 11:00',timeNote:'15:00起可入住，请于11:00前退房。',address:'地址',entry:'入住方式',entryValue:'自助入住',stay:'住宿类型',location:'位置'}, "zh-TW":{hero:"入住 • 退房指南",title:"入住與退房",timeLabel:"使用時間",time:"入住 15:00 · 退房 11:00",timeNote:"15:00起可入住，請於11:00前退房。",address:"地址",entry:"入住方式",entryValue:"自助入住",stay:"住宿型別",location:"位置"}})[lang]||({hero:'체크인 • 체크아웃 안내',title:'입퇴실 안내',timeLabel:'이용 시간',time:'체크인 15:00 · 체크아웃 11:00',timeNote:'체크인은 오후 3시부터, 체크아웃은 오전 11시까지입니다.',address:'주소',entry:'입실 방식',entryValue:'셀프 체크인',stay:'숙소 유형',location:'위치'});const card=(title,icon,kicker,body)=>'<article class="checkin-guide-card"><div class="checkin-card-header"><span class="checkin-card-icon"><span class="mi">'+icon+'</span></span><span class="airport-copy"><small>'+kicker+'</small><b>'+esc(title)+'</b></span></div><div class="checkin-card-body">'+body+'</div></article>';$('.checkin-hero h2').textContent=copy.hero;const row=(icon,label,value,note='',className='')=>'<div class="checkin-info-row'+(className?' '+className:'')+'"><span class="checkin-row-icon"><span class="mi">'+icon+'</span></span><small>'+esc(label)+'</small><div><strong>'+esc(value)+'</strong>'+(note?'<p>'+esc(note)+'</p>':'')+'</div></div>';let html='<section class="checkin-text-section checkin-overview"><h3>'+esc(copy.title)+'</h3><div class="checkin-info-list">'+row('schedule',copy.timeLabel,copy.time,copy.timeNote)+row('location_on',copy.address,t(D.address))+row('key',copy.entry,t(D.essentials[2].label))+row('hotel_class',copy.stay,stayType)+row('near_me',copy.location,t(D.station))+(luggage?'<div class="checkin-info-row luggage-overview-row"><span class="checkin-row-icon"><span class="mi">luggage</span></span><div class="luggage-overview-copy"><small class="luggage-overview-label">'+esc(t(luggage.label))+'</small><strong>'+esc(t(luggage.value))+'</strong>'+(luggage.image?'<button class="luggage-overview-photo" type="button" data-fullscreen-image="'+esc(luggage.image)+'" data-fullscreen-title="'+esc(t(luggage.value))+'"><img src="'+esc(luggage.image)+'" alt="'+esc(t(luggage.value))+'" loading="lazy"></button>':'')+'</div></div>':'')+'</div></section>';const help=a.sections.find(s=>!s.steps),self=a.sections.find(s=>s.steps);if(help)html+=card(t(help.title),'support_agent','SUPPORT','<p>'+esc(t(help.body))+'</p>');if(self)html+=card(t(self.title),'login','SELF CHECK-IN',steps(self.steps)+imageFigure(a.doorlockImage,t(a.doorlockLabel||self.title))+(a.roomDoorlockImage?imageFigure(a.roomDoorlockImage,t(a.roomDoorlockLabel||self.title)):''));html+=card(t(o.title),'logout','DEPARTURE','<p class="page-sub">'+esc(t(o.summary))+'</p>'+o.sections.map(s=>'<h4>'+esc(t(s.title))+'</h4>'+steps(s.steps)).join(''));html+=card(t(r.title),'checklist','HOUSE GUIDE',r.sections.map(s=>steps(s.steps)).join(''));const checkinContent=$('#checkinContent');checkinContent.innerHTML=html;const overviewList=checkinContent.querySelector('.checkin-overview .checkin-info-list');if(overviewList)overviewList.insertAdjacentHTML('beforeend',parkingOverviewMarkup());const overview=checkinContent.querySelector('.checkin-overview');if(overview)overview.insertAdjacentHTML('afterend',parkingGuideMarkup());}function renderTransport(){
-const p=D.pages.transport,sourceLabel=({ko:'공항 교통정보 보기',en:'View airport transport info',ja:'空港交通情報を見る',zh:'查看机场交通信息', "zh-TW":"檢視機場交通資訊"})[lang]||'공항 교통정보 보기';$('.transport-hero h2').textContent=t(p.title);$('.transport-hero p:last-child').textContent=t(p.summary);
+function renderCheckin(){const a=D.pages.checkin,o=D.pages.checkout,luggage=D.luggage;const stayType=t(D.roomsCount);const copy=({ko:{title:'입퇴실 안내',timeLabel:'이용 시간',time:'체크인 15:00 · 체크아웃 11:00',timeNote:'체크인은 오후 3시부터, 체크아웃은 오전 11시까지입니다.',address:'주소',entry:'입실 방식',entryValue:'셀프 체크인',stay:'숙소 유형',location:'위치'},en:{title:'Arrival & departure',timeLabel:'Stay hours',time:'Check-in 15:00 · Check-out 11:00',timeNote:'Check-in begins at 3:00 PM and check-out is by 11:00 AM.',address:'Address',entry:'Entry',entryValue:'Self check-in',stay:'Stay type',location:'Location'},ja:{title:'入退室案内',timeLabel:'利用時間',time:'チェックイン 15:00 · チェックアウト 11:00',timeNote:'チェックインは15時から、チェックアウトは11時までです。',address:'住所',entry:'入室方法',entryValue:'セルフチェックイン',stay:'宿泊タイプ',location:'場所'},zh:{title:'入住与退房',timeLabel:'使用时间',time:'入住 15:00 · 退房 11:00',timeNote:'15:00起可入住，请于11:00前退房。',address:'地址',entry:'入住方式',entryValue:'自助入住',stay:'住宿类型',location:'位置'}, "zh-TW":{title:"入住與退房",timeLabel:"使用時間",time:"入住 15:00 · 退房 11:00",timeNote:"15:00起可入住，請於11:00前退房。",address:"地址",entry:"入住方式",entryValue:"自助入住",stay:"住宿型別",location:"位置"}})[lang]||({title:'입퇴실 안내',timeLabel:'이용 시간',time:'체크인 15:00 · 체크아웃 11:00',timeNote:'체크인은 오후 3시부터, 체크아웃은 오전 11시까지입니다.',address:'주소',entry:'입실 방식',entryValue:'셀프 체크인',stay:'숙소 유형',location:'위치'});const card=(title,icon,kicker,body)=>'<article class="checkin-guide-card"><div class="checkin-card-header"><span class="checkin-card-icon"><span class="mi">'+icon+'</span></span><span class="airport-copy"><small>'+kicker+'</small><b>'+esc(title)+'</b></span></div><div class="checkin-card-body">'+body+'</div></article>';$('.checkin-hero h2').textContent=menuText().entries[4][0];const row=(icon,label,value,note='',className='')=>'<div class="checkin-info-row'+(className?' '+className:'')+'"><span class="checkin-row-icon"><span class="mi">'+icon+'</span></span><small>'+esc(label)+'</small><div><strong>'+esc(value)+'</strong>'+(note?'<p>'+esc(note)+'</p>':'')+'</div></div>';let html='<section class="checkin-text-section checkin-overview"><h3>'+esc(copy.title)+'</h3><div class="checkin-info-list">'+row('schedule',copy.timeLabel,copy.time,copy.timeNote)+row('location_on',copy.address,t(D.address))+row('key',copy.entry,t(D.essentials[2].label))+row('hotel_class',copy.stay,stayType)+row('near_me',copy.location,t(D.station))+(luggage?'<div class="checkin-info-row luggage-overview-row"><span class="checkin-row-icon"><span class="mi">luggage</span></span><div class="luggage-overview-copy"><small class="luggage-overview-label">'+esc(t(luggage.label))+'</small><strong>'+esc(t(luggage.value))+'</strong>'+(luggage.image?'<button class="luggage-overview-photo" type="button" data-fullscreen-image="'+esc(luggage.image)+'" data-fullscreen-title="'+esc(t(luggage.value))+'"><img src="'+esc(luggage.image)+'" alt="'+esc(t(luggage.value))+'" loading="lazy"></button>':'')+'</div></div>':'')+'</div></section>';const help=a.sections.find(s=>!s.steps),self=a.sections.find(s=>s.steps);if(help)html+=card(t(help.title),'support_agent','SUPPORT','<p>'+esc(t(help.body))+'</p>');if(self)html+=card(t(self.title),'login','SELF CHECK-IN',steps(self.steps)+imageFigure(a.doorlockImage,t(a.doorlockLabel||self.title))+(a.roomDoorlockImage?imageFigure(a.roomDoorlockImage,t(a.roomDoorlockLabel||self.title)):''));html+=card(t(o.title),'logout','DEPARTURE','<p class="page-sub">'+esc(t(o.summary))+'</p>'+o.sections.map(s=>'<h4>'+esc(t(s.title))+'</h4>'+steps(s.steps)).join(''));if(luggage)html+=card(t(luggage.label),'luggage','LUGGAGE STORAGE','<p>'+esc(t(luggage.value))+'</p>');const checkinContent=$('#checkinContent');checkinContent.innerHTML=html;const overviewList=checkinContent.querySelector('.checkin-overview .checkin-info-list');if(overviewList)overviewList.insertAdjacentHTML('beforeend',parkingOverviewMarkup());const overview=checkinContent.querySelector('.checkin-overview');if(overview)overview.insertAdjacentHTML('afterend',parkingGuideMarkup());}function renderTransport(){
+const p=D.pages.transport,back=renderAirportChoice(),sourceLabel=({ko:'공항 교통정보 보기',en:'View airport transport info',ja:'空港交通情報を見る',zh:'查看机场交通信息', "zh-TW":"檢視機場交通資訊"})[lang]||'공항 교통정보 보기';$('.transport-hero h2').textContent=menuText().entries[3][0];$('.transport-hero p:last-child').textContent=t(p.summary);
 const routeLinks = (links = []) => links.length
   ? '<div class="route-sources">' + links.map(link =>
     '<a class="transport-source-link" href="' + esc(link.url) + '" target="_blank" rel="noopener">' +
@@ -205,7 +330,7 @@ const routeLinks = (links = []) => links.length
 const route=(r)=>'<article class="route-card"><div class="route-top"><h4>'+esc(t(r.title))+'</h4><span class="route-badge">'+esc(t(r.badge))+'</span></div><div class="route-meta">'+t(r.tags).map(x=>'<span>'+esc(x)+'</span>').join('')+'</div><div class="route-infographic compact"><div class="route-infographic-head"><strong>'+esc(t(r.path))+'</strong><span>'+esc(t(r.note))+'</span></div><div class="route-line-map">'+r.steps.map((s)=>'<div class="route-line-step"><span class="route-node" aria-hidden="true">'+transportIcon(s.icon)+'</span><div class="route-line-copy"><small>'+esc(t(s.label))+'</small><b>'+esc(t(s.title))+'</b><p>'+esc(t(s.body))+'</p></div></div>').join('')+'</div></div>'+routeLinks(r.links)+'</article>';
 const airport=(s)=>'<details class="transport-card airport-card"><summary class="airport-summary"><span class="airport-icon"><span class="mi">flight_land</span></span><span class="airport-copy"><b>'+esc(t(s.title))+'</b><span>'+esc(t(s.summary))+'</span></span><span class="mi airport-chevron">expand_more</span></summary><div class="airport-card-body">'+s.routes.map(route).join('')+'<a class="transport-source-link" href="'+esc(s.sourceUrl)+'" target="_blank" rel="noopener"><span class="mi">open_in_new</span><span>'+esc(sourceLabel)+'</span><span aria-hidden="true">↗</span></a></div></details>';
 const d=p.destination;
-const destination='<article class="transport-card transport-destination-card"><div class="destination-graphic"><div class="destination-pin"><span class="mi">location_on</span><div><small>DESTINATION</small><b>'+esc(t(d.name))+'</b></div></div><div class="destination-grid"><div class="destination-chip"><span class="mi">pin_drop</span><div><small>ADDRESS</small><b>'+esc(t(D.address))+'</b></div></div><div class="destination-chip"><span class="mi">near_me</span><div><small>LANDMARK</small><b>'+esc(t(d.landmark))+'</b></div></div><div class="destination-chip"><span class="mi">subway</span><div><small>NEAREST STATION</small><b>'+esc(t(d.station))+'</b></div></div><div class="destination-chip"><span class="mi">directions_walk</span><div><small>LAST MILE</small><b>'+esc(t(d.lastMile))+'</b></div></div></div><div class="transport-actions"><a class="hotel-btn primary" href="'+esc(D.maps.naver)+'" target="_blank" rel="noopener">NAVER MAP ↗</a><a class="hotel-btn" href="'+esc(D.maps.google)+'" target="_blank" rel="noopener">GOOGLE MAP ↗</a></div></div></article>';
+const destination='<article class="transport-card transport-destination-card"><div class="destination-graphic"><div class="destination-pin"><span class="mi">location_on</span><div><small>DESTINATION</small><b>'+esc(t(d.name))+'</b></div></div><div class="destination-grid"><div class="destination-chip"><span class="mi">pin_drop</span><div><small>ADDRESS</small><b>'+esc(t(D.address))+'</b></div></div><div class="destination-chip"><span class="mi">near_me</span><div><small>LANDMARK</small><b>'+esc(t(d.landmark))+'</b></div></div><div class="destination-chip"><span class="mi">subway</span><div><small>NEAREST STATION</small><b>'+esc(t(d.station))+'</b></div></div><div class="destination-chip"><span class="mi">directions_walk</span><div><small>LAST MILE</small><b>'+esc(t(d.lastMile))+'</b></div></div></div><div class="transport-actions"><button class="hotel-btn" type="button" data-copy="'+esc(t(D.address))+'">'+esc(t(D.ui.copy))+'</button><a class="hotel-btn primary" href="'+esc(D.maps.naver)+'" target="_blank" rel="noopener">NAVER MAP ↗</a><a class="hotel-btn" href="'+esc(D.maps.google)+'" target="_blank" rel="noopener">GOOGLE MAP ↗</a></div></div></article>';
 
 const station = '<details class="transport-card airport-card transport-station-card" open>' +
   '<summary class="airport-summary transport-station-summary"><span class="airport-icon"><span class="mi">directions_walk</span></span>' +
@@ -214,15 +339,16 @@ const station = '<details class="transport-card airport-card transport-station-c
     '<figure class="station-walk-step">' + imageFigure(step.image, t(step.title)) +
     '<figcaption><strong>' + esc(t(step.title)) + '</strong><p>' + esc(t(step.body)) + '</p></figcaption></figure>'
   ).join('') + '</div></div></details>';
-$('#transportContent').innerHTML=destination+station+p.sections.map(airport).join('');
+$('#transportContent').innerHTML = destination + station + parkingGuideMarkup();
+$('#arrivalContent').innerHTML = back + p.sections.map(airport).join('');
 }
 function renderDeparture() {
   const p = D.pages.departure;
   $('#departureTitle').textContent = t(p.title);
   $('#departureSummary').textContent = t(p.summary);
   $('.home-departure strong').textContent = t(p.title);
-  $('.transport-departure strong').textContent = t(p.title);
-  $('#departureContent').innerHTML = p.groups.map(group =>
+  const back = screenLink('airport-transfers', menuIcon('arrow_back', '') + esc(menuText().travel[6]), 'travel-back');
+  $('#departureContent').innerHTML = back + p.groups.map(group =>
     '<details class="transport-card airport-card"><summary class="airport-summary">' +
     '<span class="airport-icon"><span class="mi">flight_takeoff</span></span><span class="airport-copy"><b>' +
     esc(t(group.title)) + '</b></span><span class="mi airport-chevron">expand_more</span></summary>' +
@@ -257,7 +383,7 @@ function deviceIcon(key){const paths={climate:'<path d="M10 14.5V5a2 2 0 1 1 4 0
 function cautionBox(d){const value=t(d.caution);if(!value)return '';const label=({ko:'주의사항',en:'Caution',ja:'注意事項',zh:'注意事项', "zh-TW":"注意事項"})[lang]||'주의사항';return '<aside class="device-caution"><strong>'+esc(label)+'</strong><p>'+esc(value)+'</p></aside>'}
 function deviceCard(d,icon){return '<article class="device"><div class="device-header"><span class="circle">'+deviceIcon(icon)+'</span><div><h3>'+esc(t(d.name))+'</h3></div></div><div class="device-body">'+modelLine(d)+(d.summary?'<p class="device-summary">'+esc(t(d.summary))+'</p>':'')+(d.showPhoto?imageFigure(d.image,t(d.name)):'')+steps(d.steps)+cautionBox(d)+guideVisual(d)+sourceLink(d)+'</div></article>'}
 function laundryDevice(l){return Object.assign({},l,{name:l.title,image:l.photo||l.hero,showPhoto:true,steps:l.sections[0].steps})}
-function renderGuides(){const p=D.pages.appliances,l=D.pages.laundry,washer=laundryDevice(l),icons=['climate','guestbox'];$('.screen[data-screen="appliances"] .page-title').textContent=t(p.title);$('#appliancesContent').innerHTML=applianceNoticeMarkup()+p.devices.map((d,i)=>deviceCard(d,icons[i])).join('');$('.screen[data-screen="laundry"] .page-title').textContent=t(l.title);$('#laundryContent').innerHTML=deviceCard(washer,'washer');const w=D.pages.trash;$('.screen[data-screen="trash"] .page-title').textContent=t(w.title);$('#trashContent').innerHTML='<article class="device trash-guide-card"><div class="device-header"><span class="circle"><span class="mi">delete_sweep</span></span><div><h3>'+esc(t(w.sections[0].title))+'</h3></div></div><div class="device-body"><p>'+esc(t(w.summary))+'</p>'+steps(w.sections[0].steps)+imageFigure(w.hero,t(w.title))+'</div></article>';}
+function renderGuides(){const p=D.pages.appliances,l=D.pages.laundry,washer=laundryDevice(l);$('.screen[data-screen="appliances"] .page-title').textContent=menuText().entries[6][0];$('#appliancesContent').innerHTML=applianceNoticeMarkup()+deviceCard(p.devices[0],'climate')+screenLink('facilities',esc(menuText().entries[7][0])+menuIcon('chevron_right',''),'travel-back');renderFacilities();$('.screen[data-screen="laundry"] .page-title').textContent=t(l.title);$('#laundryContent').innerHTML=deviceCard(washer,'washer');const w=D.pages.trash;$('.screen[data-screen="trash"] .page-title').textContent=t(w.title);$('#trashContent').innerHTML='<article class="device trash-guide-card"><div class="device-header"><span class="circle"><span class="mi">delete_sweep</span></span><div><h3>'+esc(t(w.sections[0].title))+'</h3></div></div><div class="device-body"><p>'+esc(t(w.summary))+'</p>'+steps(w.sections[0].steps)+imageFigure(w.hero,t(w.title))+'</div></article>';}
 function currentGalleryCategory(){return D.galleryCategories?.find(category=>category.id===galleryCategory)||D.galleryCategories?.[0]||{id:'exterior',label:{ko:'전경',en:'Exterior',ja:'外観',zh:'外景', "zh-TW":"外景"},items:D.gallery};}
 function currentGalleryItems(){return currentGalleryCategory().items||D.gallery;}
 function renderGallery(){const categories=D.galleryCategories||[],items=currentGalleryItems(),tabs=$('#galleryCategoryTabs'),magazine=$('#galleryMagazine');if(tabs)tabs.innerHTML=categories.map(category=>'<button class="gallery-category '+(category.id===galleryCategory?'active':'')+'" type="button" role="tab" aria-selected="'+(category.id===galleryCategory?'true':'false')+'" data-gallery-category="'+category.id+'">'+esc(t(category.label))+'</button>').join('');if(magazine)magazine.innerHTML=items.map((item,index)=>'<button class="gallery-magazine-card" type="button" data-gallery-lightbox-index="'+index+'" data-fullscreen-image="'+esc(item[0])+'" data-fullscreen-title="'+esc(t(item[1]))+'" aria-label="'+esc(t(item[1]))+' 크게 보기"><img src="'+esc(item[0])+'" alt="'+esc(t(item[1]))+'" loading="lazy"><span>'+String(index+1).padStart(2,'0')+'</span></button>').join('');}
@@ -382,6 +508,7 @@ function show(name, push = true) {
   markScreenExiting(previous, name);
   screens.forEach((screen, id) => screen.classList.toggle('active', id === name));
   $$('.tab').forEach(tab => tab.classList.toggle('active', tab.dataset.go === name));
+  renderActiveNavigation(name);
   const ready = document.body.classList.contains('motion-ready');
   const carouselReady = document.body.classList.contains('hero-carousel-ready');
   document.body.className = 'is-' + name + (ready ? ' motion-ready' : '') +
@@ -393,26 +520,32 @@ function show(name, push = true) {
   refreshMotionForScreen(name);
   if (name === 'home') scheduleHeroAuto();
   else clearTimeout(heroAutoTimer);
-  if (push) updateGuideUrl(name);
+  if (push) {
+    updateGuideUrl(name);
+    focusScreen(name);
+  }
+}
+
+function focusScreen(name) {
+  const heading = $('h1, h2', screens.get(name));
+  if (!heading) return;
+  heading.tabIndex = -1;
+  heading.focus({ preventScroll: true });
 }
 
 function openMenu() {
-  const panel = $('#menuPanel');
-  $$('.menu-group[open]', panel).forEach(group => { group.open = false; });
-  panel.scrollTop = 0;
-  panel.inert = false;
-  panel.classList.add('open');
-  $('#menuBackdrop').classList.add('open');
+  if (menuPanel.open) return;
+  menuPanel.classList.add('open');
+  menuPanel.showModal();
+  menuPanel.scrollTop = 0;
   $('#menuTop').setAttribute('aria-expanded', 'true');
-  $('#closeMenu').focus();
 }
+
 function closeMenu() {
-  const panel = $('#menuPanel');
-  if (panel.contains(document.activeElement)) $('#menuTop').focus();
-  panel.inert = true;
-  panel.classList.remove('open');
-  $('#menuBackdrop').classList.remove('open');
-  $('#menuTop').setAttribute('aria-expanded','false');
+  if (!menuPanel.open) return;
+  menuPanel.close();
+  menuPanel.classList.remove('open');
+  $('#menuTop').setAttribute('aria-expanded', 'false');
 }
 function openChat(){dismissChatGreeting();const panel=$('#chatPanel');if(!panel.classList.contains('open'))chatReturnFocus=document.activeElement;panel.inert=false;panel.classList.add('open');$('#chatBackdrop').classList.add('open');$('#openChatFab').setAttribute('aria-expanded','true');setTimeout(()=>{if(panel.classList.contains('open'))$('#chatInput').focus()},80)}function closeChat(){const panel=$('#chatPanel');if(!panel.classList.contains('open'))return;panel.classList.remove('open');panel.inert=true;$('#chatBackdrop').classList.remove('open');$('#openChatFab').setAttribute('aria-expanded','false');if(chatReturnFocus?.isConnected)chatReturnFocus.focus();chatReturnFocus=null;}
 function answer(q){const s=q.toLowerCase();
@@ -435,7 +568,18 @@ document.addEventListener('click',e=>{const go=e.target.closest('[data-go]');if(
   }).catch(()=>{});
   return
 }const deviceGuideZoom=e.target.closest('[data-device-guide-index]');if(deviceGuideZoom){const guideCarousel=deviceGuideZoom.closest('.device-guide-carousel'),guideButtons=guideCarousel?[...guideCarousel.querySelectorAll('[data-device-guide-index]')]:[],guideItems=guideButtons.map(button=>[button.dataset.fullscreenImage,button.dataset.fullscreenTitle||'']);openImageLightbox(deviceGuideZoom.dataset.fullscreenImage,deviceGuideZoom.dataset.fullscreenTitle||'',guideItems,deviceGuideZoom.dataset.deviceGuideIndex);return}const galleryZoom=e.target.closest('[data-gallery-lightbox-index]');if(galleryZoom){const galleryItems=currentGalleryItems().map(item=>[item[0],t(item[1])]);openImageLightbox(galleryZoom.dataset.fullscreenImage,galleryZoom.dataset.fullscreenTitle,galleryItems,galleryZoom.dataset.galleryLightboxIndex);return}const zoom=e.target.closest('[data-fullscreen-image]');if(zoom)openImageLightbox(zoom.dataset.fullscreenImage,zoom.dataset.fullscreenTitle||'');});
-$('#menuTop').onclick=openMenu;$('#closeMenu').onclick=closeMenu;$('#menuBackdrop').onclick=closeMenu;
+$('#menuTop').onclick = openMenu;
+$('#closeMenu').onclick = closeMenu;
+menuPanel.addEventListener('cancel', event => {
+  event.preventDefault();
+  closeMenu();
+});
+menuPanel.addEventListener('click', event => {
+  if (event.target !== menuPanel) return;
+  const bounds = menuPanel.getBoundingClientRect();
+  if (event.clientX < bounds.left || event.clientX > bounds.right ||
+      event.clientY < bounds.top || event.clientY > bounds.bottom) closeMenu();
+});
 const homeLanguage = $('#homeLanguage');
 const homeLangToggle = $('#homeLangToggle');
 const languageOptions = $$('.home-language-option');
@@ -556,7 +700,9 @@ window.addEventListener('popstate', event => {
     lang = nextLanguage;
     renderAll();
   }
-  show(screenFromLocation(), false);
+  const name = screenFromLocation();
+  show(name, false);
+  focusScreen(name);
 });
 const initialScreen = screenFromLocation();
 renderAll();

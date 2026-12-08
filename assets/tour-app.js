@@ -20,6 +20,30 @@
     zh: { places: '处', from: '距住宿', map: '地图', official: '详细信息', empty: '没有符合条件的地点。' }, "zh-TW":{ places: "處", from: "距住宿", map: "地圖", official: "詳細資訊", empty: "沒有符合條件的地點。" },
   }[lang()] || {});
 
+  const courses = [
+    {
+      name: { ko:'흥인지문과 동대문의 밤', en:'Heunginjimun and Dongdaemun at night', ja:'興仁之門と東大門の夜', zh:'兴仁之门与东大门夜景', 'zh-TW':'興仁之門與東大門夜景' },
+      stops: ['heunginjimun', 'ddp', 'doota-mall', 'cheonggyecheon'],
+    },
+    {
+      name: { ko:'한양도성에서 대학로까지', en:'City walls to Daehangno', ja:'漢陽都城から大学路へ', zh:'从汉阳都城到大学路', 'zh-TW':'從漢陽都城到大學路' },
+      stops: ['wall-museum', 'naksan', 'ihwa', 'daehangno'],
+    },
+    {
+      name: { ko:'동묘와 시장 골목', en:'Dongmyo and market alleys', ja:'東廟と市場の路地', zh:'东庙与市场小巷', 'zh-TW':'東廟與市場巷弄' },
+      stops: ['dongmyo', 'toy-market', 'shopping-complex', 'gwangjang'],
+    },
+    {
+      name: { ko:'궁궐과 한옥 골목', en:'Palaces and hanok lanes', ja:'宮殿と韓屋の路地', zh:'宫殿与韩屋小巷', 'zh-TW':'宮殿與韓屋巷弄' },
+      stops: ['changdeokgung', 'seosulla', 'ikseon', 'insadong'],
+    },
+  ];
+  const placesById = new Map(DATA.places.map(place => [place.id, place]));
+  const courseLabels = () => ({
+    ko: ['코스 고르기', '장소별로 보기'], en: ['Choose a route', 'Browse places'],
+    ja: ['コースを選ぶ', '場所から探す'], zh: ['选择路线', '按地点浏览'], 'zh-TW': ['選擇路線', '按地點瀏覽'],
+  }[lang()]);
+  let selectedCourse = 0;
   let category = 'host';
   let query = '';
 
@@ -77,6 +101,31 @@
     empty.hidden = list.length > 0;
   }
 
+  function courseMarkup() {
+    const [choose, browse] = courseLabels();
+    return `<section class="tour-course-picker" aria-labelledby="tourCourseTitle">
+      <h3 id="tourCourseTitle">${esc(choose)}</h3>
+      <div class="tour-course-options">${courses.map((course, index) =>
+        `<button type="button" data-course="${index}" aria-pressed="${index === selectedCourse}" aria-controls="tourCourseStops">
+          <small>COURSE ${String(index + 1).padStart(2, '0')}</small><strong>${esc(t(course.name))}</strong>
+        </button>`
+      ).join('')}</div>
+      <ol class="tour-course-stops" id="tourCourseStops" aria-live="polite"></ol>
+    </section><h3 class="tour-directory-title">${esc(browse)}</h3>`;
+  }
+
+  function renderCourse(root) {
+    $$('[data-course]', root).forEach(button => {
+      button.setAttribute('aria-pressed', String(Number(button.dataset.course) === selectedCourse));
+    });
+    $('#tourCourseStops', root).innerHTML = courses[selectedCourse].stops.map(id => {
+      const place = placesById.get(id);
+      return `<li><a href="${esc(place.google)}" target="_blank" rel="noopener">
+        <span>${esc(t(place.name))}</span><span class="mi" aria-hidden="true">open_in_new</span>
+      </a></li>`;
+    }).join('');
+  }
+
   function renderTours() {
     const root = $('#toursContent');
     const hero = $('.tours-hero');
@@ -86,7 +135,7 @@
     $('h2', hero).textContent = t(DATA.title);
     $('.tour-hero-summary', hero).textContent = t(DATA.summary);
     hero.style.backgroundImage = `linear-gradient(180deg,rgba(25,19,16,.08),rgba(25,19,16,.84)),url('${DATA.hero}')`;
-    root.innerHTML = `<div class="restaurants-controls">
+    root.innerHTML = `${courseMarkup()}<div class="restaurants-controls">
       <div class="restaurants-filter" role="tablist" aria-label="Tour categories">${DATA.categories.map((item) => `<button class="restaurant-chip ${item.id === category ? 'active' : ''}" type="button" data-tour-category="${esc(item.id)}">${esc(t(item.label))}</button>`).join('')}</div>
       <label class="restaurant-search"><span class="mi">search</span><input id="tourSearch" type="search" value="${esc(query)}" placeholder="${esc(t(DATA.searchPlaceholder))}"></label>
     </div>
@@ -94,6 +143,13 @@
     <div class="restaurant-summary"><b><span id="tourCount">0</span> ${esc(l.places)}</b><span id="tourCategoryLabel"></span></div>
     <div class="restaurants-list" id="tourCards"></div>
     <div class="restaurants-empty" id="toursEmpty">${esc(l.empty)}</div>`;
+    $$('[data-course]', root).forEach(button => {
+      button.onclick = () => {
+        selectedCourse = Number(button.dataset.course);
+        renderCourse(root);
+      };
+    });
+    renderCourse(root);
     $$('[data-tour-category]', root).forEach((button) => {
       button.onclick = () => {
         category = button.dataset.tourCategory;
@@ -128,17 +184,12 @@
         <span class="nearby-card-copy"><small>${esc(t(place.travel))}</small><strong>${esc(t(place.name))}</strong><span>${esc((t(place.tags) || []).slice(0, 2).join(' · '))}</span></span>
         <span class="mi">arrow_forward</span>
       </button>`).join('');
-    $$('[data-go="tours"]', root).forEach((button) => {
-      button.onclick = () => document.querySelector('[data-screen="tours"]')?.classList.add('active');
-    });
   }
 
   renderTours();
   renderHomeTours();
-  $$('.home-language-option').forEach((button) => button.addEventListener('click', () => {
-    setTimeout(() => {
-      renderTours();
-      renderHomeTours();
-    }, 0);
-  }));
+  new MutationObserver(() => {
+    renderTours();
+    renderHomeTours();
+  }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 })();
