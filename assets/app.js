@@ -16,12 +16,24 @@ const langCode = { ko:'KR', en:'EN', ja:'JP', zh:'CN', 'zh-TW':'TW' };
 const languageKey = 'extay-dongdaemun-lang';
 const knownLanguage = value => Object.hasOwn(langCode, value) ? value : null;
 
+function browserLanguage(locale) {
+  const tag = (locale || '').toLowerCase().replaceAll('_', '-');
+  const base = tag.split('-')[0];
+  if (base === 'zh') {
+    if (tag.includes('-hans')) return 'zh';
+    return /-(hant|tw|hk|mo)(-|$)/.test(tag) ? 'zh-TW' : 'zh';
+  }
+  return knownLanguage(base) || 'en';
+}
+
 function savedLanguage() {
   try {
-    return knownLanguage(localStorage.getItem(languageKey)) || 'ko';
+    const saved = knownLanguage(localStorage.getItem(languageKey));
+    if (saved) return saved;
   } catch {
-    return 'ko';
+    // Private browsing may block storage.
   }
+  return browserLanguage(navigator.languages?.[0] || navigator.language);
 }
 
 function screenFromLocation() {
@@ -53,10 +65,10 @@ const mediaSelector='.previous-gallery-mosaic button,.station-walk-step .image-z
 const carouselSelector='.device-guide-carousel';
 const staggerGroups=['.quick-access-grid','.essentials-grid','.previous-gallery-mosaic','.nearby-list','.stay-info-links','.checkin-stack','.transport-stack','.wifi-stack','.restaurants-list','.device-card-stack','.guidebook-index','.station-walk-guide','.menu-panel'];
 const copy={
-ko:{ask:'무엇을 도와드릴까요?',greeting:'필요한 정보를 바로 찾아드릴게요.',placeholder:'체크인, 교통, Wi-Fi를 물어보세요.',quickTitle:'자주 찾는 안내',quick:['체크인','찾아오는 길','공항 교통편','Wi-Fi','가전기기','세탁 안내'],naverMap:'네이버 지도',googleMap:'Google Maps',essTitle:'숙소 정보 한 눈에 보기',essSub:'도착 전 꼭 필요한 정보만 모았습니다.',links:['체크인 정보 확인하기','숙소 주소 지도 바로 보기'],gallery:'객실 둘러보기',all:'전체보기 →',location:'위치와 교통',airport:'공항에서 익스테이 동대문까지',nearby:'주변 맛집',nearbyAll:'주변 맛집 전체 보기',often:'투숙 중 자주 찾는 정보',use:'객실 · 시설 이용 안내',laundry:'세탁 안내',trash:'쓰레기 분리배출 안내',tabs:['홈','와이파이','사용법','세탁','쓰레기'],hello:'안녕하세요. 체크인, 교통, Wi-Fi, 기기 사용법을 물어보세요.',note:'비밀번호와 출입 코드는 예약 플랫폼 메시지에서 확인해 주세요.',question:'질문을 입력하세요'},
-en:{ask:'How can we help?',greeting:'Find the information you need right away.',placeholder:'Ask about check-in, transport or Wi-Fi.',quickTitle:'Quick guides',quick:['Check-in','Directions','Airport','Wi-Fi','Appliances','Laundry'],naverMap:'Naver Maps',googleMap:'Google Maps',essTitle:'Stay information at a glance',essSub:'Everything you need before arrival.',links:['View check-in information','Open the address on a map'],gallery:'Room Gallery',all:'View all →',location:'Location & Transport',airport:'From the airport to Extay Dongdaemun',nearby:'Nearby Restaurants',nearbyAll:'View nearby restaurants',often:'Frequently needed during your stay',use:'Rooms & facilities',laundry:'Laundry guide',trash:'Waste & recycling guide',tabs:['Home','Wi-Fi','Guide','Laundry','Waste'],hello:'Hello. Ask about check-in, transport, Wi-Fi, or appliances.',note:'Check passwords and access codes in your booking-platform message.',question:'Type a question'},
-ja:{ask:'何をお手伝いしましょうか？',greeting:'必要な情報をすぐに見つけます。',placeholder:'チェックイン・交通・Wi-Fiについて聞く',quickTitle:'よく使うガイド',quick:['チェックイン','アクセス','空港交通','Wi-Fi','家電の使い方','ランドリー'],naverMap:'Naver Maps',googleMap:'Google Maps',essTitle:'宿泊情報をひと目で',essSub:'到着前に必要な情報をまとめました。',links:['チェックイン情報を見る','住所を地図で見る'],gallery:'客室を見る',all:'すべて見る →',location:'場所と交通',airport:'空港からExtay Dongdaemunまで',nearby:'周辺グルメ',nearbyAll:'周辺グルメを見る',often:'滞在中によく使う情報',use:'客室・設備案内',laundry:'洗濯案内',trash:'ごみ分別案内',tabs:['ホーム','Wi-Fi','設備','洗濯','ごみ'],hello:'チェックイン、交通、Wi-Fi、設備についてお尋ねください。',note:'パスワードと入館コードは予約メッセージでご確認ください。',question:'質問を入力'},
-zh:{ask:'需要什么帮助？',greeting:'立即为您找到所需信息。',placeholder:'询问入住、交通或 Wi-Fi。',quickTitle:'常用指南',quick:['入住','交通路线','机场交通','Wi-Fi','家电使用','洗衣指南'],naverMap:'Naver Maps',googleMap:'Google Maps',essTitle:'住宿信息一览',essSub:'汇总抵达前必需的信息。',links:['查看入住信息','在地图中查看地址'],gallery:'客房浏览',all:'查看全部 →',location:'位置与交通',airport:'从机场前往Extay Dongdaemun',nearby:'周边美食',nearbyAll:'查看周边美食',often:'住宿期间常用信息',use:'客房与设施指南',laundry:'洗衣指南',trash:'垃圾分类指南',tabs:['首页','Wi-Fi','设备','洗衣','垃圾'],hello:'可询问入住、交通、Wi-Fi或设备使用。',note:'密码和门禁码请查看预订平台消息。',question:'输入问题'}, "zh-TW":{ask:"需要什麼幫助？",greeting:"立即為您找到所需資訊。",placeholder:"詢問入住、交通或 Wi-Fi。",quickTitle:'常用指南',quick:['入住','交通路線','機場交通','Wi-Fi','家電使用','洗衣指南'],naverMap:"Naver Maps",googleMap:"Google Maps",essTitle:"住宿資訊一覽",essSub:"彙總抵達前必需的資訊。",links:["檢視入住資訊","在地圖中檢視地址"],gallery:"客房瀏覽",all:"檢視全部 →",location:"位置與交通",airport:"從機場前往Extay Dongdaemun",nearby:"周邊美食",nearbyAll:"查看周邊美食",often:"住宿期間常用資訊",use:"客房與設施指南",laundry:"洗衣指南",trash:"垃圾分類指南",tabs:["首頁","Wi-Fi","裝置","洗衣","垃圾"],hello:"可詢問入住、交通、Wi-Fi或裝置使用。",note:"密碼和門禁碼請檢視預訂平台訊息。",question:"輸入問題"}
+ko:{ask:'무엇을 도와드릴까요?',greeting:'필요한 정보를 바로 찾아드릴게요.',placeholder:'체크인, 교통, Wi-Fi를 물어보세요.',quickTitle:'자주 찾는 안내',quick:['찾아오는 길', '체크인', '짐 보관', 'Wi-Fi', '체크아웃', '공항 교통편'],naverMap:'네이버 지도',googleMap:'Google Maps',essTitle:'숙소 정보 한눈에 보기',essSub:'도착 전 꼭 필요한 정보만 모았습니다.',links:['사진으로 길 찾기','숙소 주소 지도 바로 보기'],gallery:'객실 둘러보기',all:'전체보기 →',location:'위치와 교통',airport:'공항에서 익스테이 동대문까지',nearby:'주변 맛집',nearbyAll:'주변 맛집 전체 보기',often:'투숙 중 자주 찾는 정보',use:'객실 · 시설 이용 안내',laundry:'세탁 안내',trash:'쓰레기 분리배출 안내',tabs:['홈','와이파이','사용법','세탁','쓰레기'],hello:'안녕하세요. 체크인, 교통, Wi-Fi, 기기 사용법을 물어보세요.',note:'비밀번호와 출입 코드는 예약 플랫폼 메시지에서 확인해 주세요.',question:'질문을 입력하세요'},
+en:{ask:'How can we help?',greeting:'Find the information you need right away.',placeholder:'Ask about check-in, transport or Wi-Fi.',quickTitle:'Quick guides',quick:['Directions', 'Check-in', 'Luggage', 'Wi-Fi', 'Check-out', 'Airport'],naverMap:'Naver Maps',googleMap:'Google Maps',essTitle:'Stay information at a glance',essSub:'Everything you need before arrival.',links:['See the entrance photos','Open the address on a map'],gallery:'Room Gallery',all:'View all →',location:'Location & Transport',airport:'From the airport to Extay Dongdaemun',nearby:'Nearby Restaurants',nearbyAll:'View nearby restaurants',often:'Frequently needed during your stay',use:'Rooms & facilities',laundry:'Laundry guide',trash:'Waste & recycling guide',tabs:['Home','Wi-Fi','Guide','Laundry','Waste'],hello:'Hello. Ask about check-in, transport, Wi-Fi, or appliances.',note:'Check passwords and access codes in your booking-platform message.',question:'Type a question'},
+ja:{ask:'何をお手伝いしましょうか？',greeting:'必要な情報をすぐに見つけます。',placeholder:'チェックイン・交通・Wi-Fiについて聞く',quickTitle:'よく使うガイド',quick:['アクセス', 'チェックイン', '荷物預かり', 'Wi-Fi', 'チェックアウト', '空港交通'],naverMap:'Naver Maps',googleMap:'Google Maps',essTitle:'宿泊情報をひと目で',essSub:'到着前に必要な情報をまとめました。',links:['写真で道順を見る','住所を地図で見る'],gallery:'客室を見る',all:'すべて見る →',location:'場所と交通',airport:'空港からExtay Dongdaemunまで',nearby:'周辺グルメ',nearbyAll:'周辺グルメを見る',often:'滞在中によく使う情報',use:'客室・設備案内',laundry:'洗濯案内',trash:'ごみ分別案内',tabs:['ホーム','Wi-Fi','設備','洗濯','ごみ'],hello:'チェックイン、交通、Wi-Fi、設備についてお尋ねください。',note:'パスワードと入館コードは予約メッセージでご確認ください。',question:'質問を入力'},
+zh:{ask:'需要什么帮助？',greeting:'立即为您找到所需信息。',placeholder:'询问入住、交通或 Wi-Fi。',quickTitle:'常用指南',quick:['交通路线', '入住', '行李寄存', 'Wi-Fi', '退房', '机场交通'],naverMap:'Naver Maps',googleMap:'Google Maps',essTitle:'住宿信息一览',essSub:'汇总抵达前必需的信息。',links:['查看入口照片','在地图中查看地址'],gallery:'客房浏览',all:'查看全部 →',location:'位置与交通',airport:'从机场前往Extay Dongdaemun',nearby:'周边美食',nearbyAll:'查看周边美食',often:'住宿期间常用信息',use:'客房与设施指南',laundry:'洗衣指南',trash:'垃圾分类指南',tabs:['首页','Wi-Fi','设备','洗衣','垃圾'],hello:'可询问入住、交通、Wi-Fi或设备使用。',note:'密码和门禁码请查看预订平台消息。',question:'输入问题'}, "zh-TW":{ask:"需要什麼幫助？",greeting:"立即為您找到所需資訊。",placeholder:"詢問入住、交通或 Wi-Fi。",quickTitle:'常用指南',quick:['交通路線', '入住', '行李寄放', 'Wi-Fi', '退房', '機場交通'],naverMap:"Naver Maps",googleMap:"Google Maps",essTitle:"住宿資訊一覽",essSub:"彙總抵達前必需的資訊。",links:["查看入口照片","在地圖中檢視地址"],gallery:"客房瀏覽",all:"檢視全部 →",location:"位置與交通",airport:"從機場前往Extay Dongdaemun",nearby:"周邊美食",nearbyAll:"查看周邊美食",often:"住宿期間常用資訊",use:"客房與設施指南",laundry:"洗衣指南",trash:"垃圾分類指南",tabs:["首頁","Wi-Fi","裝置","洗衣","垃圾"],hello:"可詢問入住、交通、Wi-Fi或裝置使用。",note:"密碼和門禁碼請檢視預訂平台訊息。",question:"輸入問題"}
 };
 const menuEntries = [
   ['home', 'home'],
@@ -308,8 +320,15 @@ function renderEditorial() {
 function renderHome(){renderEditorial();const x=c();$('#essentialsMap').href=lang==='ko'?D.maps.naver:D.maps.google;const heroEyebrow=$('.landing-hero .eyebrow');if(heroEyebrow)heroEyebrow.textContent=t(D.heroSubtitle);const gallerySub=$('.previous-gallery-subtitle');if(gallerySub)gallerySub.textContent=x.gallery;const galleryHeadline=$('.gallery-head h2');if(galleryHeadline)galleryHeadline.textContent=x.gallery;$('#aiTitle').textContent=x.ask;$('#conciergeAskInput').placeholder=x.placeholder;
   $('#quickAccessTitle').textContent = x.quickTitle;
   $$('.quick-tile b').forEach((label, index) => label.textContent = x.quick[index]);
-  $('.essentials-title').textContent=x.essTitle;$('.essentials-sub').textContent=x.essSub;$$('.essentials-link span:first-child').forEach((e,i)=>e.textContent=x.links[i]);const gh=$('.home-gallery-head h2');if(gh)gh.textContent=x.gallery;const ga=$('.home-gallery-all');if(ga)ga.textContent=x.all;const homeGallery=D.homeGallery||D.gallery;$$('.previous-gallery-mosaic img').forEach((e,i)=>{if(homeGallery[i]){e.src=homeGallery[i][0];e.alt=t(homeGallery[i][1])}});$('.getting-title').textContent=x.location;$$('.getting-actions a span:last-child').forEach((e,i)=>e.textContent=[x.naverMap,x.googleMap][i]);$('.airport-access-copy strong').textContent=x.airport;$('.nearby-title').textContent=x.nearby;$('.nearby-all span:first-child').textContent=x.nearbyAll;$('.stay-guide-title').textContent=x.often;const info=$$('#stayGuide .stay-info-link span:last-child');[x.use,x.laundry,x.trash].forEach((v,i)=>info[i].textContent=v);$('#homeAddress').textContent=t(D.address);$('#homeStation').textContent=t(D.station);$('#homeContact').textContent=t(D.contact);const homeHelp=D.pages.checkin.sections.find(s=>!s.steps),homeHelpTitle=$('#homeHelpTitle');if(homeHelp&&homeHelpTitle)homeHelpTitle.textContent=t(homeHelp.title);$('#essentialsGrid').innerHTML=D.essentials.map((e,i)=>'<div class="essential-item"><span class="essential-icon"><span class="mi">'+['login','logout','key','location_on'][i]+'</span></span><span class="essential-copy"><small>'+esc(t(e.label))+'</small><strong>'+esc(t(e.value))+'</strong></span></div>').join('');
-const picks = D.pages.nearby.homePicks.map(id => D.pages.nearby.places.find(place => place.id === id));
+  $('.essentials-title').textContent=x.essTitle;$('.essentials-sub').textContent=x.essSub;$$('.essentials-link span:first-child').forEach((e,i)=>e.textContent=x.links[i]);const gh=$('.home-gallery-head h2');if(gh)gh.textContent=x.gallery;const ga=$('.home-gallery-all');if(ga)ga.textContent=x.all;const homeGallery=D.homeGallery||D.gallery;$$('.previous-gallery-mosaic img').forEach((e,i)=>{if(homeGallery[i]){e.src=homeGallery[i][0];e.alt=t(homeGallery[i][1])}});$('.getting-title').textContent=x.location;$$('.getting-actions a span:last-child').forEach((e,i)=>e.textContent=[x.naverMap,x.googleMap][i]);$('.airport-access-copy strong').textContent=x.airport;$('.nearby-title').textContent=x.nearby;$('.nearby-all span:first-child').textContent=x.nearbyAll;$('.stay-guide-title').textContent=x.often;const info=$$('#stayGuide .stay-info-link span:last-child');[x.use,x.laundry,x.trash].forEach((v,i)=>info[i].textContent=v);$('#homeAddress').textContent=t(D.address);$('#homeStation').textContent=t(D.station);$('#homeContact').textContent=t(D.contact);const homeHelp=D.pages.checkin.sections.find(s=>!s.steps),homeHelpTitle=$('#homeHelpTitle');if(homeHelp&&homeHelpTitle)homeHelpTitle.textContent=t(homeHelp.title);
+  $('#stationNote').textContent = t(D.station);
+  $('#essentialsGrid').innerHTML = D.essentials.map(item =>
+    `<button class="essential-item" type="button" data-go="checkin" data-section="${item.section}">
+      <span class="essential-icon">${menuIcon(item.icon, '')}</span>
+      <span class="essential-copy"><small>${esc(t(item.label))}</small><strong>${esc(t(item.display))}</strong></span>
+    </button>`
+  ).join('');
+  const picks = D.pages.nearby.homePicks.map(id => D.pages.nearby.places.find(place => place.id === id));
 $('#homeNearby').innerHTML = picks.map(place =>
   '<button class="nearby-card" type="button" data-go="restaurants" data-place="' + esc(place.id) + '"><span class="nearby-card-media">' +
   placeMedia(place, 'eager') + '</span><span class="nearby-card-copy"><span class="nearby-card-label">' +
@@ -322,13 +341,15 @@ renderPhotoSources();
 
 function renderFaq() {
   $('#faqHeading').textContent = t(D.faqTitle);
-  $('#faqList').innerHTML = D.faqs.map(([question, answer, name]) => {
-    const index = menuEntries.findIndex(([id]) => id === name);
-    const label = name === 'booking' ? menuText().booking : menuText().entries[index][0];
+  $('#faqList').innerHTML = D.faqs.map(([question, answer, name, section]) => {
+    const target = section ? ` data-section="${section}"` : '';
+    const label = section === 'stay-help' ? t(D.assistance.contactTitle) :
+      section === 'stay-bags' ? t(D.luggage.label) :
+      section === 'arrivalParking' ? t(D.parking.title) : t(D.pages[name].title);
     return `<details class="faq-item">
       <summary>${esc(t(question))}${menuIcon('expand_more', '')}</summary>
       <p>${esc(t(answer))}</p>
-      ${screenLink(name, esc(label) + menuIcon('chevron_right', ''))}
+      ${screenLink(name, esc(label) + menuIcon('chevron_right', ''), '', target)}
     </details>`;
   }).join('');
 }
@@ -357,7 +378,7 @@ function guideUrl(name) {
     url.searchParams.set('guide', name);
     url.hash = '';
   }
-  if (name !== 'home' || lang !== 'ko') url.searchParams.set('lang', lang);
+  if (name !== 'home' || lang !== 'ko' || browserLanguage(navigator.language) !== 'ko') url.searchParams.set('lang', lang);
   else url.searchParams.delete('lang');
   return url;
 }
@@ -429,22 +450,34 @@ function renderBookingLinks() {
   $('#bookingSummary').textContent = labels.summary;
   $('#bookingOptions').setAttribute('aria-label', platforms);
   $('#bookingOptions').innerHTML = linkMarkup;
-  $('#homeBookingHint').textContent = platforms;
-  const homeLogos = $('.home-support-card .platform-contact-logos');
-  homeLogos.setAttribute('aria-label', platforms);
-  homeLogos.innerHTML = linkMarkup;
-  const helpBody = $('#stay-help .checkin-card-body');
-  if (helpBody) {
-    helpBody.insertAdjacentHTML('beforeend', '<div class="ota-booking-box"><p class="ota-booking-hint">' +
-      esc(platforms) + '</p><nav class="ota-link-list" aria-label="' + esc(platforms) + '">' +
-      linkMarkup + '</nav></div>');
-  }
+  $('#homeSupportSteps').innerHTML = contactGuide();
 }
+
+function contactGuide() {
+  return `<details class="contact-guide">
+    <summary>${esc(t(D.assistance.contactTitle))}${menuIcon('expand_more', '')}</summary>
+    ${steps(D.assistance.steps)}
+  </details>`;
+}
+
+function kioskHelp() {
+  const issues = D.assistance.issues.map(([question, answer]) =>
+    `<details class="faq-item">
+      <summary>${esc(t(question))}${menuIcon('expand_more', '')}</summary>
+      <p>${esc(t(answer))}</p>
+    </details>`
+  ).join('');
+  return `<article class="checkin-guide-card kiosk-help" id="stay-help" tabindex="-1" aria-labelledby="kioskHelpTitle">
+    <h3 id="kioskHelpTitle">${esc(t(D.assistance.title))}</h3>
+    ${issues}
+    ${contactGuide()}
+  </article>`;
+}
+
 function applianceNoticeMarkup(){const n=D.applianceNotice;if(!n)return '';return '<article class="checkin-guide-card appliance-notice-card"><div class="checkin-card-header"><span class="checkin-card-icon"><span class="mi">tv</span></span><span class="airport-copy"><small>TV · OTT</small><b>'+esc(t(n.title))+'</b></span></div><div class="checkin-card-body"><p>'+esc(t(n.body))+'</p></div></article>'}
 function renderCheckin() {
   const {checkin, checkout} = D.pages;
   const self = checkin.sections.find(section => section.steps);
-  const help = checkin.sections.find(section => !section.steps);
   const card = (id, title, icon, kicker, body) => `
     <article id="${id}" class="checkin-guide-card" tabindex="-1" aria-labelledby="${id}-title">
       <div class="checkin-card-header">
@@ -468,10 +501,11 @@ function renderCheckin() {
       esc(t(D.station)) + '</small></span>' + menuIcon('chevron_right', ''), 'stay-address') +
     card('stay-in', self.title, 'login', 'SELF CHECK-IN', steps(self.steps) +
       imageFigure(checkin.kioskImage, t(self.title))) +
+    kioskHelp() +
     card('stay-bags', D.luggage.label, 'luggage', 'LUGGAGE STORAGE', '<p>' + esc(t(D.luggage.value)) + '</p>') +
     card('stay-out', checkout.title, 'logout', 'DEPARTURE', '<p class="page-sub">' + esc(t(checkout.summary)) +
       '</p>' + checkout.sections.map(s => '<h4>' + esc(t(s.title)) + '</h4>' + steps(s.steps)).join('')) +
-    parkingGuideMarkup() + card('stay-help', help.title, 'support_agent', 'SUPPORT', '<p>' + esc(t(help.body)) + '</p>');
+    parkingGuideMarkup();
   $$('.stay-jumps button', root).forEach(button => {
     button.onclick = () => {
       const target = document.getElementById(button.getAttribute('aria-controls'));
@@ -485,18 +519,42 @@ function renderTransport() {
   const p = D.pages.transport;
   const back = renderAirportChoice();
   $('.transport-hero h2').textContent = menuText().entries[3][0];
-  $('.transport-hero p:last-child').textContent = t(p.summary);
-  const d=p.destination;
-const destination='<article class="transport-card transport-destination-card"><div class="destination-graphic"><div class="destination-pin"><span class="mi">location_on</span><div><small>DESTINATION</small><b>'+esc(t(d.name))+'</b></div></div><div class="destination-grid"><div class="destination-chip"><span class="mi">pin_drop</span><div><small>ADDRESS</small><b>'+esc(t(D.address))+'</b></div></div><div class="destination-chip"><span class="mi">near_me</span><div><small>LANDMARK</small><b>'+esc(t(d.landmark))+'</b></div></div><div class="destination-chip"><span class="mi">subway</span><div><small>NEAREST STATION</small><b>'+esc(t(d.station))+'</b></div></div><div class="destination-chip"><span class="mi">directions_walk</span><div><small>LAST MILE</small><b>'+esc(t(d.lastMile))+'</b></div></div></div><div class="transport-actions"><button class="hotel-btn" type="button" data-copy="'+esc(t(D.address))+'">'+esc(t(D.ui.copy))+'</button><a class="hotel-btn primary" href="'+esc(D.maps.naver)+'" target="_blank" rel="noopener">NAVER MAP ↗</a><a class="hotel-btn" href="'+esc(D.maps.google)+'" target="_blank" rel="noopener">GOOGLE MAP ↗</a></div></div></article>';
-
-const station = '<details class="transport-card airport-card transport-station-card" open>' +
-  '<summary class="airport-summary transport-station-summary"><span class="airport-icon"><span class="mi">directions_walk</span></span>' +
-  '<span class="airport-copy"><b>' + esc(t(D.station)) + '</b></span><span class="mi airport-chevron">expand_more</span></summary>' +
-  '<div class="airport-card-body"><div class="station-walk-guide">' + p.walk.map(step =>
-    '<figure class="station-walk-step">' + imageFigure(step.image, t(step.title)) +
-    '<figcaption><strong>' + esc(t(step.title)) + '</strong><p>' + esc(t(step.body)) + '</p></figcaption></figure>'
-  ).join('') + '</div></div></details>';
-$('#transportContent').innerHTML = destination + station + parkingGuideMarkup();
+  $('.transport-hero p:last-child').textContent = t(D.station);
+  const destination = `<div class="arrival-start">
+    <strong>${esc(t(D.address))}</strong>
+    <div class="arrival-actions">
+      <a href="${esc(D.maps.naver)}" target="_blank" rel="noopener noreferrer">${esc(c().naverMap)}</a>
+      <a href="${esc(D.maps.google)}" target="_blank" rel="noopener noreferrer">${esc(c().googleMap)}</a>
+      <button type="button" data-copy="${esc(t(D.address))}">${menuIcon('content_copy', '')}${esc(t(D.ui.copy))}</button>
+    </div>
+  </div>`;
+  const station = p.walk.map((step, i) =>
+    `<article class="arrival-step">
+      ${imageFigure(step.image, t(step.title))}
+      <div><small>STEP ${i + 1}</small><h3>${esc(t(step.title))}</h3><p>${esc(t(step.body))}</p></div>
+    </article>`
+  ).join('');
+  const taxiText = `<p>기사님, 여기로 가 주세요.</p><strong>${esc(D.address.ko).replace(', ', ',<br>')}</strong>
+    <p>익스테이 동대문<br>동대문역 6번 출구 앞</p>`;
+  const taxi = `<section class="taxi-card">
+    <h3>${menuIcon('local_taxi', '')}${esc(t(D.taxi.title))}</h3>
+    <div class="taxi-text" lang="ko">${taxiText}</div>
+    <div class="taxi-actions">
+      <button type="button" data-copy="${esc(D.address.ko)}">${esc(t(D.taxi.copy))}</button>
+      <button type="button" id="expandTaxi" aria-haspopup="dialog">${esc(t(D.taxi.expand))}</button>
+    </div>
+  </section>`;
+  $('#transportContent').innerHTML = destination +
+    `<button type="button" class="taxi-shortcut">${menuIcon('local_taxi', '')}${esc(t(D.taxi.title))}${menuIcon('expand_more', '')}</button>` +
+    station + taxi + `<div id="arrivalParking" tabindex="-1">${parkingGuideMarkup()}</div>`;
+  $('#taxiDialogTitle').textContent = t(D.taxi.title);
+  $('#taxiDestination').innerHTML = taxiText;
+  $('#closeTaxi').setAttribute('aria-label', t(D.taxi.close));
+  $('.taxi-shortcut').onclick = () => {
+    $('.taxi-card').scrollIntoView({ behavior: reduceMotion ? 'instant' : 'smooth', block: 'center' });
+    $('#expandTaxi').focus({preventScroll: true});
+  };
+  $('#expandTaxi').onclick = () => $('#taxiDialog').showModal();
   renderAirportRoutes($('#arrivalContent'), p.sections, back, false);
 }
 
@@ -737,7 +795,7 @@ function positionLauncher() {
     // Clear map actions and other controls that share the bottom right corner.
     const left = launcher.getBoundingClientRect().left;
     const bottom = $('.bottom').getBoundingClientRect().top - 12;
-    const actions = $$('.screen.active :is(.restaurant-actions,.leg-links,.route-sources,.getting-actions,.transport-actions,.transport-source-link,.ota-link-list,.place-details a)');
+    const actions = $$('.screen.active :is(.restaurant-actions,.leg-links,.route-sources,.getting-actions,.transport-actions,.arrival-actions,.taxi-actions,.taxi-shortcut,.transport-source-link,.ota-link-list,.place-details a)');
     const rects = actions.map(el => el.getBoundingClientRect())
       .filter(rect => rect.right > left && rect.top < bottom && rect.bottom > bottom - 180)
       .sort((a, b) => b.bottom - a.bottom);
@@ -842,10 +900,11 @@ zh:{scope:'为您解答 Extay Dongdaemun 住宿相关问题。',suggestions:['�
 $('.chat-head p').textContent=ui.scope;$$('.suggestion').forEach((button,index)=>button.textContent=ui.suggestions[index]);$('#toast').textContent=ui.copied;$('#menuTop').setAttribute('aria-label',ui.menu);$('#menuPanel').setAttribute('aria-label',ui.menu);$('#closeMenu').setAttribute('aria-label',ui.close);$('#homeLangToggle').setAttribute('aria-label',ui.language);
 }
 function renderAll(){renderChatLauncher();renderChatLabels();document.documentElement.lang=lang;$('#homeLangText').textContent=langCode[lang];renderMenu();renderHome();$('#conciergeGreeting').textContent=c().greeting;renderStayStory();renderCheckin();renderRulesPage();renderBookingLinks();renderTransport();renderDeparture();renderRestaurants();tours.render();renderWifi();renderGuides();renderGallery();renderGuidebook();$('.chat-log .msg.bot').textContent=c().hello;$('.chat-note').textContent=c().note;$('#chatInput').placeholder=c().question;}
-function show(name, push = true, placeId = '') {
+function show(name, push = true, placeId = '', sectionId = '') {
   if (push) rememberVisit();
   const visit = push ? null : visits.get(currentEntry);
   if (!screens.has(name)) name = 'home';
+  if ($('#taxiDialog').open) $('#taxiDialog').close();
   const previous = $('.screen.active')?.dataset.screen || '';
   restoreVisit(name, visit);
   if (placeId && name === 'restaurants') {
@@ -867,10 +926,11 @@ function show(name, push = true, placeId = '') {
   updateHeroSlideState();
   closeHomeLanguage();
   closeMenu();
-  const card = placeId && $$('[data-place-id]', screens.get(name)).find(item => item.dataset.placeId === placeId);
+  const section = sectionId && screens.get(name).querySelector('#' + CSS.escape(sectionId));
+  const card = section || (placeId && $$('[data-place-id]', screens.get(name)).find(item => item.dataset.placeId === placeId));
   if (card) {
     if (!$('#chatGreeting').hidden) dismissChatGreeting();
-    const details = $('details', card);
+    const details = section ? $('.contact-guide, .checkin-parking-card', section) : $('details', card);
     if (details) details.open = true;
     card.classList.add('is-visible');
     // Scroll the window only. The exiting page temporarily overflows the app wrapper.
@@ -923,14 +983,32 @@ document.addEventListener('click',e=>{const go=e.target.closest('[data-go]');if(
     if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
   }
-  show(go.dataset.go, true, go.dataset.place);
+  show(go.dataset.go, true, go.dataset.place, go.dataset.section);
   return;
 }const categoryButton=e.target.closest('[data-gallery-category]');if(categoryButton){galleryCategory=categoryButton.dataset.galleryCategory;renderGallery();$('#galleryCategoryTabs .active').focus({preventScroll:true});observeMotionTargets($('.screen[data-screen="gallery"]'));return}const cp=e.target.closest('[data-copy]');if(cp){
-  navigator.clipboard?.writeText(cp.dataset.copy).then(()=>{
-    $('#toast').textContent=t(D.ui.copied);
+  const notifyCopy = message => {
+    $('#toast').textContent = message;
     $('#toast').classList.add('show');
-    setTimeout(()=>$('#toast').classList.remove('show'),1200);
-  }).catch(()=>{});
+    setTimeout(() => $('#toast').classList.remove('show'), 2000);
+  };
+  const fallback = () => {
+    const text = cp.dataset.copy;
+    const field = document.createElement('textarea');
+    field.value = text;
+    field.readOnly = true;
+    field.style.cssText = 'position:fixed;top:0;left:-9999px';
+    document.body.append(field);
+    field.select();
+    let copied = false;
+    try { copied = document.execCommand('copy'); } catch {}
+    field.remove();
+    cp.focus({preventScroll:true});
+    if (copied) notifyCopy(t(D.ui.copied));
+    else if (cp.closest('#transportContent')) notifyCopy(t(D.taxi.copyHelp));
+  };
+  if (navigator.clipboard?.writeText) {
+    navigator.clipboard.writeText(cp.dataset.copy).then(() => notifyCopy(t(D.ui.copied)), fallback);
+  } else fallback();
   return
 }const deviceGuideZoom=e.target.closest('[data-device-guide-index]');if(deviceGuideZoom){const guideCarousel=deviceGuideZoom.closest('.device-guide-carousel'),guideButtons=guideCarousel?[...guideCarousel.querySelectorAll('[data-device-guide-index]')]:[],guideItems=guideButtons.map(button=>[button.dataset.fullscreenImage,button.dataset.fullscreenTitle||'']);openImageLightbox(deviceGuideZoom.dataset.fullscreenImage,deviceGuideZoom.dataset.fullscreenTitle||'',guideItems,deviceGuideZoom.dataset.deviceGuideIndex);return}const galleryZoom=e.target.closest('[data-gallery-lightbox-index]');if(galleryZoom){const galleryItems=currentGalleryItems().map(item=>[item[0],t(item[1])]);openImageLightbox(galleryZoom.dataset.fullscreenImage,galleryZoom.dataset.fullscreenTitle,galleryItems,galleryZoom.dataset.galleryLightboxIndex);return}const zoom=e.target.closest('[data-fullscreen-image]');if(zoom)openImageLightbox(zoom.dataset.fullscreenImage,zoom.dataset.fullscreenTitle||'');});
 $('#menuTop').onclick = openMenu;

@@ -1232,7 +1232,6 @@ Object.assign(window.EXTAY_DONGDAEMUN_DATA.pages, {
   };
   const street = L('6번 출구 바로 앞', 'Just outside Exit 6', '6番出口の正面', '6号出口正对面', '6號出口正對面');
   const firstStep = L('6번 출구 정면에서 교촌치킨 간판이 보이는 선일빌딩 입구로 들어오세요.', 'Use the Sunil Building entrance with the Kyochon Chicken sign, directly outside Exit 6.', '6番出口の正面、キョチョンチキンの看板があるソニルビル入口にお入りください。', '从6号出口正对面、带有桥村炸鸡招牌的 Sunil 大厦入口进入。', '從6號出口正對面、掛有橋村炸雞招牌的 Sunil 大樓入口進入。');
-  const topStep = L('입구 계단 몇 칸을 오른 뒤 엘리베이터로 4층까지 올라와 EXTAY 간판을 찾으세요.', 'Climb the few steps at the entrance, then take the elevator to the fourth floor and look for the EXTAY sign.', '入口の階段を数段上がり、エレベーターで4階へ。EXTAYの看板が目印です。', '走过入口几级台阶后，乘电梯到4楼，寻找 EXTAY 标志。', '走過入口幾級階梯後，搭電梯到4樓並尋找 EXTAY 招牌。');
   const transport = D.pages.transport;
   transport.summary = L('동대문역 6번 출구 바로 앞 선일빌딩 4층입니다.', 'We are on the fourth floor of Sunil Building, directly outside Dongdaemun Station Exit 6.', '東大門駅6番出口の正面、ソニルビル4階です。', '住宿位于东大门站6号出口正对面的 Sunil 大厦4楼。', '住宿位於東大門站6號出口正對面的 Sunil 大樓4樓。');
   transport.destination = {
@@ -1240,8 +1239,17 @@ Object.assign(window.EXTAY_DONGDAEMUN_DATA.pages, {
     landmark: L('교촌치킨 동대문 1호점이 있는 선일빌딩', 'Sunil Building, marked by Kyochon Chicken', 'キョチョンチキン東大門1号店があるソニルビル', '有桥村炸鸡东大门1号店的 Sunil 大厦', '有橋村炸雞東大門1號店的 Sunil 大樓'),
   };
   transport.walk = [
-    { title: street, body: firstStep, image: '/assets/images/building-entrance.webp' },
-    { title: L('엘리베이터로 4층', 'Take the elevator to 4F', 'エレベーターで4階へ', '乘电梯到4楼', '搭電梯到4樓'), body: topStep },
+    { title: street, body: firstStep, image: '/assets/images/spaces/exterior.webp' },
+    {
+      title: L('계단을 지나 엘리베이터로', 'Steps to the lift', '階段の先のエレベーターへ', '上台阶后乘电梯', '上階梯後搭電梯'),
+      body: L('유리문 안쪽 계단을 몇 칸 올라가 엘리베이터를 타고 4층으로 오세요.', 'Go up the few steps inside the glass door, then take the lift to the fourth floor.', 'ガラス扉の中の階段を数段上がり、エレベーターで4階へお越しください。', '进入玻璃门后上几级台阶，乘电梯到4楼。', '進入玻璃門後上幾級階梯，搭電梯到4樓。'),
+      image: '/assets/images/building-entrance.webp',
+    },
+    {
+      title: L('4층 EXTAY 입구', 'EXTAY entrance on 4F', '4階のEXTAY入口', '4楼 EXTAY 入口', '4樓 EXTAY 入口'),
+      body: L('EXTAY 간판 아래 입구 옆에 있는 키오스크에서 체크인하세요.', 'Look for the EXTAY sign and check in at the kiosk beside the door.', 'EXTAYの看板を目印に、入口横の端末でチェックインしてください。', '找到 EXTAY 标志，在入口旁的自助机办理入住。', '找到 EXTAY 標誌，在入口旁的自助機辦理入住。'),
+      image: D.pages.checkin.kioskImage,
+    },
   ];
   const [incheon, gimpo] = transport.sections;
   incheon.routes[0].links = ['100', '110'].map((station, index) => ({

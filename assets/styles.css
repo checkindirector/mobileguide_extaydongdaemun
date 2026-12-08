@@ -2092,3 +2092,114 @@ body.is-home:not(.hero-scrolled) .concierge-widget {
 @media (prefers-reduced-motion: reduce) {
   .concierge-widget, .hero-slide-bar::before { transition: none; }
 }
+
+
+/* Arrival shortcuts, walking directions and the driver card. */
+.essential-item {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+.essential-item:is(:hover, :focus-visible) { background: var(--bronze-soft); }
+.essential-item:focus-visible { outline: 2px solid var(--signature); outline-offset: -3px; }
+.essential-copy small { color: var(--secondary); line-height: 1.3; overflow-wrap: anywhere; }
+html[lang="ko"] .essential-item:last-child strong { text-wrap: balance; }
+.station-note { margin: 12px 0 0; font-size: 14px; text-align: center; font-weight: 700; }
+.arrival-start, .taxi-card, .arrival-step {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--card);
+  overflow: hidden;
+}
+.arrival-start, .taxi-card { padding: 16px; }
+.arrival-start strong { display: block; font-size: 16px; line-height: 1.5; }
+.arrival-actions, .taxi-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+  margin-top: 12px;
+}
+.arrival-actions { grid-template-columns: 1fr 1fr auto; }
+.arrival-actions > *, .taxi-actions > *, .taxi-shortcut {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: 0;
+  min-height: 46px;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--background);
+  color: var(--signature);
+  font: 750 13px/1.35 var(--font-main);
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+.arrival-actions a, .taxi-actions button:first-child {
+  background: var(--signature);
+  border-color: var(--signature);
+  color: white;
+}
+:is(.arrival-actions, .taxi-actions, .taxi-shortcut) .mi { font-size: 18px; }
+.taxi-shortcut { width: 100%; padding-inline: 12px; background: var(--card); font-size: 14px; }
+.taxi-shortcut .mi:last-child { margin-left: auto; }
+.arrival-step .figure { margin: 0; border: 0; border-radius: 0; }
+.arrival-step .image-zoom { width: 100%; display: block; padding: 0; border: 0; cursor: zoom-in; }
+.arrival-step .image-zoom img { display: block; width: 100%; height: auto; }
+.arrival-step > div { padding: 16px 18px 18px; }
+.arrival-step small { color: var(--secondary); font-size: 12px; font-weight: 800; }
+.arrival-step h3, .taxi-card h3, .kiosk-help h3 { margin: 5px 0 8px; font-size: 19px; line-height: 1.4; }
+.arrival-step p, .taxi-card p { margin: 0; font-size: 15px; line-height: 1.6; }
+.taxi-card h3 { display: flex; gap: 9px; align-items: center; }
+.taxi-text { background: var(--background); padding: 15px; border-radius: 12px; color: var(--signature); }
+.taxi-text strong, #taxiDestination strong { display: block; margin: 9px 0; font-size: 21px; line-height: 1.45; word-break: keep-all; }
+#taxiDialog {
+  width: min(92vw, 480px);
+  max-height: 92dvh;
+  padding: 20px;
+  border: 0;
+  border-radius: 18px;
+  background: var(--card);
+  color: var(--ink);
+}
+#taxiDialog::backdrop { background: rgb(20 15 12 / 65%); }
+body:has(#taxiDialog[open]) { overflow: hidden; }
+#closeTaxi { display: grid; place-items: center; margin-left: auto; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--background); cursor: pointer; }
+#taxiDialogTitle { font-size: 15px; color: var(--secondary); }
+#taxiDestination { font-size: 21px; font-weight: 700; line-height: 1.45; }
+#taxiDestination strong { font-size: clamp(28px, 8vw, 38px); color: var(--signature); }
+.kiosk-help { padding: 17px; }
+.kiosk-help .faq-item p { padding-bottom: 16px; }
+.contact-guide { color: var(--signature); background: var(--background); border-radius: 10px; }
+.contact-guide summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 14px;
+  min-height: 48px;
+  font-size: 15px;
+  line-height: 1.45;
+  font-weight: 800;
+  cursor: pointer;
+  list-style: none;
+}
+.contact-guide summary::-webkit-details-marker { display: none; }
+.contact-guide[open] summary .mi { transform: rotate(180deg); }
+.contact-guide .steps { display: block; margin: 0; padding: 0 18px 16px 36px; list-style: decimal; }
+.contact-guide .steps li { display: list-item; margin: 0; padding: 4px 0; font-size: 15px; line-height: 1.55; }
+.contact-guide .steps li::before, .contact-guide .steps li::after { content: none; }
+#homeSupportSteps { margin: 0 14px 14px; }
+#homeSupportSteps .contact-guide { background: var(--card); }
+@media (max-width: 370px) {
+  .arrival-start { padding: 12px; }
+  .arrival-actions > * { padding-inline: 5px; font-size: 12px; }
+  .arrival-actions .mi { display: none; }
+  .taxi-actions { grid-template-columns: 1fr; }
+  .essential-item { grid-template-columns: 1fr; gap: 6px; }
+}
