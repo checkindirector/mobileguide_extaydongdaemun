@@ -1507,6 +1507,10 @@ body:not(.motion-ready) .concierge-widget,body:has(.menu-panel.open,.chat-panel.
   font-size: clamp(37px, 12vw, 65px);
   letter-spacing: -.055em;
 }
+.hero-title .hero-branch {
+  font-size: .85em;
+  white-space: nowrap;
+}
 .landing-hero::after {
   background: rgba(20, 20, 20, .29);
 }
