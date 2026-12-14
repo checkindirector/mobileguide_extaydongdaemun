@@ -14,7 +14,7 @@
   };
   const contact = L('문의는 예약하신 플랫폼의 메시지로 보내 주세요.', 'For help, message us through the platform you booked with.', 'お問い合わせはご予約先のメッセージからお送りください。', '如需帮助，请通过预订平台发送消息。', '如需協助，請透過訂房平台傳送訊息。');
   const network = '[EXTAY]_WIFI';
-  const wifiHelp = L('비밀번호는 숙소 안내 또는 예약 플랫폼 메시지로 확인해 주세요.', 'Check the on-site instructions or message us through your booking platform for the password.', 'パスワードは館内案内で確認するか、ご予約先のメッセージからお問い合わせください。', '密码请查看店内说明，或通过预订平台联系住宿。', '密碼請查看館內說明，或透過訂房平台聯繫住宿。');
+  const wifiHelp = L('Wi-Fi 비밀번호는 예약 메시지에서 확인해 주세요.', 'Check your booking message for the Wi-Fi password.', 'Wi-Fiのパスワードは予約メッセージでご確認ください。', '请在预订消息中查看 Wi-Fi 密码。', '請在訂房訊息中查看 Wi-Fi 密碼。');
   const editorial = {
     title: L('흥인지문 곁에서 머무는 하루', 'A stay by Heunginjimun Gate', '興仁之門のそばに泊まる', '在兴仁之门旁住一晚', '在興仁之門旁住一晚'),
     headline: L(
@@ -47,7 +47,7 @@
       items: [
         ...roomPhotos(['001', '017'], room),
         ...roomPhotos(['006', '012', '018'], bed),
-        ...roomPhotos(['036', '037', '046', '014'], room),
+        ...roomPhotos(['036', '046', '014'], room),
         ...roomPhotos(['002', '008', '010', '011', '015', '016', '019'], seating),
       ],
     },
@@ -56,7 +56,8 @@
       items: [
         space('bathroom', L('객실 전용 욕실', 'Private bathroom', '客室専用バスルーム', '独立卫浴', '獨立衛浴')),
         space('shower', L('샤워 공간', 'Shower', 'シャワー', '淋浴间', '淋浴間')),
-        ...roomPhotos(['003', '009', '020', '039', '040'], vanity),
+        ...roomPhotos(['003', '009', '037', '039', '040'], vanity),
+        ...roomPhotos(['020'], L('창가 화장대', 'Dressing table by the window', '窓際のドレッサー', '窗边梳妆台', '窗邊梳妝台')),
       ],
     },
     {
@@ -89,7 +90,9 @@
   const checkinSummary = L('15:00부터 4층 키오스크에서 셀프 체크인하세요. 예약자 이름은 예약 내역과 동일하게 입력해 주세요.', 'From 15:00, use the fourth-floor kiosk. Enter the guest name exactly as it appears on your reservation.', '15:00以降、4階のキオスクでお手続きください。予約と同じ氏名を入力してください。', '15:00起可在4楼自助机办理入住。请输入与预订记录完全一致的姓名。', '15:00 起可在4樓自助機辦理入住。請輸入與訂房紀錄完全相同的姓名。');
   const checkoutSummary = L('11:00까지 키오스크에서 체크아웃을 선택하고 객실 카드키를 키오스크 하단에 반납하세요.', 'By 11:00, select Check-out on the kiosk and return the key card in the slot below.', '11:00までにキオスクでチェックアウトを選び、下部の返却口にカードキーをお返しください。', '请在11:00前在自助机选择退房，并将房卡归还至下方回收口。', '請在11:00前於自助機選擇退房，並將房卡投入下方回收口。');
   const luggage = L('입·퇴실 당일 무료. 104호 앞 짐 보관소를 이용해 주세요.', 'Free on arrival and departure days. Use the luggage area in front of Room 104.', '到着日・出発日のみ無料。104号室前の荷物置き場をご利用ください。', '入住及退房当天免费。请使用104号房门前的行李寄存处。', '入住及退房當天免費。請使用104號房門前的行李寄放區。');
-  const laundrySummary = L('세탁기는 공용 라운지에 있습니다. 사용 방법과 세제는 예약 플랫폼 메시지로 확인해 주세요.', 'The washing machine is in the shared lounge. Message us through your booking platform for instructions and detergent information.', '洗濯機は共用ラウンジにあります。使い方や洗剤はご予約先のメッセージからお問い合わせください。', '洗衣机位于公共休息区。使用方法及洗衣液信息请通过预订平台咨询。', '洗衣機位於公共休息區。使用方式與洗衣精資訊請透過訂房平台詢問。');
+  const laundryInstructions = L('사용 방법과 세제 위치는 예약 메시지에서 확인해 주세요.', 'Check your booking message for instructions and the location of the detergent.', '使い方と洗剤の場所は予約メッセージでご確認ください。', '请在预订消息中查看使用方法和洗衣液的位置。', '請在訂房訊息中查看使用方式和洗衣精的位置。');
+  const laundrySummary = L('세탁기는 공용 라운지에 있습니다. ' + laundryInstructions.ko, 'The washing machine is in the shared lounge. ' + laundryInstructions.en, '洗濯機は共用ラウンジにあります。' + laundryInstructions.ja, '洗衣机位于公共休息区。' + laundryInstructions.zh, '洗衣機位於公共休息區。' + laundryInstructions['zh-TW']);
+  const towelGuide = L('사용한 수건은 객실의 타월 수거함에 넣어 주세요. 새 수건을 받는 방법은 예약 메시지에서 확인해 주세요.', 'Put used towels in the hamper in your room. Check your booking message for how to get fresh towels.', '使用済みのタオルは客室の回収かごに入れてください。新しいタオルの受け取り方は予約メッセージでご確認ください。', '请将用过的毛巾放入客房的回收篮，在预订消息中查看新毛巾的领取方式。', '請將用過的毛巾放入客房的回收籃，並在訂房訊息中查看新毛巾的領取方式。');
   const climateSummary = L('객실 냉난방은 에어컨 리모컨으로 조절할 수 있습니다.', 'Use the air conditioner remote to control your room temperature.', '室温は客室のエアコンのリモコンで調整できます。', '请使用空调遥控器调节客房温度。', '請使用冷氣遙控器調整客房溫度。');
   const trashSummary = L('객실 쓰레기통 또는 공용 라운지 세탁기 맞은편의 분리수거함을 이용해 주세요.', 'Use the room bin or the labelled sorting bins opposite the washing machine in the shared lounge.', '客室のごみ箱、または共用ラウンジの洗濯機向かいの分別用ごみ箱をご利用ください。', '请使用客房垃圾桶或公共休息区洗衣机对面的分类垃圾桶。', '請使用客房垃圾桶，或公共休息區洗衣機對面的分類垃圾桶。');
   const helpTitle = L('도움이 필요할 때', 'Need help?', 'お困りのとき', '需要帮助时', '需要協助時');
@@ -157,7 +160,7 @@
       photo: image('laundry.webp'),
       sections: [{ steps: list(
         L('공용 라운지 창가에서 세탁기를 찾으세요.', 'Find the washer by the window in the shared lounge.', '共用ラウンジの窓際に洗濯機があります。', '洗衣机在公共休息区窗边。', '洗衣機在公共休息區窗邊。'),
-        L('사용 전 예약 플랫폼 메시지로 이용 방법과 세제 위치를 문의해 주세요.', 'Before starting, message us on your booking platform for instructions and the detergent location.', 'ご利用前に予約サイトのメッセージで使い方と洗剤の場所をお問い合わせください。', '使用前，请通过预订平台询问操作方法和洗衣液位置。', '使用前，請透過訂房平台詢問操作方法和洗衣精位置。')
+        laundryInstructions
       ) }],
     },
     trash: {
@@ -179,7 +182,7 @@
   };
 
   window.EXTAY_DONGDAEMUN_DATA = {
-    brand, address, station, maps, contact, pages, roomsCount, editorial,
+    brand, address, station, maps, contact, pages, roomsCount, editorial, towelGuide,
     heroSubtitle: 'A TRAVEL TO EXPERIENCE ENJOY',
     homeGallery: [[image('rooms/017.webp'), room], [image('rooms/012.webp'), bed], [image('rooms/003.webp'), vanity]],
     galleryCategories,
@@ -231,10 +234,10 @@
       [L('체크아웃 후에도 짐을 맡길 수 있나요?', 'Can I leave bags after check-out?', 'チェックアウト後も荷物を預けられますか？', '退房后可以寄存行李吗？', '退房後可以寄放行李嗎？'),
         L('네. 퇴실 당일에 한해 104호 앞에 무료로 보관할 수 있습니다.', 'Yes. Storage in front of Room 104 is free on your departure day only.', 'はい。出発当日に限り104号室前に無料で預けられます。', '可以，仅限退房当天免费寄存在104号房门前。', '可以，僅限退房當天免費寄放在104號房門前。'), 'checkin', 'stay-bags'],
       [L('얼리 체크인이나 레이트 체크아웃이 가능한가요?', 'Can I check in early or check out late?', '早めのチェックインや遅めのチェックアウトはできますか？', '可以提前入住或延迟退房吗？', '可以提前入住或延遲退房嗎？'),
-        L('조기 입실과 늦은 퇴실은 불가합니다. 체크인은 15:00부터, 체크아웃은 11:00까지입니다.', 'Early check-in and late check-out are unavailable. Check in from 15:00 and check out by 11:00.', 'どちらもできません。チェックインは15時から、チェックアウトは11時までです。', '均不提供。15:00起入住，11:00前退房。', '均不提供。15:00起入住，11:00前退房。'), 'checkin'],
+        L('얼리 체크인과 레이트 체크아웃은 불가합니다. 체크인은 15:00부터, 체크아웃은 11:00까지입니다.', 'Early check-in and late check-out are unavailable. Check in from 15:00 and check out by 11:00.', 'どちらもできません。チェックインは15時から、チェックアウトは11時までです。', '均不提供。15:00起入住，11:00前退房。', '均不提供。15:00起入住，11:00前退房。'), 'checkin'],
       [L('Wi-Fi 비밀번호는 어디서 확인하나요?', 'Where can I find the Wi-Fi password?', 'Wi-Fiのパスワードはどこで確認できますか？', '在哪里查看 Wi-Fi 密码？', '在哪裡查看 Wi-Fi 密碼？'), wifiHelp, 'wifi'],
       [L('수건은 어떻게 교체하나요?', 'How do I get fresh towels?', 'タオルを交換するには？', '如何更换毛巾？', '如何更換毛巾？'),
-        L('사용한 수건은 객실의 타월 수거함에 넣어 주세요. 새 수건이 필요하면 예약 플랫폼 메시지로 문의해 주세요.', 'Place used towels in the hamper in your room. For fresh towels, message us through your booking platform.', '使用済みのタオルは客室の回収かごへ。新しいタオルが必要な場合は予約サイトからお問い合わせください。', '用过的毛巾请放入客房回收篮。如需新毛巾，请通过预订平台联系住宿方。', '用過的毛巾請放入客房回收籃。如需新毛巾，請透過訂房平台聯繫住宿方。'), 'checkin', 'stay-help'],
+        towelGuide],
       [L('세탁기는 어떻게 이용하나요?', 'How do I use the washing machine?', '洗濯機の使い方は？', '如何使用洗衣机？', '如何使用洗衣機？'), laundrySummary, 'laundry'],
       [L('주차가 가능한가요?', 'Where can I park?', '駐車場はありますか？', '可以停车吗？', '可以停車嗎？'),
         L('건물 내 주차는 불가합니다. 인근 유료 주차장을 이용해 주세요.', 'Please use a nearby paid car park. There is no on-site guest parking.', '館内に宿泊者用駐車場はありません。近隣の有料駐車場をご利用ください。', '楼内无住客停车位，请使用附近的收费停车场。', '大樓內無住客停車位，請使用附近的收費停車場。'), 'transport', 'arrivalParking'],
@@ -267,7 +270,7 @@
     ui: {
       copy: L('복사', 'Copy', 'コピー', '复制', '複製'),
       copied: L('복사했어요', 'Copied', 'コピーしました', '已复制', '已複製'),
-      noAnswer: contact,
+      noAnswer: L('예약 메시지를 확인해 주세요.', 'Please check your booking message.', '予約メッセージをご確認ください。', '请查看预订消息。', '請查看訂房訊息。'),
       print: L('가이드북 인쇄·저장', 'Print or save guidebook', 'ガイドブックを印刷・保存', '打印或保存指南', '列印或儲存指南'),
     },
   };

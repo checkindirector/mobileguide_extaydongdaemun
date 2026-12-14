@@ -1870,7 +1870,7 @@ body:has(.menu-panel[open]) { overflow: hidden; }
 .place-details address { font-size: 14px; font-style: normal; font-weight: 700; }
 .place-details small { display: block; color: var(--secondary); line-height: 1.55; }
 .stay-jumps { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 7px; }
-.stay-jumps button, .stay-address {
+.stay-jumps button {
   display: grid;
   align-items: center;
   gap: 6px;
@@ -1896,8 +1896,6 @@ body:has(.menu-panel[open]) { overflow: hidden; }
 .stay-jumps button[aria-controls="stay-bags"]:lang(en) strong { font-size:clamp(12px,3.5vw,15px); }
 .stay-jumps .mi { color:var(--accent); font-size:19px; }
 .stay-jumps button[aria-current] .mi { color:inherit; }
-.stay-address { grid-template-columns: auto 1fr auto; padding: 14px; font-weight: 750; font-size: 14px; }
-.stay-address small { display: block; color: var(--secondary); font-size: 12px; margin-top: 4px; }
 #checkinContent article { scroll-margin-top: 86px; }
 #checkinContent article:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .local-tabs, .device-actions {
@@ -1984,7 +1982,7 @@ body.is-home:not(.hero-scrolled) .concierge-widget {
 /* Arrival shortcuts, walking directions and the driver card. */
 .kiosk-help h3 { margin:5px 0 8px;font-size:19px;line-height:1.4; }
 .kiosk-help { padding: 17px; }
-.kiosk-help .faq-item p { padding-bottom: 16px; }
+.faq-item > p:last-child { padding-bottom: 16px; }
 .contact-guide { color: var(--signature); background: var(--background); border-radius: 10px; }
 .contact-guide summary {
   display: flex;
@@ -2140,6 +2138,14 @@ body.is-home:not(.hero-scrolled) .concierge-widget {
   color:var(--signature); border-block:1px solid var(--line); font-size:14px; font-weight:600;
   line-height:1.55; word-break:keep-all; text-wrap:pretty; }
 .album-hint .mi { font-size:23px; flex:none; }
+#galleryMagazine .album-section { min-width:0; }
+#galleryMagazine .album-section + .album-section { margin-top:16px; }
+.album-section h3 {
+  display:flex; align-items:center; gap:14px; margin:0 0 12px;
+  color:var(--signature); font-size:18px; font-weight:750; line-height:1.4;
+}
+.album-section h3::after { content:''; flex:1; height:1px; background:var(--line); }
+.album-spreads { display:grid; gap:12px; }
 .room-spread { display:grid; grid-template-columns: repeat(12,minmax(0,1fr)); grid-template-rows: repeat(2,clamp(78px,23vw,114px)); gap:8px; }
 .room-photo { position:relative; display:block; grid-column:span 5; grid-row:span 2; min-width:0; min-height:0;
   overflow:hidden; padding:0; border:0; background:var(--soft); border-radius:4px; cursor:zoom-in; }
