@@ -2172,32 +2172,23 @@ body.is-home:not(.hero-scrolled) .concierge-widget {
   .room-choice strong { font-size:16px; }
 }
 
-/* Compact, shared guide headings. Directions retain the common wayfinding image. */
+/* Compact, shared guide headings. */
 .guide-heading { padding:6px 4px 21px; }
 .screen .heading-label {
   margin:0 0 11px; font-size:12px; line-height:1.2; font-weight:750;
   letter-spacing:.145em!important; color:#735849;
 }
-.screen :is(.guide-heading,.transport-hero) .page-title {
+.screen .guide-heading .page-title {
   margin:0; font-size:clamp(25px,7.4vw,31px); line-height:1.22;
   font-weight:800; color:#2E2826; letter-spacing:-.055em!important;
   text-wrap:balance; overflow-wrap:anywhere;
 }
-.screen :is(.guide-heading,.transport-hero) .page-title:lang(ko) { word-break:keep-all; }
+.screen .guide-heading .page-title:lang(ko) { word-break:keep-all; }
 .screen .guide-heading .screen-summary {
   margin:10px 0 0; font-size:14px; line-height:1.6; font-weight:500;
   color:var(--secondary); text-wrap:pretty; overflow-wrap:anywhere;
 }
 .screen .guide-heading .screen-summary:lang(ko) { word-break:keep-all; }
-.transport-hero {
-  display:flex; flex-direction:column; justify-content:flex-end;
-  min-height:137px; border-radius:14px; padding:18px 20px; margin-bottom:4px;
-  color:white; background:linear-gradient(100deg,rgba(29,20,15,.8),rgba(29,20,15,.42)),
-    url('/assets/images/menu-heroes/transportation-hero.jpg') center 49%/cover no-repeat;
-}
-.screen .transport-hero .heading-label { margin-bottom:7px; color:#F1E9DC; font-size:11px; }
-.screen .transport-hero .page-title { color:inherit; }
-.screen .transport-hero .screen-summary { margin:7px 0 0; font-size:14px; line-height:1.45; font-weight:500; }
 
 /* Directions and airport transfer guides. */
 .menu-copy :is(strong,small):lang(ko) { word-break:keep-all; overflow-wrap:anywhere; text-wrap:pretty; }
@@ -2239,7 +2230,8 @@ body.is-transport .app { overflow: clip; }
 .guide-switch a { text-decoration: none; font-weight: 700; background: var(--line); color: var(--ink); border-radius: 5px; overflow-wrap: anywhere; }
 .arrival-switch {
   position: sticky; top: var(--arrival-top, 72px); z-index:6;
-  background:var(--background); padding:12px 0; gap:5px;
+  /* The heading supplies the initial gap. Keep the inset while the tabs stick. */
+  background:var(--background); padding:12px 0; margin-top:-12px; gap:5px;
 }
 .arrival-switch a { padding: 6px 3px; word-break: keep-all; }
 #transportContent > article[id] { scroll-margin-top:calc(var(--arrival-top,72px) + var(--arrival-tabs,68px) + 8px); }

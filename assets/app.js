@@ -69,7 +69,7 @@ retireLegacySiteCache();
 let revealObserver=null,motionMutationObserver=null,pageTransitionTimer=0,parallaxTick=false,heroAutoTimer=0,heroSlideIndex=0,heroAutoComplete=false,heroSwipeStartX=null;
 const heroAutoDelay=2400;
 const heroSlideCount = $$('.hero-slide-bar').length;
-const motionSelector='.hotel-section,.stay-story,.previous-gallery-preview,.concierge-hub,.quick-tile,.getting-card,.nearby-card,.stay-info-link,.guide-heading,.checkin-text-section,.checkin-accordion,.checkin-guide-card,.transport-hero,.transport-card,.station-walk-step,.wifi-card,.gallery-head,.gallery-magazine-card,.restaurants-controls,.restaurant-host-pick,.restaurant-summary,.restaurant-card,.tour-card,.device,.contact-card';
+const motionSelector='.hotel-section,.stay-story,.previous-gallery-preview,.concierge-hub,.quick-tile,.getting-card,.nearby-card,.stay-info-link,.guide-heading,.checkin-text-section,.checkin-accordion,.checkin-guide-card,.transport-card,.station-walk-step,.wifi-card,.gallery-head,.gallery-magazine-card,.restaurants-controls,.restaurant-host-pick,.restaurant-summary,.restaurant-card,.tour-card,.device,.contact-card';
 const mediaSelector='.previous-gallery-mosaic button,.station-walk-step .image-zoom,.figure .image-zoom,.device-guide-visual,.gallery-magazine-card';
 const carouselSelector='.device-guide-carousel';
 const staggerGroups=['.quick-access-grid','.previous-gallery-mosaic','.nearby-list','.checkin-stack','.transport-stack','.wifi-stack','.restaurants-list','.device-card-stack','.guidebook-index','.station-walk-guide','.menu-panel'];
