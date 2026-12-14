@@ -893,19 +893,20 @@ function renderGuides() {
   const [climate, lounge] = p.devices;
   const devices = {climate, tv: p.tv, lounge};
   const {room, laundry, waste} = menuText().facilities;
-  const card = (name, label, image) => screenLink(name,
-    '<img loading="lazy" src="' + esc(image) + '" alt=""><span>' + esc(label) +
-    menuIcon('chevron_right', '') + '</span>', 'device-action');
+  const card = (name, label) => screenLink(name,
+    '<svg class="facility-drawing" viewBox="0 0 112 76" aria-hidden="true" focusable="false">' +
+    '<use href="/assets/images/facility-drawings.svg#' + name + '"></use></svg>' +
+    '<span>' + esc(label) + menuIcon('chevron_right', '') + '</span>', 'device-action');
   const heading = pageLabel('appliances');
   $('.screen[data-screen="appliances"] .page-title').textContent = heading;
   $('#appliancesContent').innerHTML = applianceNoticeMarkup() +
     '<nav class="device-actions" aria-label="' + esc(heading) + '">' +
-    card('climate', t(climate.name), climate.image) +
-    card('tv', t(p.tv.name), p.tv.image) +
-    card('facilities', room, bathroomPhoto) +
-    card('lounge', t(lounge.name), lounge.image) +
-    card('laundry', laundry, washer.image) +
-    card('trash', waste, '/assets/images/menu-heroes/trash-hero.png') + '</nav>';
+    card('climate', t(climate.name)) +
+    card('tv', t(p.tv.name)) +
+    card('facilities', room) +
+    card('lounge', t(lounge.name)) +
+    card('laundry', laundry) +
+    card('trash', waste) + '</nav>';
   for (const name of devicePages) {
     const device = devices[name];
     const icon = name === 'climate' ? deviceIcon('climate') : menuIcon(name === 'tv' ? 'tv' : 'room_service', '');

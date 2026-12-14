@@ -1961,9 +1961,6 @@ body:has(.menu-panel[open]) { overflow: hidden; }
   gap: 8px;
   margin-bottom: 14px;
 }
-.device-action { display: block; overflow: hidden; border-radius: 10px; color: var(--signature); text-decoration: none; background: white; }
-.device-action img { display: block; width: 100%; aspect-ratio: 1.25; object-fit: cover; }
-.device-action > span { display: flex; align-items: center; justify-content: space-between; font-size: 14px; font-weight: 750; padding: 12px; }
 .device-detail .device { margin: 12px 0; }
 .device-detail h2 { margin: 0; font-size: 21px; }
 .tour-course-options button { padding: 0 0 12px; overflow: hidden; align-content: start; }
@@ -2418,14 +2415,55 @@ body.is-transport .app { overflow: clip; }
 [data-screen="appliances"] .appliances-hero .page-title { font-size: clamp(26px, 8vw, 38px); }
 #facilitiesContent .device-summary { margin-bottom: 18px; }
 #appliancesContent .device-actions { margin: 0; gap: 12px; }
-#appliancesContent .device-action { display: flex; flex-direction: column; }
-#appliancesContent .device-action img { aspect-ratio: 2; }
-#appliancesContent .device-action > span { flex: 1; min-height: 46px; padding: 10px 11px; gap: 3px; font-size: 15px; line-height: 1.35; overflow-wrap: anywhere; }
-#appliancesContent .device-action .mi { flex: none; font-size: 18px; color: var(--secondary); }
-#appliancesContent .device-action:focus-visible { outline: 2px solid var(--signature); outline-offset: 2px; }
+.device-action {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+  border-radius: 10px;
+  color: var(--signature);
+  text-decoration: none;
+  background: var(--card);
+}
+.facility-drawing {
+  display: block;
+  width: 100%;
+  height: clamp(66px, 21vw, 94px);
+  padding-top: 5px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.device-action > span {
+  flex: 1;
+  display: flex;
+  width: calc(100% - 24px);
+  align-items: center;
+  justify-content: space-between;
+  min-height: 46px;
+  padding: 9px 0;
+  border-top: 1px solid var(--background);
+  gap: 3px;
+  font-size: 15px;
+  font-weight: 750;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.device-action .mi { flex: none; font-size: 18px; color: var(--accent); }
+.device-action:focus-visible { outline: 2px solid var(--signature); outline-offset: 2px; }
+@media (max-height: 780px) {
+  [data-screen="appliances"] .appliances-hero { min-height: 110px; padding: 16px; margin-bottom: 14px; }
+  .facility-drawing { height: clamp(60px, 18vw, 78px); padding-top: 3px; }
+}
+@media (hover:hover) {
+  .device-action:hover { background: #F8F5EF; }
+}
 @media (max-width: 360px) {
   #appliancesContent .device-actions { gap: 8px; }
-  #appliancesContent .device-action > span { font-size: 14px; padding: 9px 8px; }
+  .device-action > span { width: calc(100% - 16px); font-size: 14px; }
 }
 .guide-help { padding:18px; border-radius:10px; background:#F8F5EF; margin:24px 0 8px; }
 .guide-help p { font-size:15px; line-height:1.6; margin:0 0 14px; }

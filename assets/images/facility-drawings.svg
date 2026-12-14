@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <!-- The cards supply the walnut stroke and rounded line ends. -->
+  <symbol id="climate" viewBox="0 0 112 76">
+    <rect x="16" y="12" width="80" height="32" rx="6"/>
+    <path d="M23 44v-9h66v9" fill="#F1E9DC"/>
+    <path d="M24 39.5h64M51 19h10" stroke-width="1.6"/>
+    <path d="M80 26h6" stroke="#B28C5A" stroke-width="3"/>
+    <g stroke="#B28C5A">
+      <path d="M41 50c0 6-4 10-10 10-8 0-8-9-2-9 2 0 3 1 3 3"/>
+      <path d="M56 50v9c0 9-12 9-12 2 0-3 2-4 4-4"/>
+      <path d="M71 50c0 6 4 10 10 10 8 0 8-9 2-9-2 0-3 1-3 3"/>
+    </g>
+  </symbol>
+
+  <symbol id="tv" viewBox="0 0 112 76">
+    <rect x="12" y="13" width="78" height="44" rx="3.5"/>
+    <path d="M12 50h76M28 57l-5 7m50-7 5 7"/>
+    <path d="M47 24v15l13-7.5Z" fill="#F1E9DC" stroke="#B28C5A"/>
+    <path d="M19 26l6-6m-5 13 8-8" stroke="#B28C5A" stroke-width="1.6"/>
+    <g transform="rotate(12 90 47)">
+      <rect x="82" y="29" width="16" height="36" rx="4" fill="#FFF"/>
+      <circle cx="90" cy="45" r="4" fill="#F1E9DC" stroke-width="1.7"/>
+      <path d="M88 35h4" stroke="#B28C5A" stroke-width="3"/>
+      <path d="M87 55h1m4 0h1m-6 4h1m4 0h1" stroke-width="1.6"/>
+    </g>
+  </symbol>
+
+  <symbol id="facilities" viewBox="0 0 112 76">
+    <path d="M15 42V26a5 5 0 0 1 5-5h43a5 5 0 0 1 5 5v16" fill="#F1E9DC"/>
+    <rect x="21" y="30" width="18" height="12" rx="3" fill="#FFF"/>
+    <rect x="44" y="30" width="18" height="12" rx="3" fill="#FFF"/>
+    <path d="M10 51l5-10a4 4 0 0 1 4-2h45a4 4 0 0 1 4 2l5 10" fill="#FFF"/>
+    <path d="M13 45h57" stroke="#B28C5A"/>
+    <rect x="10" y="51" width="63" height="9" rx="2"/>
+    <path d="M16 60v5m51-5v5M101 65V21a9 9 0 0 0-18 0v2"/>
+    <path d="M74 31a9 8 0 0 1 18 0ZM72 31h22" fill="#F1E9DC"/>
+    <path d="M78 37l-1 3m6-3v3m5-3 1 3m-13 6-1 3m8-3v3m7-3 1 3" stroke="#B28C5A"/>
+  </symbol>
+
+  <symbol id="lounge" viewBox="0 0 112 76">
+    <path d="M75 37V26a7 7 0 0 0-7-7H28a7 7 0 0 0-7 7v11M48 20v23"/>
+    <path d="M26 42l-3-9 13-4 4 13m17 0 4-12 12 4-3 9" fill="#F1E9DC" stroke="#B28C5A"/>
+    <path d="M24 52V41a6 6 0 0 0-12 0v13a6 6 0 0 0 6 6h60a6 6 0 0 0 6-6V41a6 6 0 0 0-12 0v11Z" fill="#FFF"/>
+    <path d="M24 51v-5a3 3 0 0 1 3-3h42a3 3 0 0 1 3 3v5M48 44v7M20 60v5m56-5v5"/>
+    <path d="M93 28v37m-7 0h14M93 10v3"/>
+    <path d="M81 28l5-15h14l5 15Z" fill="#F1E9DC"/>
+    <path d="M100 29v7" stroke="#B28C5A"/>
+    <circle cx="100" cy="37" r="1.5" fill="#B28C5A" stroke="none"/>
+  </symbol>
+
+  <symbol id="laundry" viewBox="0 0 112 76">
+    <rect x="19" y="9" width="47" height="56" rx="4"/>
+    <path d="M19 22h47M25 15.5h10"/>
+    <circle cx="44" cy="15.5" r="3" fill="#F1E9DC"/>
+    <path d="M54 15.5h5" stroke="#B28C5A" stroke-width="3"/>
+    <circle cx="42.5" cy="43" r="16"/>
+    <circle cx="42.5" cy="43" r="11.5" stroke-width="1.6"/>
+    <path d="M31 43q5-4 11.5 0T54 43" stroke="#B28C5A"/>
+    <path d="M67 43v-3a5 5 0 0 1 5-5h13a5 5 0 1 1 0 10" fill="#FFF"/>
+    <path d="M68 35a4 4 0 0 1 0-8h13a4 4 0 0 1 0 8Z" fill="#F1E9DC"/>
+    <path d="M61 48l4 17h26l4-17" fill="#FFF"/>
+    <rect x="59" y="43" width="38" height="6" rx="2" fill="#F1E9DC"/>
+    <path d="M70 54l1 6m7-6v6m8-6-1 6" stroke="#B28C5A"/>
+  </symbol>
+
+  <symbol id="trash" viewBox="0 0 112 76">
+    <path d="M21 24l4 41h39l4-41M35 17v-3a4 4 0 0 1 4-4h11a4 4 0 0 1 4 4v3"/>
+    <rect x="17" y="17" width="55" height="7" rx="2.5" fill="#F1E9DC"/>
+    <g transform="translate(44.5 45)" stroke="#B28C5A" stroke-width="2.4">
+      <path d="M-7-7l4-7q3-5 6 0l6 10m-7-2 7 2 2-7"/>
+      <path transform="rotate(120)" d="M-7-7l4-7q3-5 6 0l6 10m-7-2 7 2 2-7"/>
+      <path transform="rotate(240)" d="M-7-7l4-7q3-5 6 0l6 10m-7-2 7 2 2-7"/>
+    </g>
+    <path d="M81 29v5c0 4-6 6-6 11v17a3 3 0 0 0 3 3h13a3 3 0 0 0 3-3V45c0-5-6-7-6-11v-5"/>
+    <rect x="79" y="24" width="11" height="5" rx="1.5" fill="#F1E9DC"/>
+    <path d="M75 46h19v11H75Z" fill="#F1E9DC"/>
+  </symbol>
+</svg>
