@@ -93,7 +93,7 @@ const menuCopy = {
     menu: ['전체 메뉴', '메뉴 닫기'], booking: '예약하기',
     entries: [
       ['홈', '익스테이 동대문 한눈에 보기'],
-      ['공간 둘러보기', '객실 타입·공용 공간·외관 사진'],
+      ['객실 둘러보기', '객실 타입·공용 공간·외관 사진'],
       ['공항 교통편', '인천·김포공항 왕복 · 교통편 비교'],
       ['숙소 찾아오기', '주소·대중교통·입구 사진'],
       ['체크인·체크아웃·짐보관', '입실·퇴실 방법과 짐 보관'],
@@ -109,7 +109,7 @@ const menuCopy = {
     menu: ['All pages', 'Close menu'], booking: 'Book your stay',
     entries: [
       ['Home', 'EXTAY Dongdaemun at a glance'],
-      ['The space', 'Room types, shared spaces and exterior'],
+      ['Explore rooms', 'Room types, shared spaces and exterior'],
       ['Airport transfer', 'Compare trips to and from Incheon and Gimpo'],
       ['Getting to the stay', 'Address, public transport and entrance'],
       ['Check-in, checkout & luggage', 'Arrival, departure and luggage storage'],
@@ -125,7 +125,7 @@ const menuCopy = {
     menu: ['全メニュー', 'メニューを閉じる'], booking: '予約する',
     entries: [
       ['ホーム', 'EXTAY 東大門をひと目で'],
-      ['空間を見る', '客室タイプ・共用スペース・外観の写真'],
+      ['客室を見る', '客室タイプ・共用スペース・外観の写真'],
       ['空港アクセス', '仁川・金浦空港への往復を比較'],
       ['宿へのアクセス', '住所・公共交通・入口の写真'],
       ['チェックイン・チェックアウト・荷物預かり', '入退室方法と荷物のお預かり'],
@@ -141,7 +141,7 @@ const menuCopy = {
     menu: ['全部菜单', '关闭菜单'], booking: '预订住宿',
     entries: [
       ['首页', '一览EXTAY 东大门'],
-      ['空间一览', '房型、公共空间与外观照片'],
+      ['客房一览', '房型、公共空间与外观照片'],
       ['机场交通', '比较仁川、金浦机场往返交通'],
       ['前往住宿', '地址、公共交通与入口照片'],
       ['入住、退房与行李寄存', '入住、退房与行李寄存'],
@@ -157,7 +157,7 @@ const menuCopy = {
     menu: ['全部選單', '關閉選單'], booking: '預訂住宿',
     entries: [
       ['首頁', '一覽EXTAY 東大門'],
-      ['空間一覽', '房型、公共空間與外觀照片'],
+      ['客房一覽', '房型、公共空間與外觀照片'],
       ['機場交通', '比較仁川、金浦機場往返交通'],
       ['前往住宿', '地址、公共交通與入口照片'],
       ['入住、退房與行李寄存', '入住、退房與行李寄存'],
@@ -412,6 +412,9 @@ function rememberVisit() {
   const screen = $('.screen.active');
   const state = { y: window.scrollY, open: $$('details', screen).map(item => item.open) };
   switch (screen.dataset.screen) {
+    case 'checkin':
+      state.stayTab = $('.stay-jumps [aria-current]', screen)?.getAttribute('aria-controls');
+      break;
     case 'restaurants':
       state.category = restaurantCategory;
       state.query = restaurantQuery;
@@ -513,6 +516,16 @@ function kioskHelp() {
 }
 
 function applianceNoticeMarkup(){const n=D.applianceNotice;if(!n)return '';return '<article class="checkin-guide-card appliance-notice-card"><div class="checkin-card-header"><span class="checkin-card-icon"><span class="mi">tv</span></span><span class="airport-copy"><small>TV · OTT</small><b>'+esc(t(n.title))+'</b></span></div><div class="checkin-card-body"><p>'+esc(t(n.body))+'</p></div></article>'}
+// A shared pictogram pairs each shortcut with its destination.
+const stayMarks = {
+  'stay-bags': '<rect x="10" y="13" width="28" height="28" rx="5"/><path d="M19 13V6a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v7M17 19v16m7-16v16m7-9v9M15 41v3h3v-3m12 0v3h3v-3M31 13l-1 4"/><path d="m30 17 3 1 1.8 5-5 1.7-1.8-5Z"/>',
+  'stay-in': '<rect x="9" y="4" width="30" height="33" rx="3"/><rect x="14" y="9" width="20" height="16" rx="1"/><path d="m19 17 3.5 3.5L29 14M16 31h9m6 0h1M19 37v6m10-6v6m-15 0h20"/>',
+  'stay-out': '<path d="M7 42V6h25v9M32 34v8H7m0-36 16 4v34L7 42m11-17v2m10-3h16m-6-6 6 6-6 6"/>'
+};
+function stayMark(id) {
+  return '<svg class="stay-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false">' + stayMarks[id] + '</svg>';
+}
+
 function setStayTab(id) {
   $$('.stay-jumps button').forEach(button => {
     if (button.getAttribute('aria-controls') === id) button.setAttribute('aria-current','location');
@@ -523,34 +536,35 @@ function setStayTab(id) {
 function renderCheckin() {
   const {checkin, checkout} = D.pages;
   const self = checkin.sections.find(section => section.steps);
-  const card = (id, title, icon, kicker, body) => `
+  const active = $('.stay-jumps [aria-current]')?.getAttribute('aria-controls');
+  const card = (id, title, kicker, body) => `
     <article id="${id}" class="checkin-guide-card" tabindex="-1" aria-labelledby="${id}-title">
       <div class="checkin-card-header">
-        <span class="checkin-card-icon">${menuIcon(icon, '')}</span>
+        <span class="checkin-card-icon">${stayMark(id)}</span>
         <span class="airport-copy"><small>${kicker}</small><b id="${id}-title">${esc(t(title))}</b></span>
       </div>
       <div class="checkin-card-body">${body}</div>
     </article>`;
   $('.checkin-hero h2').textContent = menuText().entries[4][0];
   const shortcuts = [
+    ['stay-bags', D.luggage.label, D.navigation.storage],
     ['stay-in', checkin.title, D.essentials[0].value],
     ['stay-out', checkout.title, D.essentials[1].value],
-    ['stay-bags', D.luggage.label, D.navigation.storage],
   ];
   const jumps = shortcuts.map(([id, label, value]) =>
-    `<button type="button" aria-controls="${id}"><span>${esc(t(label))}</span><strong>${esc(t(value))}</strong>
+    `<button type="button" aria-controls="${id}">${stayMark(id)}<span>${esc(t(label))}</span><strong>${esc(t(value))}</strong>
       ${menuIcon('keyboard_arrow_down', '')}</button>`).join('');
   const root = $('#checkinContent');
   root.innerHTML = '<div class="stay-jumps">' + jumps + '</div>' +
     screenLink('transport', menuIcon('location_on', '') + '<span>' + esc(t(D.address)) + '<small>' +
       esc(t(D.station)) + '</small></span>' + menuIcon('chevron_right', ''), 'stay-address') +
-    card('stay-bags', D.luggage.label, 'luggage', 'LUGGAGE STORAGE', '<p>' + esc(t(D.luggage.value)) + '</p>') +
-    card('stay-in', self.title, 'login', 'SELF CHECK-IN', steps(self.steps) +
+    card('stay-bags', D.luggage.label, 'LUGGAGE STORAGE', '<p>' + esc(t(D.luggage.value)) + '</p>') +
+    card('stay-in', self.title, 'SELF CHECK-IN', steps(self.steps) +
       imageFigure(checkin.kioskImage, t(self.title))) +
     kioskHelp() +
-    card('stay-out', checkout.title, 'logout', 'DEPARTURE', '<p class="page-sub">' + esc(t(checkout.summary)) +
+    card('stay-out', checkout.title, 'DEPARTURE', '<p class="page-sub">' + esc(t(checkout.summary)) +
       '</p>' + checkout.sections.map(s => '<h4>' + esc(t(s.title)) + '</h4>' + steps(s.steps)).join(''));
-  setStayTab('stay-in');
+  setStayTab(active || 'stay-bags');
   $$('.stay-jumps button', root).forEach(button => {
     button.onclick = () => {
       setStayTab(button.getAttribute('aria-controls'));
@@ -1343,7 +1357,7 @@ function show(name, push = true, placeId = '', sectionId = '', roomId = '') {
     galleryRoom = albums.find(album => album.id === id) || null;
     renderGallery();
   }
-  if (name === 'checkin') setStayTab(['stay-out','stay-bags'].includes(sectionId) ? sectionId : 'stay-in');
+  if (name === 'checkin') setStayTab(Object.hasOwn(stayMarks, sectionId) ? sectionId : visit?.stayTab || 'stay-bags');
   restoreVisit(name, visit);
   if (push && (name === 'airport' || name === 'airport-departure')) {
     $$('details.trip-method[open]', screens.get(name)).forEach(card => card.open = false);

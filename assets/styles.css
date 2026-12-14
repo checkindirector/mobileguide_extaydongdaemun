@@ -550,7 +550,6 @@ body.guidebook-fullscreen-open{overflow:hidden;touch-action:none}
 .restaurants-filter{display:flex;gap:8px;overflow-x:auto;padding:2px 0 4px;scroll-snap-type:x proximity}
 .restaurants-filter::-webkit-scrollbar{display:none}
 .restaurant-chip{flex:0 0 auto;border:1px solid rgba(228,225,220,.8);border-radius:999px;background:#FFFFFF;color:#4B372F;min-height:38px;padding:0 14px;font-size:13px;font-weight:900;cursor:pointer;scroll-snap-align:start}
-.restaurant-chip.active{background:var(--signature);border-color:var(--accent);color:#fff}
 .restaurant-search{height:52px;border:1px solid rgba(228,225,220,.72);border-radius:16px;background:#FFFFFF;display:grid;grid-template-columns:34px 1fr;align-items:center;padding:0 14px;box-shadow:0 10px 28px rgba(58,43,30,.06)}
 .restaurant-search .mi{font-size:22px;color:#4B372F}
 .restaurant-search input{width:100%;border:0;background:transparent;outline:0;font:inherit;font-size:15px;color:#141414}
@@ -1073,7 +1072,7 @@ html[lang="ko"] p,html[lang="ko"] small,html[lang="ko"] li,html[lang="ko"] input
 @media print{.motion-item,.motion-media,.motion-carousel,.motion-carousel-card{animation:none!important;transition:none!important;transform:none!important;filter:none!important;opacity:1!important;-webkit-clip-path:none!important;clip-path:none!important}}
 /* Master-matched information-card headers and check-in overview. */
 .checkin-guide-card{margin:0;overflow:hidden;border:1px solid rgba(228,225,220,.72);border-radius:12px;background:#FFFFFF}
-.checkin-card-header{display:grid;grid-template-columns:42px minmax(0,1fr);gap:12px;align-items:center;height:76px;min-height:76px;padding:17px 18px;background:var(--secondary);color:#fff}
+.checkin-card-header{display:grid;grid-template-columns:42px minmax(0,1fr);gap:12px;align-items:center;min-height:76px;padding:17px 18px;background:var(--secondary);color:#fff}
 .checkin-card-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:8px;background:#FFFFFF;color:var(--secondary)}
 .checkin-card-icon .mi{font-size:23px;color:inherit}
 .checkin-card-header .airport-copy{display:grid;gap:2px;min-width:0}
@@ -1785,7 +1784,6 @@ body:has(.menu-panel[open]) { overflow: hidden; }
   text-align: center;
   text-decoration: none;
 }
-.local-tabs a[aria-current="page"] { background: var(--signature); color: var(--card); }
 :is(.airport-destination-link, .travel-back, .local-tabs a):focus-visible {
   outline: 2px solid var(--signature);
   outline-offset: 2px;
@@ -1814,10 +1812,6 @@ body:has(.menu-panel[open]) { overflow: hidden; }
   color: var(--signature);
   text-align: left;
   cursor: pointer;
-}
-.tour-course-options button[aria-pressed="true"] {
-  background: var(--signature);
-  color: var(--card);
 }
 .tour-course-options small { font-size: 10px; }
 .tour-course-options strong { font-size: 13px; line-height: 1.35; }
@@ -1867,19 +1861,6 @@ body:has(.menu-panel[open]) { overflow: hidden; }
     text-align: center;
   }
   .bottom .tab .mi { font-size: 23px; }
-  .bottom .tab[aria-current] { position: relative; color: var(--signature); font-weight: 850; }
-  .bottom .tab[aria-current]::before {
-    content: '';
-    position: absolute;
-    top: -4px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 24px;
-    height: 3px;
-    background: currentColor;
-    border-radius: 3px;
-  }
-  .bottom .tab[data-go="booking"][aria-current]::before { top: 2px; background: var(--bronze-soft); }
   .bottom .tab[data-go="booking"] { background: var(--signature); color: white; border-radius: 10px; }
   body:not(.is-home) .concierge-widget, .is-home.hero-scrolled .concierge-widget {
     bottom: calc(var(--dock) + 12px + var(--lift, 0px));
@@ -1944,10 +1925,21 @@ body:has(.menu-panel[open]) { overflow: hidden; }
   cursor: pointer;
   text-decoration: none;
 }
-.stay-jumps button { padding: 15px 3px 8px; justify-items: center; font-size: 13px; font-weight: 650; }
-.stay-jumps strong { font-size: clamp(18px, 5.5vw, 23px); letter-spacing: -.04em; }
-.stay-jumps button:last-child strong { font-size: 16px; }
-.stay-jumps .mi { color: var(--accent); }
+.stay-mark {
+  width:clamp(33px,9.8vw,42px); height:auto; display:block;
+  fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round;
+}
+.checkin-card-icon .stay-mark { width:30px; color:var(--signature); }
+.stay-jumps button {
+  padding:13px 3px 8px; gap:5px; justify-items:center;
+  grid-template-rows:auto 1fr auto auto; font-weight:650; text-align:center;
+  font-size:clamp(14px,3.9vw,16px); line-height:1.3; text-wrap:balance; overflow-wrap:anywhere;
+}
+.stay-jumps button strong { display:grid; align-items:center; line-height:1.2; min-height:28px; font-size:clamp(18px,5.5vw,23px); }
+.stay-jumps button[aria-controls="stay-bags"] strong { font-size:clamp(14px,4.2vw,17px); }
+.stay-jumps button[aria-controls="stay-bags"]:lang(en) strong { font-size:clamp(12px,3.5vw,15px); }
+.stay-jumps .mi { color:var(--accent); font-size:19px; }
+.stay-jumps button[aria-current] .mi { color:inherit; }
 .stay-address { grid-template-columns: auto 1fr auto; padding: 14px; font-weight: 750; font-size: 14px; }
 .stay-address small { display: block; color: var(--secondary); font-size: 12px; margin-top: 4px; }
 #checkinContent article { scroll-margin-top: 86px; }
@@ -2139,8 +2131,6 @@ body.is-home:not(.hero-scrolled) .concierge-widget {
     border-radius: 4px;
   }
   .bottom .tab[data-go="booking"] { background: #E9DCC9; color: var(--signature); border-radius: 4px; }
-  .bottom a.tab[aria-current] { background: var(--signature); color: white; }
-  .bottom a.tab[aria-current]::before { content: none; }
 }
 @media screen and (max-width: 359px) {
   .app .bottom { padding-inline: 3px; }
@@ -2255,7 +2245,6 @@ body.is-transport .app { overflow: clip; }
   line-height: 1.45;
 }
 .guide-switch a { text-decoration: none; font-weight: 700; background: var(--line); color: var(--ink); border-radius: 5px; overflow-wrap: anywhere; }
-.guide-switch a[aria-current] { background: var(--signature); border-color: var(--signature); color: white; }
 .arrival-switch {
   position: sticky; top: var(--arrival-top, 72px); z-index:6;
   background:var(--background); padding:12px 0; gap:5px;
@@ -2329,7 +2318,6 @@ body.is-transport .app { overflow: clip; }
   font-size: 14px;
   cursor: pointer;
 }
-.airport-picker label:has(input:checked) { border-color: var(--signature); background: var(--soft); }
 .airport-picker input { margin: 0; accent-color: var(--signature); }
 .airport-picker small { color: var(--muted); }
 .trip-options:has(input[value="icn"]:checked) [data-airport-option="gmp"],
@@ -2347,7 +2335,6 @@ body.is-transport .app { overflow: clip; }
 .airport-picker label { justify-content: center; position: relative; padding: 8px 4px; font-size: 15px; font-weight: 750; border-radius: 6px; text-align: center; }
 .airport-picker input, .airport-picker legend { position: absolute; width: 1px; height: 1px; padding: 0; clip-path: inset(50%); overflow: hidden; }
 .airport-picker label:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
-.airport-picker label:has(input:checked) { background: var(--signature); color: white; }
 .airport-picker small { color: inherit; font-family: Oxanium,sans-serif; }
 .trip-methods { grid-template-columns: minmax(0,1fr); gap: 9px; }
 .trip-method { scroll-margin-top: calc(85px + var(--safe-top)); border: 1px solid var(--line); border-radius: 8px; background: white; overflow: clip; }
@@ -2639,7 +2626,7 @@ body.is-transport .app { overflow: clip; }
 #restaurantsEmpty[hidden] { display:none; }
 
 /* Larger tap areas with a consistent selection marker. */
-:root { --tab-indicator:#D89CA3; }
+:root { --tab-selected:#D89CA3; --tab-ink:#30221F; }
 .screen :is(.arrival-switch a,.local-tabs a,.airport-picker label,.filter-tabs button,.restaurants-filter .restaurant-chip) {
   border:1px solid var(--line); border-radius:7px; min-height:52px; padding:9px 7px;
   background:var(--card); color:var(--signature); text-align:center; font-size:clamp(14px,4vw,16px);
@@ -2653,7 +2640,7 @@ body.is-transport .app { overflow: clip; }
 }
 .filter-tabs svg { width:37px; height:37px; flex:none; }
 .filter-tabs small { position:absolute; top:7px; right:8px; font:650 12px/1.2 'Oxanium',sans-serif; color:var(--secondary); }
-.filter-tabs button[aria-pressed="true"] small { color:#f8dedf; }
+.filter-tabs button[aria-pressed="true"] small { color:inherit; }
 .filter-tabs button:active svg { transform:translateY(1px); }
 .screen .filter-tabs button:lang(en) { font-size:clamp(12px,3.45vw,15px); }
 #toursContent .restaurants-empty:not([hidden]) { display:block; }
@@ -2673,15 +2660,22 @@ body.is-transport .app { overflow: clip; }
 #restaurantsContent .place-feature-photo img { aspect-ratio:1.65; object-fit:cover; }
 
 .screen .restaurants-filter .restaurant-chip { padding-inline:14px; }
-.screen :is(.arrival-switch a[aria-current],.local-tabs a[aria-current],.airport-picker label:has(input:checked),.filter-tabs button[aria-pressed="true"],.restaurants-filter .restaurant-chip.active) {
-  background:var(--signature); color:var(--card); border-color:var(--signature);
-  box-shadow:inset 0 -5px 0 var(--tab-indicator);
+.screen :is(
+  .arrival-switch a[aria-current],
+  .local-tabs a[aria-current],
+  .airport-picker label:has(input:checked),
+  .filter-tabs button[aria-pressed="true"],
+  .restaurants-filter .restaurant-chip.active,
+  .tour-course-options button[aria-pressed="true"],
+  .stay-jumps button[aria-current]
+),
+.app .bottom a.tab[aria-current] {
+  background:var(--tab-selected); color:var(--tab-ink);
+  border-color:var(--tab-selected); box-shadow:none;
 }
-.screen .tour-course-options button[aria-pressed="true"], .screen .stay-jumps button[aria-current] {
-  box-shadow:inset 0 -5px 0 var(--tab-indicator);
+.screen :is(.filter-tabs button,.local-tabs a,.arrival-switch a,.stay-jumps button,.tour-course-options button):focus-visible {
+  outline:2px solid var(--signature); outline-offset:2px;
 }
-.screen .stay-jumps button { font-size:clamp(14px,3.9vw,16px); }
-.screen :is(.filter-tabs button,.local-tabs a,.arrival-switch a):focus-visible { outline:2px solid var(--signature); outline-offset:2px; }
 
 /* Match Jeonpo's direction cards, accordion and numbered transfer timeline. */
 .trip-choice { grid-template-rows:auto 1fr auto; align-items:center; border-bottom-color:var(--accent); gap:13px; padding:23px 5px 18px; }
@@ -2742,6 +2736,3 @@ body.is-transport .app { overflow: clip; }
 .trip-facts b { text-wrap:balance; }
 .trip-facts b:lang(ko) { font-size:clamp(13px,3.7vw,15px); }
 .trip-panel .airport-route-endpoints span:lang(ja), .rail-stations:lang(ja), .rail-stations:lang(zh) { word-break:normal; }
-
-.screen .stay-jumps button[aria-current] { color:white; background:var(--signature); border-color:var(--signature); }
-.screen .stay-jumps button[aria-current] :is(strong,.mi) { color:inherit; }
