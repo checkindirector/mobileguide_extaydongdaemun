@@ -26,7 +26,7 @@
   <link rel="preload" href="/assets/font/oxanium-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/font/material-symbols-outlined.woff2" as="font" type="font/woff2" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/styles.css?v=20261214-quick2">
+  <link rel="stylesheet" href="/assets/styles.css?v=20261214-order1">
   <script type="application/ld+json">
     {"@context":"https://schema.org","@type":"Hostel","name":"익스테이 동대문","alternateName":"Extay Dongdaemun","url":"https://extaydongdaemun-guide.vercel.app/","checkinTime":"15:00","checkoutTime":"11:00","image":"https://extaydongdaemun-guide.vercel.app/assets/images/extay-dongdaemun-og.jpg","address":{"@type":"PostalAddress","streetAddress":"종로 294 선일빌딩 4층","addressLocality":"종로구","addressRegion":"서울특별시","addressCountry":"KR"}}
   </script>
@@ -57,13 +57,6 @@
   </div>
 </div></section>
 
-<section class="hotel-section getting-section"><p class="getting-kicker">GETTING HERE</p><h2 class="getting-title">위치와 교통</h2><div class="getting-card"><h3>Extay Dongdaemun</h3><p class="getting-address" id="homeAddress"></p><p class="getting-transit" id="homeStation"></p><div class="getting-actions"><a href="https://map.naver.com/p/entry/place/1927545036" target="_blank" rel="noopener"><span class="mi">location_on</span><span>네이버 지도</span></a><a href="https://www.google.com/maps?cid=4302861184030308913" target="_blank" rel="noopener"><span class="mi">map</span><span>Google Maps</span></a></div></div><a class="airport-access-card" data-go="airport-transfers" href="?guide=airport-transfers"><span class="airport-access-copy"><small>AIRPORT TRANSFERS</small><strong>공항 교통편</strong></span><span class="mi" aria-hidden="true">arrow_forward</span></a><nav id="homeAirports" class="trip-choices"></nav></section>
-<section class="hotel-section stay-faq" aria-labelledby="faqHeading">
-  <p class="getting-kicker">FAQ</p>
-  <h2 id="faqHeading" class="getting-title"></h2>
-  <div id="faqList"></div>
-</section>
-<section class="previous-gallery-preview"><div class="previous-gallery-heading"><div class="previous-gallery-title-copy"><h2>A stay in<br>Dongdaemun.</h2><p class="previous-gallery-kicker">ROOM PHOTOS</p><p class="previous-gallery-subtitle">객실 둘러보기</p></div><button type="button" data-go="gallery">VIEW ALL ↗</button></div><div class="previous-gallery-mosaic"><button type="button" data-go="gallery"><img src="assets/images/rooms/017.webp" alt="객실 전경"></button><button type="button" data-go="gallery"><img src="assets/images/rooms/037.webp" alt="객실 내 벙커 침대"></button><button type="button" data-go="gallery"><img src="assets/images/rooms/003.webp" alt="객실 세면대"></button></div></section>
 <section class="home-editorial" id="homeEditorial" aria-labelledby="homeEditorialTitle">
   <div class="home-editorial-mosaic">
     <div class="home-editorial-prologue">
@@ -80,18 +73,31 @@
   </div>
   <div class="home-editorial-facts" id="homeEditorialFacts"></div>
 </section>
+
+<section class="previous-gallery-preview"><div class="previous-gallery-heading"><div class="previous-gallery-title-copy"><h2>A stay in<br>Dongdaemun.</h2><p class="previous-gallery-kicker">ROOM PHOTOS</p><p class="previous-gallery-subtitle">객실 둘러보기</p></div><button type="button" data-go="gallery">VIEW ALL ↗</button></div><div class="previous-gallery-mosaic"><button type="button" data-go="gallery"><img src="assets/images/rooms/017.webp" alt="객실 전경"></button><button type="button" data-go="gallery"><img src="assets/images/rooms/037.webp" alt="객실 내 벙커 침대"></button><button type="button" data-go="gallery"><img src="assets/images/rooms/003.webp" alt="객실 세면대"></button></div></section>
+
+<section class="hotel-section getting-section"><p class="getting-kicker">GETTING HERE</p><h2 class="getting-title">위치와 교통</h2><div class="getting-card"><h3>Extay Dongdaemun</h3><p class="getting-address" id="homeAddress"></p><p class="getting-transit" id="homeStation"></p><div class="getting-actions"><a href="https://map.naver.com/p/entry/place/1927545036" target="_blank" rel="noopener"><span class="mi">location_on</span><span>네이버 지도</span></a><a href="https://www.google.com/maps?cid=4302861184030308913" target="_blank" rel="noopener"><span class="mi">map</span><span>Google Maps</span></a></div></div><a class="airport-access-card" data-go="airport-transfers" href="?guide=airport-transfers"><span class="airport-access-copy"><small>AIRPORT TRANSFERS</small><strong>공항 교통편</strong></span><span class="mi" aria-hidden="true">arrow_forward</span></a></section>
+
 <section class="hotel-section home-nearby"><div class="nearby-preview"><p class="nearby-kicker">NEARBY PICKS</p><h2 class="nearby-title">주변 추천</h2><div class="nearby-list" id="homeNearby"></div><button class="nearby-all" type="button" data-go="restaurants"><span>주변 맛집 보기</span><span class="mi">arrow_forward</span></button></div><div class="nearby-preview tour-home-preview"><p class="nearby-kicker">NEARBY TOURS</p><h2 class="nearby-title" id="homeToursTitle">추천 근교 투어</h2><div class="nearby-list" id="homeTours"></div><button class="nearby-all" type="button" data-go="tours"><span id="tourBrowseLabel">추천 근교 투어 21곳 보기</span><span class="mi">arrow_forward</span></button></div></section>
-<section class="hotel-section" id="stayGuide"><h2 class="stay-guide-title">투숙 중 자주 찾는 정보</h2><div class="stay-info-links"><nav class="guidebook-index" id="homeGuideRows"></nav><div class="home-booking-cards">
+
+<section class="hotel-section home-booking-cards" aria-labelledby="homeBookingTitle">
   <article class="reservation-card" aria-labelledby="homeBookingTitle">
     <header><span class="mi" aria-hidden="true">event_available</span><div><small>RESERVATIONS</small><h3 id="homeBookingTitle">객실 예약</h3></div></header>
     <nav id="homeBookingOptions" class="ota-link-list booking-options"></nav>
   </article>
-</div></div><footer class="hotel-footer"><strong>EXTAY DONGDAEMUN</strong><span>A TRAVEL TO EXPERIENCE ENJOY</span>
+</section>
+
+<section class="hotel-section stay-faq" aria-labelledby="faqHeading">
+  <p class="getting-kicker">FAQ</p>
+  <h2 id="faqHeading" class="getting-title"></h2>
+  <div id="faqList"></div>
+</section>
+
+<footer class="hotel-footer"><strong>EXTAY DONGDAEMUN</strong><span>A TRAVEL TO EXPERIENCE ENJOY</span>
   <details class="site-info">
     <summary id="siteInfoTitle">사이트 정보</summary>
     <div id="photoSources"></div>
-  </details>
-</footer></section>
+  </details></footer>
 </section>
 <section class="screen" data-screen="checkin"><article class="checkin-hero"><p class="section-kicker">SELF CHECK-IN / OUT</p><h2>체크인·체크아웃·짐보관</h2></article><div class="checkin-stack" id="checkinContent"></div></section>
 <section class="screen transport-screen" data-screen="transport" aria-labelledby="transportTitle">
@@ -175,6 +181,6 @@
 <script src="/assets/tour-data.js"></script>
 <script src="/assets/area-data.js?v=20261214-guide"></script>
 <script src="/assets/tour-app.js?v=20261214-guide"></script>
-<script src="/assets/app.js?v=20261214-quick1"></script>
+<script src="/assets/app.js?v=20261214-order1"></script>
 </body>
 </html>

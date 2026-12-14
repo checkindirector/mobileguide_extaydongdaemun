@@ -246,8 +246,6 @@ body:not(.is-home):not(.is-gallery):not(.is-checkin):not(.is-wifi):not(.is-trans
 @media (hover:hover){.nearby-card:hover .nearby-card-media img{transform:scale(1.04)}}
 .nearby-all{width:100%;margin-top:10px;border:0;border-bottom:1px solid #cdbb9f;background:transparent;color:#40362d;padding:13px 1px 11px;display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:800;text-align:left;cursor:pointer}
 .nearby-all .mi{font-size:18px}
-.stay-guide-title{margin:0 0 18px;color:#141414;font-size:26px;line-height:1.2;font-weight:800;word-break:keep-all}
-.stay-info-links{border-top:1px solid #d9cbbb}
 .stay-info-link{width:100%;min-height:62px;border:0;border-bottom:1px solid #d9cbbb;background:transparent;color:#332b24;padding:0 2px;display:flex;align-items:center;gap:13px;text-align:left;cursor:pointer}
 .stay-info-link .mi{width:28px;flex:none;color:#54675d;font-size:22px;text-align:center}
 .stay-info-link span:last-child{font-size:14px;line-height:1.4;font-weight:750;word-break:keep-all}
@@ -1436,7 +1434,7 @@ body{font-size:17px;font-weight:600;line-height:1.55}
 .concierge-heading{font-size:25px}
 .concierge-greeting{font-size:16px;line-height:1.55}
 .concierge-ask input{font-size:15px}
-.getting-title,.stay-guide-title{font-size:26px}
+.getting-title{font-size:26px}
 .nearby-title{font-size:29px}
 .previous-gallery-subtitle{font-size:24px}
 .previous-gallery-heading h2{font-size:34px}
@@ -1624,7 +1622,7 @@ body:not(.motion-ready) .concierge-widget,body:has(.menu-panel.open,.chat-panel.
 
 body.hero-carousel-ready .hero-swipe-arrow { top: 34%; }
 body.hero-carousel-ready .landing-hero .hero-photo:not(.is-active) { opacity: 0 !important; }
-.hotel-footer { background: var(--signature); }
+.hotel-footer { margin:24px var(--home-gutter) 0; background:var(--signature); }
 
 .transport-departure { margin: 6px auto 24px; width: calc(100% - var(--page-gutter) * 2); }
 .home-departure { margin-top: 10px; }
@@ -2082,7 +2080,7 @@ body:has(#taxiDialog[open]) { overflow: hidden; }
 .contact-guide .steps { display: block; margin: 0; padding: 0 18px 16px 36px; list-style: decimal; }
 .contact-guide .steps li { display: list-item; margin: 0; padding: 4px 0; font-size: 15px; line-height: 1.55; }
 .contact-guide .steps li::before, .contact-guide .steps li::after { content: none; }
-.home-booking-cards {display:grid;grid-template-columns:minmax(0,1fr);margin:24px 0;grid-column:1/-1}
+.home-booking-cards { margin-bottom: 24px; }
 .reservation-card { border: 1px solid #D9CBBB; background: #FBF7F2; color: var(--signature); }
 .reservation-card header { padding: 16px 18px; display: flex; gap: 14px; align-items: center; border-bottom: 1px solid #E4DBD2; }
 .reservation-card header .mi { font-size: 26px; }
@@ -2174,9 +2172,6 @@ body:has(#taxiDialog[open]) { overflow: hidden; }
 }
 .gallery-category-tabs .gallery-category:nth-child(n+4) { grid-column: span 2; }
 .guidebook-index .menu-copy small { font-size: 13px; line-height: 1.45; }
-#homeGuideRows { width: 100%; grid-column: 1/-1; }
-#homeGuideRows .menu-link { gap: 10px; min-height: 72px; }
-#homeGuideRows .menu-copy strong { overflow-wrap: anywhere; }
 .local-tabs a { overflow-wrap:anywhere; line-height:1.4; }
 
 /* Same room list and photo grouping as Chungmuro. */
@@ -2214,7 +2209,6 @@ body:has(#taxiDialog[open]) { overflow: hidden; }
 
 /* Arrival and airport guide, following the Chungmuro mobile guide. */
 .getting-section .airport-access-card { text-decoration:none; }
-#homeAirports { margin-top: 10px; }
 .menu-copy :is(strong,small):lang(ko) { word-break:keep-all; overflow-wrap:anywhere; text-wrap:pretty; }
 body.is-transport .app { overflow: clip; }
 .transport-screen { --muted: #62605E; --soft: #E9DCC9; }
