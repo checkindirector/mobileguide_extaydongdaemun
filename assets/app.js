@@ -895,7 +895,7 @@ function renderGuides() {
   const {room, laundry, waste} = menuText().facilities;
   const card = (name, label) => screenLink(name,
     '<svg class="facility-drawing" viewBox="0 0 112 76" aria-hidden="true" focusable="false">' +
-    '<use href="/assets/images/facility-drawings.svg#' + name + '"></use></svg>' +
+    '<use href="/assets/images/facility-drawings.svg?v=2#' + name + '"></use></svg>' +
     '<span>' + esc(label) + menuIcon('chevron_right', '') + '</span>', 'device-action');
   const heading = pageLabel('appliances');
   $('.screen[data-screen="appliances"] .page-title').textContent = heading;
