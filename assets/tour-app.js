@@ -161,7 +161,7 @@
     if (!root || !hero) return;
     const l = labels();
     $('.section-kicker', hero).textContent = DATA.kicker;
-    $('h2', hero).textContent = t(DATA.title);
+    $('h2', hero).textContent = t({ko:'관광지 · 추천 코스', en:'Sights & itineraries', ja:'観光・モデルコース', zh:'景点·推荐路线', 'zh-TW':'景點・推薦路線'});
     $('.tour-hero-summary', hero).textContent = t(DATA.summary);
     hero.style.backgroundImage = `linear-gradient(180deg,rgba(25,19,16,.08),rgba(25,19,16,.84)),url('${DATA.hero}')`;
     root.innerHTML = `${courseMarkup()}<div class="restaurants-controls">
@@ -198,11 +198,12 @@
     if (!root) return;
     const total = DATA.places.length;
     const homeLabels = {
-      ko: ['추천 근교 투어', `추천 근교 투어 ${total}곳 보기`],
-      en: ['Nearby Tours', `View ${total} nearby tours`],
-      ja: ['近郊おすすめツアー', `近郊スポット${total}選を見る`],
-      zh: ['附近精选路线', `查看${total}个附近景点`], "zh-TW":["附近精選路線", `檢視${total}個附近景點`],
-    }[lang()] || ['추천 근교 투어', `추천 근교 투어 ${total}곳 보기`];
+      ko: ['관광지 · 추천 코스', `관광지 ${total}곳과 추천 코스 보기`],
+      en: ['Sights & itineraries', `View ${total} sights & itineraries`],
+      ja: ['観光・モデルコース', `観光スポット${total}選とモデルコース`],
+      zh: ['景点·推荐路线', `查看${total}个景点与推荐路线`],
+      'zh-TW': ['景點・推薦路線', `查看${total}個景點與推薦路線`],
+    }[lang()];
     const homeTitle = $('#homeToursTitle');
     const browseLabel = $('#tourBrowseLabel');
     if (homeTitle) homeTitle.textContent = homeLabels[0];

@@ -1352,7 +1352,26 @@ Object.assign(window.EXTAY_DONGDAEMUN_DATA.pages, {
       source: 'https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=192945',
     },
   };
-  nearby.summary = L('숙소와 같은 건물의 치킨집부터 닭한마리 골목과 광장시장까지, 걸어서 갈 수 있는 세 곳입니다.', 'Three walkable stops for fried chicken, dakhanmari and Gwangjang Market’s beef tartare.', '同じビルのチキン店からタッカンマリ横丁、広蔵市場まで、徒歩で行ける3軒です。', '步行可到的三家店，从同楼的炸鸡店到一只鸡胡同和广藏市场。', '步行可達的三家店，從同棟的炸雞店到一隻雞胡同和廣藏市場。');
+  nearby.summary = L('동대문과 광장시장에서 식사하고, 경동시장의 옛 극장에서 커피 한 잔을 즐겨 보세요.', 'Try the restaurants around Dongdaemun and Gwangjang Market, then visit a former cinema for coffee at Gyeongdong Market.', '東大門や広蔵市場で食事をしたら、京東市場の映画館跡でコーヒーをどうぞ。', '在东大门或广藏市场用餐后，到京东市场的老电影院喝杯咖啡。', '在東大門或廣藏市場用餐後，到京東市場的老電影院喝杯咖啡。');
+  const cafe = L('카페','Café','カフェ','咖啡馆','咖啡館');
+  const cafeQuery = '스타벅스 경동1960점';
+  nearby.categories.push({id:'cafe', label:cafe});
+  nearby.categories.sort((a, b) => Number(b.id === 'all') - Number(a.id === 'all'));
+  nearby.places.push({
+    id: 'gyeongdong1960', query: cafeQuery, category: cafe, categories:['cafe'],
+    name: L(cafeQuery, 'Starbucks Gyeongdong 1960', 'スターバックス 京東1960店', '星巴克京东1960店', '星巴克京東1960店'),
+    walk: L('1호선 제기동역 2번 출구', 'Line 1 · Jegi-dong Exit 2', '1号線 祭基洞駅2番出口', '1号线祭基洞站2号出口', '1號線祭基洞站2號出口'),
+    text: L('경동시장 안 옛 경동극장을 개조한 카페입니다. 계단식 객석에서 무대와 커피 바를 내려다볼 수 있어요.', 'A former cinema in Gyeongdong Market. The tiered seats look out over the stage and coffee bar.', '京東市場にある映画館を改装したカフェ。階段状の客席から舞台とコーヒーバーが見えます。', '由京东市场内的老电影院改建而成，从阶梯座位可以俯瞰舞台和咖啡吧。', '由京東市場內的老電影院改建而成，從階梯座位可以俯瞰舞台和咖啡吧。'),
+    tags: L(['경동시장','커피'],['Gyeongdong Market','Coffee'],['京東市場','コーヒー'],['京东市场','咖啡'],['京東市場','咖啡']),
+    google: mapSearch(cafeQuery), naver:'https://map.naver.com/p/search/'+encodeURIComponent(cafeQuery),
+    image:'/assets/images/restaurants/gyeongdong1960.webp',
+    credit:'신세계그룹 뉴스룸', creditUrl:'https://www.shinsegaegroupnewsroom.com/good-transformation-of-60-year/'
+  });
+  nearby.info.gyeongdong1960 = {
+    address:'서울 동대문구 고산자로36길 3, 경동시장 본관 3·4층',
+    hours:'09:00–22:00',
+    source:'https://korean.visitseoul.net/dongdaemun-around/starbucks-kyungdong/KOPn3hblb'
+  };
   nearby.hostTitle = L('익스테이 동대문 추천', 'Extay Dongdaemun’s pick', 'エクステイ東大門のおすすめ', 'Extay 东大门推荐', 'Extay 東大門推薦');
   const kyochon = nearby.places.find(place => place.id === 'kyochon');
   kyochon.naver = 'https://map.naver.com/p/entry/place/11801976';
