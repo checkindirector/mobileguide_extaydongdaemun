@@ -1217,7 +1217,7 @@ function positionLauncher() {
     // Clear map actions and other controls that share the bottom right corner.
     const left = launcher.getBoundingClientRect().left;
     const bottom = $('.bottom').getBoundingClientRect().top - 12;
-    const actions = $$('.screen.active :is(.restaurant-actions,.place-map-links,.place-details summary,.filter-tabs button,.course-access a,.course-stops a,.course-enlarge,.trip-close,.driver-destination button,.trip-choice,.arrival-steps .image-zoom,.room-photo span,.room-choice,.device-action > span:not(.mi),.rules-body,.facility-controls a,.facility-sheet li,.getting-actions,.transport-actions,.ota-link-list,.place-details a)');
+    const actions = $$('.screen.active :is(.restaurant-actions,.place-map-links,.place-details summary,#tourMore,[data-sight-photo] span,.filter-tabs button,.course-access a,.course-stops a,.course-enlarge,.trip-close,.driver-destination button,.trip-choice,.arrival-steps .image-zoom,.room-photo span,.room-choice,.device-action > span:not(.mi),.rules-body,.facility-controls a,.facility-sheet li,.getting-actions,.transport-actions,.ota-link-list,.place-details a)');
     const rects = actions.map(el => el.getBoundingClientRect())
       .filter(rect => rect.right > left && rect.top < bottom && rect.bottom > bottom - 180)
       .sort((a, b) => b.bottom - a.bottom);
@@ -1385,7 +1385,9 @@ function show(name, push = true, placeId = '', sectionId = '', roomId = '') {
     if (details) details.open = true;
     card.classList.add('is-visible');
     // Scroll the window only. The exiting page temporarily overflows the app wrapper.
-    const top = window.scrollY + card.getBoundingClientRect().top - $('.top').offsetHeight - (name === 'transport' ? arrivalNav.offsetHeight : 0) - 10;
+    const stickyHeight = name === 'tours' ? $('#toursContent .filter-tabs').offsetHeight :
+      name === 'transport' ? arrivalNav.offsetHeight : 0;
+    const top = window.scrollY + card.getBoundingClientRect().top - $('.top').offsetHeight - stickyHeight - 10;
     window.scrollTo({top, behavior: 'instant'});
     card.focus({ preventScroll: true });
   } else {
@@ -1462,7 +1464,15 @@ document.addEventListener('click',e=>{const go=e.target.closest('[data-go]');if(
     navigator.clipboard.writeText(cp.dataset.copy).then(() => notifyCopy(t(D.ui.copied)), fallback);
   } else fallback();
   return
-}const galleryZoom=e.target.closest('[data-gallery-lightbox-index]');if(galleryZoom){const galleryItems=currentGalleryItems().map(item=>[item[0],t(item[1])]);openImageLightbox(galleryZoom.dataset.fullscreenImage,galleryZoom.dataset.fullscreenTitle,galleryItems,galleryZoom.dataset.galleryLightboxIndex);return}const zoom=e.target.closest('[data-fullscreen-image]');if(zoom)openImageLightbox(zoom.dataset.fullscreenImage,zoom.dataset.fullscreenTitle||'');});
+}
+  const sightPhoto = e.target.closest('[data-sight-photo]');
+  if (sightPhoto) {
+    const items = window.EXTAY_DONGDAEMUN_TOURS.places.map(place => [place.image, t(place.name)]);
+    const index = Number(sightPhoto.dataset.sightPhoto);
+    openImageLightbox(...items[index], items, index);
+    return;
+  }
+const galleryZoom=e.target.closest('[data-gallery-lightbox-index]');if(galleryZoom){const galleryItems=currentGalleryItems().map(item=>[item[0],t(item[1])]);openImageLightbox(galleryZoom.dataset.fullscreenImage,galleryZoom.dataset.fullscreenTitle,galleryItems,galleryZoom.dataset.galleryLightboxIndex);return}const zoom=e.target.closest('[data-fullscreen-image]');if(zoom)openImageLightbox(zoom.dataset.fullscreenImage,zoom.dataset.fullscreenTitle||'');});
 $('#menuTop').onclick = openMenu;
 $('#closeMenu').onclick = closeMenu;
 menuPanel.addEventListener('cancel', event => {
