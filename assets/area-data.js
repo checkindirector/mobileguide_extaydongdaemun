@@ -1564,7 +1564,7 @@ Object.assign(window.EXTAY_DONGDAEMUN_DATA.pages, {
     source: "https://www.diningcode.com/profile.php?rid=szamW2FGIXqT",
     creditUrl: "http://blogfiles.naver.net/MjAyMjEwMjVfMjA2/MDAxNjY2NjkzMTAwMTg2.p-w2dWWOlFLMHYuh6WoBCM7QKLiV6ep4bLUHTaBJoTYg.Yjy8mUG5S6_oMWs58R_GYTMhhRHMgoRTNx-FZ4SUwwMg.JPEG.itsddp/20220119_183026.jpg"
   });
-  nearby.homePicks = ['kyochon', 'jinokhwa'];
+  nearby.homePicks = ['cheongsudang', 'onion-anguk'];
 
   const tours = window.EXTAY_DONGDAEMUN_TOURS;
   if (tours) {

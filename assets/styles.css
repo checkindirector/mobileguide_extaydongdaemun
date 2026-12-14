@@ -1528,17 +1528,6 @@ body:not(.motion-ready) .concierge-widget,body:has(.menu-panel.open,.chat-panel.
 .hero-photo-primary { background-position: 53% center; }
 .hero-photo-secondary { background-position: 55% center; }
 .hero-photo-tertiary { background-position: 53% center; }
-.site-info {
-  margin: 16px 18px 0;
-  border-top: 1px solid rgb(255 255 255 / 22%);
-  font-size: 13px;
-  font-weight: 500;
-}
-.site-info summary { padding: 12px; cursor: pointer; }
-#photoSources { text-align: left; overflow-wrap: anywhere; }
-#photoSources h3, #photoSources h4 { margin: 12px 0 4px; }
-#photoSources ul { list-style: none; padding: 0; margin: 0; }
-#photoSources a { display: block; padding: 9px 0; text-decoration: underline; text-underline-offset: 3px; }
 .route-sources { display: flex; flex-wrap: wrap; gap: 7px; }
 .route-sources .transport-source-link { margin: 6px 0 0; }
 .wifi-network-card .wifi-access-label { grid-column: 2 / -1; }

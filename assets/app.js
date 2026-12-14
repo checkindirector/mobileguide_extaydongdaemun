@@ -301,26 +301,6 @@ function placeMedia(place, loading = 'lazy') {
   return `<img src="${esc(place.image)}" alt="${esc(t(place.name))}" loading="${loading}" decoding="async">`;
 }
 
-function renderPhotoSources() {
-  const [title, heading] = {
-    ko: ['사이트 정보', '사진 출처'],
-    en: ['Site information', 'Photo credits'],
-    ja: ['サイト情報', '写真の出典'],
-    zh: ['网站信息', '图片来源'],
-    'zh-TW': ['網站資訊', '圖片來源'],
-  }[lang];
-  const group = (label, places) => {
-    const links = places.filter(place => place.creditUrl).map(place =>
-      `<li><a href="${esc(place.creditUrl)}" rel="noopener noreferrer" target="_blank">${esc(t(place.name))} · ${esc(place.credit)}</a></li>`
-    );
-    return `<h4>${esc(label)}</h4><ul>${links.join('')}</ul>`;
-  };
-  $('#siteInfoTitle').textContent = title;
-  $('#photoSources').innerHTML = `<h3>${esc(heading)}</h3>` +
-    group(pageLabel('restaurants'), D.pages.nearby.places) +
-    group(pageLabel('tours'), window.EXTAY_DONGDAEMUN_TOURS.places);
-}
-
 function renderEditorial() {
   $('#homeEditorialTitle').textContent = t(D.editorial.headline);
   $('#homeEditorialIntro').textContent = t(D.editorial.intro);
@@ -350,7 +330,6 @@ $('#homeNearby').innerHTML = picks.map(place =>
   esc(t(place.text)) + '</p><span class="mi">arrow_forward</span></span></button>'
 ).join('');
 renderFaq();
-renderPhotoSources();
 }
 
 function renderFaq() {
