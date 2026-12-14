@@ -74,10 +74,10 @@ zh:{ask:'需要什么帮助？',greeting:'立即为您找到所需信息。',pla
 const menuEntries = [
   ['home', 'home'], ['gallery', 'gallery'], ['airport-transfers', 'transport'],
   ['transport', 'transport'], ['checkin', 'checkin'], ['wifi', 'wifi'],
-  ['appliances', 'appliances'], ['laundry', 'laundry'], ['rules', 'rules'],
+  ['appliances', 'appliances'], ['rules', 'rules'],
   ['restaurants', 'nearby'], ['tours', 'tours']
 ];
-const navPaths={home:'<path d="m3 10 9-7 9 7v10H3Z"/><path d="M9 20v-7h6v7"/>',gallery:'<rect x="3" y="3" width="18" height="18" rx="1"/><path d="m3 16 6-6 5 5 3-3 4 4"/><circle cx="16" cy="8" r="1"/>',guide:'<path d="M3 4h7l2 2 2-2h7v16h-7l-2 2-2-2H3Z"/><path d="M12 6v16M6 8h3M15 8h3M6 12h3M15 12h3"/>',nearby:'<path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',book:'<rect x="3" y="5" width="18" height="16" rx="1"/><path d="M3 10h18M8 2v6M16 2v6M8 14h3M13 17h3"/>',checkin:'<path d="M13 3h8v18h-8M3 12h13m-4-4 4 4-4 4"/>',wifi:'<path d="M2 8a16 16 0 0 1 20 0M5 12a11 11 0 0 1 14 0M8 16a6 6 0 0 1 8 0"/><circle cx="12" cy="20" r="1"/>',transport:'<rect x="5" y="2" width="14" height="17" rx="4"/><path d="M5 10h14M9 19l-3 3M15 19l3 3"/><path d="M8 15h1M15 15h1"/>',appliances:'<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/>',rules:'<path d="M12 2 3 6v6c0 5 9 10 9 10s9-5 9-10V6Z"/><path d="m8 12 3 3 5-6"/>',laundry:'<rect x="4" y="2" width="16" height="20" rx="2"/><circle cx="12" cy="14" r="5"/><path d="M4 7h16M7 4h2"/>',tours:'<path d="m3 4 6-2 6 3 6-2v17l-6 2-6-3-6 2Z"/><path d="M9 2v17M15 5v17"/>'};
+const navPaths={home:'<path d="m3 10 9-7 9 7v10H3Z"/><path d="M9 20v-7h6v7"/>',gallery:'<rect x="3" y="3" width="18" height="18" rx="1"/><path d="m3 16 6-6 5 5 3-3 4 4"/><circle cx="16" cy="8" r="1"/>',guide:'<path d="M3 4h7l2 2 2-2h7v16h-7l-2 2-2-2H3Z"/><path d="M12 6v16M6 8h3M15 8h3M6 12h3M15 12h3"/>',nearby:'<path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',book:'<rect x="3" y="5" width="18" height="16" rx="1"/><path d="M3 10h18M8 2v6M16 2v6M8 14h3M13 17h3"/>',checkin:'<path d="M13 3h8v18h-8M3 12h13m-4-4 4 4-4 4"/>',wifi:'<path d="M2 8a16 16 0 0 1 20 0M5 12a11 11 0 0 1 14 0M8 16a6 6 0 0 1 8 0"/><circle cx="12" cy="20" r="1"/>',transport:'<rect x="5" y="2" width="14" height="17" rx="4"/><path d="M5 10h14M9 19l-3 3M15 19l3 3"/><path d="M8 15h1M15 15h1"/>',appliances:'<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/>',rules:'<path d="M12 2 3 6v6c0 5 9 10 9 10s9-5 9-10V6Z"/><path d="m8 12 3 3 5-6"/>',tours:'<path d="m3 4 6-2 6 3 6-2v17l-6 2-6-3-6 2Z"/><path d="M9 2v17M15 5v17"/>'};
 const navIcon = key => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${navPaths[key]}</svg>`;
 const menuCopy = {
   ko: {
@@ -89,14 +89,13 @@ const menuCopy = {
       ['숙소 찾아오기', '주소·대중교통·입구 사진'],
       ['체크인·체크아웃·짐보관', '입실·퇴실 방법과 짐 보관'],
       ['와이파이', '네트워크 연결과 비밀번호 안내'],
-      ['가전 · 시설', '냉난방·TV·객실과 라운지 이용법'],
-      ['세탁 · 분리배출', '세탁기 사용법·쓰레기 분리배출'],
+      ['객실 · 시설 안내', '냉난방 · TV · 라운지 · 세탁 · 쓰레기 배출'],
       ['숙소 이용 안내', '편안한 투숙을 위한 이용 규칙'],
       ['맛집 · 카페', '동대문·광장시장·경동시장'],
       ['관광지 · 추천 코스', '서울 명소 21곳과 추천 코스']
     ],
     travel: ['이동 방향을 선택해 주세요.', '숙소로 오기', '인천·김포공항 → 익스테이 동대문', '공항으로 가기', '익스테이 동대문 → 인천·김포공항', '공항에서 숙소로', '공항 교통편으로 돌아가기'],
-    facilities: ['공용 시설 상세 안내','객실·라운지', '쓰레기 배출', '세탁', '객실 이용', '객실마다 전용 욕실이 있습니다. 사용한 수건은 객실의 타월 수거함에 넣어 주세요.']
+    facilities: {room: '객실 · 욕실', waste: '쓰레기 배출', laundry: '세탁', title: '객실 이용', details: '객실마다 전용 욕실이 있습니다. 사용한 수건은 객실의 타월 수거함에 넣어 주세요.'}
   },
   en: {
     menu: ['All pages', 'Close menu'], booking: 'Book your stay',
@@ -107,14 +106,13 @@ const menuCopy = {
       ['Getting to the stay', 'Address, public transport and entrance'],
       ['Check-in, checkout & luggage', 'Arrival, departure and luggage storage'],
       ['Wi-Fi', 'Network connection and password help'],
-      ['Appliances', 'Climate, TV, rooms and shared lounge'],
-      ['Laundry & waste', 'Washing machine and waste sorting'],
+      ['Rooms & facilities', 'Heating & cooling, TV, lounge, laundry and waste'],
       ['House rules', 'House rules for a comfortable stay'],
       ['Food & cafés', 'Dongdaemun, Gwangjang and Gyeongdong markets'],
       ['Sights & itineraries', '21 Seoul sights and suggested routes']
     ],
     travel: ['Choose your direction.', 'To the property', 'Incheon or Gimpo Airport → EXTAY Dongdaemun', 'To the airport', 'EXTAY Dongdaemun → Incheon or Gimpo Airport', 'From the airport', 'Back to airport transfers'],
-    facilities: ['Shared facility guides','Room & lounge', 'Waste & recycling', 'Laundry', 'Your room', 'Each room has a private bathroom. Please put used towels in the room’s towel hamper.']
+    facilities: {room: 'Room & bath', waste: 'Waste & recycling', laundry: 'Laundry', title: 'Your room', details: 'Each room has a private bathroom. Please put used towels in the room’s towel hamper.'}
   },
   ja: {
     menu: ['全メニュー', 'メニューを閉じる'], booking: '予約する',
@@ -125,14 +123,13 @@ const menuCopy = {
       ['宿へのアクセス', '住所・公共交通・入口の写真'],
       ['チェックイン・チェックアウト・荷物預かり', '入退室方法と荷物のお預かり'],
       ['Wi-Fi', '接続方法とパスワードのご案内'],
-      ['家電・設備', '空調・テレビ・客室とラウンジの使い方'],
-      ['洗濯・ゴミ', '洗濯機の使い方とごみの分別'],
+      ['客室・設備案内', '冷暖房・テレビ・ラウンジ・洗濯・ごみの分別'],
       ['ハウスルール', '快適な滞在のためのルール'],
       ['グルメ・カフェ', '東大門・広蔵市場・京東市場'],
       ['観光・モデルコース', 'ソウルの名所21選とおすすめコース']
     ],
     travel: ['移動する方向をお選びください。', '宿へ行く', '仁川・金浦空港 → EXTAY 東大門', '空港へ行く', 'EXTAY 東大門 → 仁川・金浦空港', '空港から宿へ', '空港アクセスに戻る'],
-    facilities: ['共用設備の詳細','客室・ラウンジ', 'ごみの分別', '洗濯', '客室のご利用', '各客室に専用バスルームがあります。使用済みタオルは客室の回収かごへ入れてください。']
+    facilities: {room: '客室・浴室', waste: 'ごみの分別', laundry: '洗濯', title: '客室のご利用', details: '各客室に専用バスルームがあります。使用済みタオルは客室の回収かごへ入れてください。'}
   },
   zh: {
     menu: ['全部菜单', '关闭菜单'], booking: '预订住宿',
@@ -143,14 +140,13 @@ const menuCopy = {
       ['前往住宿', '地址、公共交通与入口照片'],
       ['入住、退房与行李寄存', '入住、退房与行李寄存'],
       ['无线网络', '网络连接与密码说明'],
-      ['家电与设施', '空调、电视、客房与休息区使用说明'],
-      ['洗衣与垃圾分类', '洗衣机使用与垃圾分类'],
+      ['客房与设施', '空调、电视、休息区、洗衣及垃圾分类'],
       ['住宿须知', '舒适住宿的使用规则'],
       ['美食·咖啡馆', '东大门、广藏市场与京东市场'],
       ['景点·推荐路线', '首尔21处景点与推荐路线']
     ],
     travel: ['请选择出行方向。', '前往住宿', '仁川或金浦机场 → EXTAY 东大门', '前往机场', 'EXTAY 东大门 → 仁川或金浦机场', '从机场前往住宿', '返回机场交通'],
-    facilities: ['公共设施详情','客房与休息区', '垃圾分类', '洗衣', '客房使用', '每间客房均有独立浴室。请将用过的毛巾放入客房内的毛巾回收篮。']
+    facilities: {room: '客房与浴室', waste: '垃圾分类', laundry: '洗衣', title: '客房使用', details: '每间客房均有独立浴室。请将用过的毛巾放入客房内的毛巾回收篮。'}
   },
   'zh-TW': {
     menu: ['全部選單', '關閉選單'], booking: '預訂住宿',
@@ -161,14 +157,13 @@ const menuCopy = {
       ['前往住宿', '地址、公共交通與入口照片'],
       ['入住、退房與行李寄存', '入住、退房與行李寄存'],
       ['無線網路', '網路連線與密碼說明'],
-      ['家電與設施', '冷暖氣、電視、客房與休息區使用說明'],
-      ['洗衣與垃圾分類', '洗衣機使用與垃圾分類'],
+      ['客房與設施', '冷暖氣、電視、休息區、洗衣與垃圾分類'],
       ['住宿須知', '舒適住宿的使用規則'],
       ['美食・咖啡館', '東大門、廣藏市場與京東市場'],
       ['景點・推薦路線', '首爾21處景點與推薦路線']
     ],
     travel: ['請選擇移動方向。', '前往住宿', '仁川或金浦機場 → EXTAY 東大門', '前往機場', 'EXTAY 東大門 → 仁川或金浦機場', '從機場前往住宿', '返回機場交通'],
-    facilities: ['共用設施詳情','客房與休息區', '垃圾分類', '洗衣', '客房使用', '每間客房均有獨立浴室。請將用過的毛巾放入客房內的毛巾回收籃。']
+    facilities: {room: '客房與浴室', waste: '垃圾分類', laundry: '洗衣', title: '客房使用', details: '每間客房均有獨立浴室。請將用過的毛巾放入客房內的毛巾回收籃。'}
   }
 };
 const menuText = () => menuCopy[lang];
@@ -209,8 +204,8 @@ function renderQuickLinks() {
   $$('.local-tabs').forEach(tabs => {
     tabs.setAttribute('aria-label', labels[3]);
     const active = tabs.closest('[data-screen]').dataset.screen;
-    tabs.innerHTML = ['restaurants', 'tours'].map((name, i) =>
-      screenLink(name, esc(menuText().entries[9 + i][0]), '', name === active ? ' aria-current="page"' : '')
+    tabs.innerHTML = ['restaurants', 'tours'].map(name =>
+      screenLink(name, esc(pageLabel(name)), '', name === active ? ' aria-current="page"' : '')
     ).join('');
   });
 }
@@ -240,8 +235,9 @@ function renderActiveNavigation(name) {
   const title = index >= 0 ? labels.entries[index][0] : {
     airport: tripTitle(false),
     'airport-departure': tripTitle(true),
-    facilities: labels.facilities[1],
-    trash: labels.facilities[2],
+    facilities: labels.facilities.room,
+    laundry: t(D.pages.laundry.title),
+    trash: t(D.pages.trash.title),
     booking: labels.booking,
     guidebook: t(D.navigation.tabs)[2],
     climate: t(D.pages.appliances.devices[0].name),
@@ -252,8 +248,7 @@ function renderActiveNavigation(name) {
     ? title + ' | ' + (lang === 'ko' ? '익스테이 동대문' : 'EXTAY Dongdaemun')
     : homeTitle;
   const menuDestination = airportPages.includes(name) ? airportPages[0] :
-    servicePages.includes(name) ? 'laundry' :
-    name === 'facilities' || devicePages.includes(name) ? 'appliances' : name;
+    name === 'facilities' || devicePages.includes(name) || servicePages.includes(name) ? 'appliances' : name;
   const tab = name === 'tours' ? 'restaurants' :
     quickTabs.some(([id]) => id === name) ? name : 'guidebook';
   $$('.bottom .tab').forEach(link => {
@@ -295,20 +290,24 @@ function renderAirportChoice() {
 }
 
 function renderFacilities() {
-  const [, room, waste, laundry, title, details] = menuText().facilities;
+  const {room, waste, laundry, title, details} = menuText().facilities;
   $$('.facility-tabs').forEach(nav => {
     const current = nav.closest('[data-screen]').dataset.screen;
-    nav.setAttribute('aria-label', pageLabel('laundry'));
+    nav.setAttribute('aria-label', pageLabel('appliances'));
     nav.innerHTML = servicePages.map((name, i) =>
       screenLink(name, esc([laundry, waste][i]), '', current === name ? ' aria-current="page"' : '')
     ).join('');
   });
   $('#facilitiesTitle').textContent = room;
-  const lounge = D.pages.appliances.devices[1];
   $('#facilitiesContent').innerHTML = '<article class="device"><div class="device-header"><span class="circle">' +
-    menuIcon('hotel_class', '') + '</span><h3>' + esc(title) + '</h3></div><div class="device-body"><p>' + esc(details) +
-    '</p></div></article>' + deviceCard(lounge, 'guestbox') +
-    screenLink('appliances', esc(pageLabel('appliances')) + menuIcon('chevron_right', ''), 'travel-back');
+    menuIcon('hotel_class', '') + '</span><h3>' + esc(title) + '</h3></div><div class="device-body">' +
+    imageFigure(bathroomPhoto, room) + '<p class="device-summary">' + esc(details) + '</p></div></article>' +
+    facilitiesBackLink();
+}
+
+const bathroomPhoto = '/assets/images/spaces/bathroom.webp';
+function facilitiesBackLink() {
+  return screenLink('appliances', menuIcon('arrow_forward', 'back-icon') + esc(pageLabel('appliances')), 'travel-back');
 }
 
 const c=()=>copy[lang]||copy.ko;
@@ -892,32 +891,42 @@ function renderGuides() {
   const l = D.pages.laundry;
   const washer = laundryDevice(l);
   const [climate, lounge] = p.devices;
-  const devices = {climate, tv: p.tv, lounge, laundry: washer};
-  const labels = menuText().entries;
-  $('.screen[data-screen="appliances"] .page-title').textContent = labels[6][0];
-  const action = name => {
-    const device = devices[name];
-    return screenLink(name, '<img loading="lazy" src="' + esc(device.image) + '" alt=""><span>' +
-      esc(t(device.name)) + menuIcon('chevron_right', '') + '</span>', 'device-action');
-  };
-  const deviceGroup = (heading, ids) => '<section class="device-group"><h3>' + esc(heading) +
-    '</h3><div class="device-actions">' + ids.map(action).join('') + '</div></section>';
+  const devices = {climate, tv: p.tv, lounge};
+  const {room, laundry, waste} = menuText().facilities;
+  const card = (name, label, image) => screenLink(name,
+    '<img loading="lazy" src="' + esc(image) + '" alt=""><span>' + esc(label) +
+    menuIcon('chevron_right', '') + '</span>', 'device-action');
+  const heading = pageLabel('appliances');
+  $('.screen[data-screen="appliances"] .page-title').textContent = heading;
   $('#appliancesContent').innerHTML = applianceNoticeMarkup() +
-    deviceGroup(phrase('객실 가전','In the room','客室の家電','客房电器','客房家電'), ['climate','tv']) +
-    deviceGroup(t(lounge.name), ['lounge','laundry']) + '</div>' +
-    screenLink('facilities', esc(menuText().facilities[1]) + menuIcon('chevron_right', ''), 'travel-back');
+    '<nav class="device-actions" aria-label="' + esc(heading) + '">' +
+    card('climate', t(climate.name), climate.image) +
+    card('tv', t(p.tv.name), p.tv.image) +
+    card('facilities', room, bathroomPhoto) +
+    card('lounge', t(lounge.name), lounge.image) +
+    card('laundry', laundry, washer.image) +
+    card('trash', waste, '/assets/images/menu-heroes/trash-hero.png') + '</nav>';
   for (const name of devicePages) {
     const device = devices[name];
     const icon = name === 'climate' ? deviceIcon('climate') : menuIcon(name === 'tv' ? 'tv' : 'room_service', '');
-    screens.get(name).innerHTML = screenLink('appliances', menuIcon('arrow_forward', 'back-icon') + esc(labels[6][0]), 'travel-back') +
+    screens.get(name).innerHTML = facilitiesBackLink() +
       '<article class="device"><div class="device-header"><span class="circle">' + icon +
       '</span><h2>' + esc(t(device.name)) + '</h2></div><div class="device-body">' +
       imageFigure(device.image, t(device.name)) + steps(device.steps) + '</div></article>' +
-      screenLink(name === 'lounge' ? 'facilities' : 'rules', esc(name === 'lounge' ? menuText().facilities[1] : pageLabel('rules')) +
+      screenLink(name === 'lounge' ? 'facilities' : 'rules', esc(name === 'lounge' ? room : pageLabel('rules')) +
         menuIcon('chevron_right', ''), 'travel-back');
   }
   renderFacilities();
-  $('.screen[data-screen="laundry"] .page-title').textContent=pageLabel('laundry');$('#laundryContent').innerHTML=deviceCard(washer,'washer');const w=D.pages.trash;$('.screen[data-screen="trash"] .page-title').textContent=t(w.title);$('#trashContent').innerHTML='<article class="device trash-guide-card"><div class="device-header"><span class="circle"><span class="mi">delete_sweep</span></span><div><h3>'+esc(t(w.sections[0].title))+'</h3></div></div><div class="device-body"><p>'+esc(t(w.summary))+'</p>'+steps(w.sections[0].steps)+imageFigure(w.hero,t(w.title))+'</div></article>';}
+  $('.screen[data-screen="laundry"] .page-title').textContent = t(l.title);
+  $('#laundryContent').innerHTML = deviceCard(washer, 'washer') + facilitiesBackLink();
+  const w = D.pages.trash;
+  $('.screen[data-screen="trash"] .page-title').textContent = t(w.title);
+  $('#trashContent').innerHTML = '<article class="device trash-guide-card"><div class="device-header">' +
+    '<span class="circle"><span class="mi">delete_sweep</span></span><div><h3>' +
+    esc(t(w.sections[0].title)) + '</h3></div></div><div class="device-body"><p>' +
+    esc(t(w.summary)) + '</p>' + steps(w.sections[0].steps) + imageFigure(w.hero, t(w.title)) +
+    '</div></article>' + facilitiesBackLink();
+}
 // Room IDs and photo assignments checked against the property's four Booking.com
 // albums. Shared or inconclusive photos remain in the general gallery only.
 // The two city-view bedroom photos are property images 653674061 and 653674063.
@@ -1090,7 +1099,7 @@ function positionLauncher() {
     // Clear map actions and other controls that share the bottom right corner.
     const left = launcher.getBoundingClientRect().left;
     const bottom = $('.bottom').getBoundingClientRect().top - 12;
-    const actions = $$('.screen.active :is(.restaurant-actions,.leg-links,.trip-close,.trip-walk,.driver-destination button,.trip-choice,.arrival-taxi,.arrival-steps .image-zoom,#galleryCategoryTabs,.room-choice,.getting-actions,.transport-actions,.ota-link-list,.place-details a)');
+    const actions = $$('.screen.active :is(.restaurant-actions,.leg-links,.trip-close,.trip-walk,.driver-destination button,.trip-choice,.arrival-taxi,.arrival-steps .image-zoom,#galleryCategoryTabs,.room-choice,.device-action > span,.getting-actions,.transport-actions,.ota-link-list,.place-details a)');
     const rects = actions.map(el => el.getBoundingClientRect())
       .filter(rect => rect.right > left && rect.top < bottom && rect.bottom > bottom - 180)
       .sort((a, b) => b.bottom - a.bottom);
@@ -1172,7 +1181,7 @@ function renderGuidebook() {
   const labels = menuText();
   $('.guidebook-hero h2').textContent = t(D.navigation.tabs)[2];
   $('.guidebook-hero p:last-child').textContent = t(D.navigation.guideIntro);
-  const rows = menuEntries.slice(2, 9).map(([name, icon], index) => {
+  const rows = menuEntries.slice(2, menuEntries.findIndex(([name]) => name === 'restaurants')).map(([name, icon], index) => {
     const [title, subtitle] = labels.entries[index + 2];
     return screenLink(name, navIcon(icon) +
       '<span class="menu-copy"><strong>' + esc(title) + '</strong><small>' + esc(subtitle) + '</small></span>' +
