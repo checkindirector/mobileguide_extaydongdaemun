@@ -305,10 +305,6 @@ body.image-lightbox-open{overflow:hidden;touch-action:none}
 .gallery-viewer figcaption strong{display:block;font-size:19px;line-height:1.25}
 .gallery-viewer figcaption>span{display:block;margin-top:7px;font-size:13px;line-height:1.45;color:#6f5f50}
 .wifi-screen{background:#F1E9DC;min-height:calc(100dvh - 72px)}
-.wifi-hero{position:relative;overflow:hidden;border-radius:26px;min-height:236px;padding:28px 24px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;background:linear-gradient(180deg,rgba(35,26,18,.12),rgba(35,26,18,.84)),url('/assets/images/menu-heroes/wifi-hero.jpg') center/cover no-repeat;box-shadow:0 18px 44px rgba(58,43,30,.16);margin-bottom:20px}
-.wifi-hero .section-kicker{color:rgba(255,255,255,.82)}
-.wifi-hero .page-title{margin:0;font-family:var(--font-main);font-size:43px;line-height:1.12;font-weight:600;color:#fff;letter-spacing:0;text-shadow:0 2px 24px rgba(0,0,0,.28)}
-.wifi-hero .page-sub{margin:14px 0 0;font-size:14px;line-height:1.62;color:rgba(255,255,255,.9);word-break:keep-all;text-shadow:0 2px 18px rgba(0,0,0,.28)}
 .wifi-stack{display:grid;gap:14px}
 .wifi-card{background:#FFFFFF;border:1px solid rgba(228,225,220,.72);border-radius:22px;box-shadow:0 12px 32px rgba(58,43,30,.08);padding:22px}
 .wifi-card h3{margin:0 0 14px;font-size:21px;line-height:1.25;color:#141414}
@@ -366,10 +362,6 @@ body.image-lightbox-open{overflow:hidden;touch-action:none}
 .wifi-screen[data-lang|="zh"] .wifi-list,
 .wifi-screen[data-lang="ja"] .wifi-list{gap:8px}
 .transport-screen{background:#F1E9DC;min-height:calc(100dvh - 72px)}
-.transport-hero{position:relative;overflow:hidden;border-radius:26px;min-height:246px;padding:28px 24px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;background:linear-gradient(180deg,rgba(35,26,18,.16),rgba(35,26,18,.84)),url('/assets/images/menu-heroes/transportation-hero.jpg') center/cover no-repeat;box-shadow:0 18px 44px rgba(58,43,30,.16);margin-bottom:20px}
-.transport-hero .section-kicker{color:rgba(255,255,255,.82)}
-.transport-hero h2{margin:0;font-family:var(--font-main);font-size:40px;line-height:1.12;font-weight:600;color:#fff;text-shadow:0 2px 24px rgba(0,0,0,.28)}
-.transport-hero p:last-child{margin:14px 0 0;font-size:14px;line-height:1.62;color:rgba(255,255,255,.9);word-break:keep-all;text-shadow:0 2px 18px rgba(0,0,0,.28)}
 .transport-stack{display:grid;gap:14px}
 .transport-card{background:#FFFFFF;border:1px solid rgba(228,225,220,.72);border-radius:22px;box-shadow:0 12px 32px rgba(58,43,30,.08);padding:22px}
 .transport-card h3{margin:0 0 14px;font-size:21px;line-height:1.25;color:#141414}
@@ -495,11 +487,6 @@ body.guidebook-fullscreen-open{overflow:hidden;touch-action:none}
 .guidebook-viewer.fullscreen .guidebook-page-label{position:absolute;left:50%;bottom:2px;transform:translateX(-50%);min-width:64px;border-radius:999px;background:rgba(255,250,244,.88);padding:6px 12px;box-shadow:0 8px 20px rgba(58,43,30,.12)}
 }
 .guide-detail-screen{background:#F1E9DC;min-height:calc(100dvh - 72px)}
-.guide-detail-hero{position:relative;overflow:hidden;border-radius:26px;min-height:236px;padding:28px 24px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;background:linear-gradient(180deg,rgba(35,26,18,.1),rgba(35,26,18,.84)),var(--guide-hero) center/cover no-repeat;box-shadow:0 18px 44px rgba(58,43,30,.16);margin-bottom:20px}
-.guide-detail-hero .section-kicker{margin:0 0 10px;color:rgba(255,255,255,.82)}
-.guide-detail-hero .page-title{margin:0;font-family:var(--font-main);font-size:40px;line-height:1.12;font-weight:600;color:#fff;letter-spacing:0;text-shadow:0 2px 24px rgba(0,0,0,.28)}
-.guide-detail-hero .page-sub{margin:14px 0 0;font-size:14px;line-height:1.62;color:rgba(255,255,255,.9);word-break:keep-all;text-shadow:0 2px 18px rgba(0,0,0,.28)}
-.appliances-hero{--guide-hero:url('/assets/images/rooms/008.webp')}
 .guide-detail-screen>.device,.guide-detail-screen>.card{background:#FFFFFF;border:1px solid rgba(228,225,220,.72);border-radius:22px;box-shadow:0 12px 32px rgba(58,43,30,.08);margin-top:14px;overflow:hidden}
 .guide-detail-screen>.device:first-of-type,.guide-detail-screen>.card:first-of-type{margin-top:0}
 .guide-detail-screen .device summary{grid-template-columns:52px minmax(0,1fr) 28px;gap:14px;padding:20px;border-bottom:1px solid transparent}
@@ -536,16 +523,11 @@ body.guidebook-fullscreen-open{overflow:hidden;touch-action:none}
 .guide-detail-screen .guide-item b{width:32px;height:32px;border-radius:50%;background:#141414;color:#fff}
 .guide-detail-screen .mini-btn{border-radius:999px;background:#E9DCC9;color:#4B372F;font-size:12px}
 @media (max-width:380px){
-  .guide-detail-hero .page-title{font-size:35px}
   .guide-detail-screen .device summary{padding:18px;grid-template-columns:48px minmax(0,1fr) 24px}
   .guide-detail-screen .device h3,.guide-detail-screen .contact-card h3{font-size:19px}
   .guide-detail-screen .photo-grid{grid-template-columns:1fr}
 }
 .restaurants-screen{background:#F1E9DC;min-height:calc(100dvh - 72px)}
-.restaurants-hero{position:relative;overflow:hidden;border-radius:26px;min-height:236px;padding:28px 24px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;background:linear-gradient(180deg,rgba(35,26,18,.12),rgba(35,26,18,.84)),url('/assets/images/menu-heroes/restaurants-hero.jpg') center/cover no-repeat;box-shadow:0 18px 44px rgba(58,43,30,.16);margin-bottom:20px}
-.restaurants-hero .section-kicker{color:rgba(255,255,255,.82)}
-.restaurants-hero h2{margin:0;font-family:var(--font-main);font-size:40px;line-height:1.12;font-weight:600;color:#fff;text-shadow:0 2px 24px rgba(0,0,0,.28)}
-.restaurants-hero p:last-child{margin:14px 0 0;font-size:14px;line-height:1.62;color:rgba(255,255,255,.9);word-break:keep-all;text-shadow:0 2px 18px rgba(0,0,0,.28)}
 .restaurants-controls{display:grid;gap:12px;margin-bottom:16px}
 .restaurants-filter{display:flex;gap:8px;overflow-x:auto;padding:2px 0 4px;scroll-snap-type:x proximity}
 .restaurants-filter::-webkit-scrollbar{display:none}
@@ -580,10 +562,6 @@ body.guidebook-fullscreen-open{overflow:hidden;touch-action:none}
 .restaurants-empty{display:none;background:#FFFFFF;border:1px solid rgba(228,225,220,.72);border-radius:18px;padding:22px;text-align:center;color:#665646;font-size:14px;line-height:1.55}
 .restaurants-note{margin:16px 0 0;color:#4B372F;font-size:12px;line-height:1.55;word-break:keep-all}
 
-.guidebook-hero{position:relative;overflow:hidden;border-radius:26px;min-height:236px;padding:28px 24px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;background:linear-gradient(180deg,rgba(35,26,18,.14),rgba(35,26,18,.84)),url('/assets/images/rooms/001.webp') center/cover no-repeat;box-shadow:0 18px 44px rgba(58,43,30,.16);margin-bottom:20px}
-.guidebook-hero .section-kicker{color:rgba(255,255,255,.82)}
-.guidebook-hero h2{margin:0;font-family:var(--font-main);font-size:40px;line-height:1.12;font-weight:600;color:#fff;text-shadow:0 2px 24px rgba(0,0,0,.28)}
-.guidebook-hero p:last-child{margin:14px 0 0;font-size:14px;line-height:1.62;color:rgba(255,255,255,.9);word-break:keep-all;text-shadow:0 2px 18px rgba(0,0,0,.28)}
 
 
 
@@ -605,10 +583,6 @@ body.guidebook-fullscreen-open{overflow:hidden;touch-action:none}
 
 
 
-.checkin-hero{position:relative;overflow:hidden;border-radius:26px;min-height:230px;padding:28px 24px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;background:linear-gradient(180deg,rgba(35,26,18,.18),rgba(35,26,18,.82)),url('/assets/images/menu-heroes/checkinout-hero.jpg') center/cover no-repeat;box-shadow:0 18px 44px rgba(58,43,30,.16);margin-bottom:24px}
-.checkin-hero .section-kicker{color:rgba(255,255,255,.82)}
-.checkin-hero h2{margin:0;font-family:var(--font-main);font-size:40px;line-height:1.12;font-weight:600;color:#fff;text-shadow:0 2px 24px rgba(0,0,0,.28)}
-.checkin-hero p:last-child{margin:14px 0 0;font-size:14px;line-height:1.62;color:rgba(255,255,255,.9);word-break:keep-all;text-shadow:0 2px 18px rgba(0,0,0,.28)}
 .checkin-stack{display:grid;gap:16px}
 .checkin-text-section{background:#FFFFFF;border:1px solid rgba(228,225,220,.72);border-radius:12px;box-shadow:none;padding:22px}
 .checkin-text-section h3{margin:0 0 14px;color:#141414;font-size:23px;font-weight:800;line-height:1.3}
@@ -739,7 +713,7 @@ body.guidebook-fullscreen-open{overflow:hidden;touch-action:none}
 .contact-actions .hotel-btn{color:#141414;border-color:rgba(123,99,79,.28);background:#fff}
 .contact-actions .hotel-btn.primary{background:#141414;color:#fff;border-color:#141414}
 /* Non-home layout system: restrained radii and row-based accordions */
-.screen:not([data-screen="home"]) :is(.wifi-hero,.transport-hero,.restaurants-hero,.guidebook-hero,.checkin-hero,.guide-detail-hero,.gallery-viewer,.guide-detail-screen .figure,.guide-detail-screen .photo-grid figure){border-radius:14px}
+.screen:not([data-screen="home"]) :is(.gallery-viewer,.guide-detail-screen .figure,.guide-detail-screen .photo-grid figure){border-radius:14px}
 .screen:not([data-screen="home"]) :is(button,input,textarea,.hotel-btn,.restaurant-actions a,.guidebook-open,.guidebook-fullscreen-toggle,.gallery-thumb,.gallery-thumb img,.restaurant-search){border-radius:8px;box-shadow:none}
 .screen:not([data-screen="home"]) :is(.restaurant-chip,.restaurant-badge,.restaurant-tags>span,.route-badge,.route-meta>span,.route-line-copy small,.guide-detail-screen .badge,.guide-detail-screen .contact-card .mini-btn){border-radius:999px}
 .screen:not([data-screen="home"]) :is(.wifi-card:not(details),.transport-card:not(details),.checkin-card:not(details),.restaurant-card,.contact-card){border-radius:12px;box-shadow:none}
@@ -829,17 +803,13 @@ body.motion-ready .hero-panel .scroll-cue{animation:heroTextIn .8s cubic-bezier(
   .menu-panel{right:0;width:88vw}
   .gallery-thumb{flex-basis:152px;width:152px;height:176px}
   .checkin-grid,.checkin-token-grid,.checkin-rule-grid,.contact-actions{grid-template-columns:1fr}
-  .checkin-hero h2{font-size:35px}
-  .wifi-hero .page-title{font-size:38px}
   .wifi-credential{grid-template-columns:1fr}
   .wifi-credential .mini-btn{width:100%}
-  .transport-hero h2{font-size:35px}
   .transport-facts,.transport-actions{grid-template-columns:1fr}
   .guidebook-toolbar{grid-template-columns:1fr}
   .guidebook-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
   .guidebook-open{width:100%}
   .guidebook-fullscreen-toggle{width:100%}
-  .restaurants-hero h2{font-size:35px}
   .restaurant-actions{grid-template-columns:1fr 1fr}
   .restaurant-actions a:last-child{grid-column:1/-1}
 
@@ -1431,7 +1401,7 @@ body{font-size:17px;font-weight:600;line-height:1.55}
 .hotel-footer{font-size:13px}
 .tab{font-size:11px}
 .menu-copy strong{font-size:16px}
-.page-sub,.transport-hero p:last-child,.restaurants-hero p:last-child,.checkin-hero p:last-child,.gallery-head p:last-child{font-size:15px}
+.page-sub,.gallery-head p:last-child{font-size:15px}
 .gallery-head h2{font-size:37px}
 .wifi-card h3,.transport-card h3{font-size:19px}
 .transport-card p,.wifi-steps li div>span,.route-steps li,.guide-detail-screen .steps li,.door-steps li div>span,.checkin-card-body>p,.device-summary,.station-walk-step figcaption p,.restaurant-copy{font-size:15px;font-weight:600}
@@ -1630,10 +1600,6 @@ body.hero-carousel-ready .landing-hero .hero-photo:not(.is-active) { opacity: 0 
 .home-departure { margin-top: 10px; }
 .departure-hero { background-image: linear-gradient(rgba(20,20,20,.45),rgba(20,20,20,.45)),url('/assets/images/menu-heroes/transportation-hero.jpg'); }
 
-.checkin-hero h2, .transport-hero h2, .restaurants-hero h2, .guide-detail-hero h2 {
-  word-break: keep-all;
-  text-wrap: balance;
-}
 .hero-swipe-controls .hero-swipe-arrow { top: 34%; }
 
 /* Color roles for the existing navigation and action controls. */
@@ -2206,11 +2172,37 @@ body.is-home:not(.hero-scrolled) .concierge-widget {
   .room-choice strong { font-size:16px; }
 }
 
+/* Compact, shared guide headings. Directions retain the common wayfinding image. */
+.guide-heading { padding:6px 4px 21px; }
+.screen .heading-label {
+  margin:0 0 11px; font-size:12px; line-height:1.2; font-weight:750;
+  letter-spacing:.145em!important; color:#735849;
+}
+.screen :is(.guide-heading,.transport-hero) .page-title {
+  margin:0; font-size:clamp(25px,7.4vw,31px); line-height:1.22;
+  font-weight:800; color:#2E2826; letter-spacing:-.055em!important;
+  text-wrap:balance; overflow-wrap:anywhere;
+}
+.screen :is(.guide-heading,.transport-hero) .page-title:lang(ko) { word-break:keep-all; }
+.screen .guide-heading .screen-summary {
+  margin:10px 0 0; font-size:14px; line-height:1.6; font-weight:500;
+  color:var(--secondary); text-wrap:pretty; overflow-wrap:anywhere;
+}
+.screen .guide-heading .screen-summary:lang(ko) { word-break:keep-all; }
+.transport-hero {
+  display:flex; flex-direction:column; justify-content:flex-end;
+  min-height:137px; border-radius:14px; padding:18px 20px; margin-bottom:4px;
+  color:white; background:linear-gradient(100deg,rgba(29,20,15,.8),rgba(29,20,15,.42)),
+    url('/assets/images/menu-heroes/transportation-hero.jpg') center 49%/cover no-repeat;
+}
+.screen .transport-hero .heading-label { margin-bottom:7px; color:#F1E9DC; font-size:11px; }
+.screen .transport-hero .page-title { color:inherit; }
+.screen .transport-hero .screen-summary { margin:7px 0 0; font-size:14px; line-height:1.45; font-weight:500; }
+
 /* Directions and airport transfer guides. */
 .menu-copy :is(strong,small):lang(ko) { word-break:keep-all; overflow-wrap:anywhere; text-wrap:pretty; }
 body.is-transport .app { overflow: clip; }
 .transport-screen { --muted: #62605E; --soft: #E9DCC9; }
-.transport-screen .transport-hero { min-height:246px; }
 .transport-screen .transport-stack { grid-template-columns:minmax(0,1fr); gap:12px; }
 .guide-card { padding: 0; overflow: hidden; background: #fff; border-color: var(--line); }
 .guide-card .checkin-card-header { min-height: 76px; height: auto; background: var(--signature); }
@@ -2327,10 +2319,6 @@ body.is-transport .app { overflow: clip; }
 .trip-choice small { font-size: 13px; font-weight: 600; color: var(--secondary); }
 .trip-direction svg.airport-illustration { width: 30px; height: 30px; }
 .airport-icon-wash { fill: var(--soft); stroke: none; }
-.trip-header { margin: 0 0 18px; }
-.trip-header .section-kicker { display: none; }
-.trip-header .page-title { margin: 0; font-size: clamp(28px,8.9vw,40px); color: var(--signature); line-height: 1.18; }
-.trip-header .screen-summary { margin: 8px 0 0; font-size: 14px; line-height: 1.45; color: var(--secondary); }
 .trip-options { gap: 12px; grid-template-columns: minmax(0,1fr); }
 .airport-picker label { justify-content: center; position: relative; padding: 8px 4px; font-size: 15px; font-weight: 750; border-radius: 6px; text-align: center; }
 .airport-picker input, .airport-picker legend { position: absolute; width: 1px; height: 1px; padding: 0; clip-path: inset(50%); overflow: hidden; }

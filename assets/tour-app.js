@@ -169,13 +169,10 @@
 
   function renderTours() {
     const root = $('#toursContent');
-    const hero = $('.tours-hero');
-    if (!root || !hero) return;
+    if (!root) return;
     const l = labels();
-    $('.section-kicker', hero).textContent = DATA.kicker;
-    $('h2', hero).textContent = t({ko:'관광지 · 추천 코스', en:'Sights & itineraries', ja:'観光・モデルコース', zh:'景点·推荐路线', 'zh-TW':'景點・推薦路線'});
-    $('.tour-hero-summary', hero).textContent = t(DATA.summary);
-    hero.style.backgroundImage = `linear-gradient(180deg,rgba(25,19,16,.08),rgba(25,19,16,.84)),url('${DATA.hero}')`;
+    $('#tourTitle').textContent = t({ko:'관광지 · 추천 코스', en:'Sights & itineraries', ja:'観光・モデルコース', zh:'景点·推荐路线', 'zh-TW':'景點・推薦路線'});
+    $('#tourSummary').textContent = t(DATA.summary);
     root.innerHTML = `${courseMarkup()}<div class="restaurants-controls">
       <div class="restaurants-filter" role="group" aria-label="${esc(t(DATA.title))}">${DATA.categories.map((item) => `<button class="restaurant-chip ${item.id === category ? 'active' : ''}" type="button" data-tour-category="${esc(item.id)}" aria-pressed="${item.id===category}">${esc(t(item.label))}</button>`).join('')}</div>
       <label class="restaurant-search"><span class="mi">search</span><input id="tourSearch" type="search" value="${esc(query)}" placeholder="${esc(t(DATA.searchPlaceholder))}"></label>

@@ -36,7 +36,7 @@ function screenFromLocation() {
   return name === 'rules' || facilityKeys.includes(name) ? 'appliances' : screens.has(name) ? name : 'home';
 }
 
-// Old guide links and bookmarks now open a panel under the same parent hero.
+// Old guide links and bookmarks now open a panel under the same parent heading.
 function facilityFromLocation() {
   const params = new URL(location.href).searchParams;
   const guide = params.get('guide');
@@ -69,7 +69,7 @@ retireLegacySiteCache();
 let revealObserver=null,motionMutationObserver=null,pageTransitionTimer=0,parallaxTick=false,heroAutoTimer=0,heroSlideIndex=0,heroAutoComplete=false,heroSwipeStartX=null;
 const heroAutoDelay=2400;
 const heroSlideCount = $$('.hero-slide-bar').length;
-const motionSelector='.hotel-section,.stay-story,.previous-gallery-preview,.concierge-hub,.quick-tile,.getting-card,.nearby-card,.stay-info-link,.checkin-hero,.checkin-text-section,.checkin-accordion,.checkin-guide-card,.transport-hero,.transport-card,.station-walk-step,.wifi-hero,.wifi-card,.guidebook-hero,.gallery-head,.gallery-magazine-card,.restaurants-hero,.tours-hero,.restaurants-controls,.restaurant-host-pick,.restaurant-summary,.restaurant-card,.tour-card,.guide-detail-hero,.device,.contact-card';
+const motionSelector='.hotel-section,.stay-story,.previous-gallery-preview,.concierge-hub,.quick-tile,.getting-card,.nearby-card,.stay-info-link,.guide-heading,.checkin-text-section,.checkin-accordion,.checkin-guide-card,.transport-hero,.transport-card,.station-walk-step,.wifi-card,.gallery-head,.gallery-magazine-card,.restaurants-controls,.restaurant-host-pick,.restaurant-summary,.restaurant-card,.tour-card,.device,.contact-card';
 const mediaSelector='.previous-gallery-mosaic button,.station-walk-step .image-zoom,.figure .image-zoom,.device-guide-visual,.gallery-magazine-card';
 const carouselSelector='.device-guide-carousel';
 const staggerGroups=['.quick-access-grid','.previous-gallery-mosaic','.nearby-list','.checkin-stack','.transport-stack','.wifi-stack','.restaurants-list','.device-card-stack','.guidebook-index','.station-walk-guide','.menu-panel'];
@@ -545,7 +545,7 @@ function renderCheckin() {
       </div>
       <div class="checkin-card-body">${body}</div>
     </article>`;
-  $('.checkin-hero h2').textContent = menuText().entries[4][0];
+  $('#checkinTitle').textContent = [t(checkin.title), t(checkout.title)].join(' · ');
   const shortcuts = [
     ['stay-bags', D.luggage.label, D.navigation.storage],
     ['stay-in', checkin.title, D.essentials[0].value],
@@ -944,11 +944,8 @@ function renderRestaurantCards() {
 
 function renderRestaurants() {
   const p = D.pages.nearby;
-  const hero = $('.restaurants-hero');
-  $('.section-kicker',hero).textContent = 'LOCAL NOTES / FOOD & CAFÉS';
-  $('h2',hero).textContent = pageLabel('restaurants');
-  $('p:last-child',hero).textContent = t(p.summary);
-  hero.style.backgroundImage = "linear-gradient(180deg,rgba(35,26,18,.12),rgba(35,26,18,.86)),url('"+p.hero+"')";
+  $('#diningTitle').textContent = pageLabel('restaurants');
+  $('#diningSummary').textContent = t(p.summary);
   const empty = phrase('검색 결과가 없습니다. 다른 키워드를 입력해 보세요.','No matches. Try another search.','検索結果がありません。別のキーワードをお試しください。','没有搜索结果，请尝试其他关键词。','沒有搜尋結果，請嘗試其他關鍵字。');
   $('#restaurantsContent').innerHTML = `<section class="discovery-list">
     <h2 class="discovery-list-title">${esc(phrase('무엇을 드시겠어요?', 'What are you in the mood for?', '何を食べたいですか？', '想吃点什么？', '想吃點什麼？'))}</h2>
@@ -987,7 +984,7 @@ function renderRestaurants() {
 
 function renderWifi() {
   const wifi = D.pages.wifi;
-  $('.wifi-hero .page-title').textContent = pageLabel('wifi');
+  $('#wifiTitle').textContent = pageLabel('wifi');
   $('#wifiContent').innerHTML = '<article class="wifi-card wifi-network-section">' +
     '<div class="wifi-network-graphic"><div class="wifi-network-card"><span class="mi">router</span><div><span>' +
     esc(t(wifi.networkLabel)) + '</span><strong>' + esc(wifi.network) + '</strong></div><button class="mini-btn" data-copy="' +
@@ -1044,7 +1041,7 @@ function renderFacilityPanel(items = facilityItems()) {
 function renderGuides() {
   const items = facilityItems();
   const heading = pageLabel('appliances');
-  $('.screen[data-screen="appliances"] .page-title').textContent = heading;
+  $('#facilitiesTitle').textContent = heading;
   const cards = facilityKeys.map(key => screenLink(key, guideDrawing(key) +
     '<span>' + esc(items[key].title) + '</span>' + menuIcon('chevron_right', 'facility-arrow'), 'device-action'));
   $('#appliancesContent').innerHTML = applianceNoticeMarkup() +
@@ -1308,8 +1305,8 @@ function initMotion() {
 
 function renderGuidebook() {
   const labels = menuText();
-  $('.guidebook-hero h2').textContent = t(D.navigation.tabs)[2];
-  $('.guidebook-hero p:last-child').textContent = t(D.navigation.guideIntro);
+  $('#guidebookTitle').textContent = t(D.navigation.tabs)[2];
+  $('#guidebookSummary').textContent = t(D.navigation.guideIntro);
   const rows = menuEntries.slice(2, menuEntries.findIndex(([name]) => name === 'restaurants')).map(([name, icon], index) => {
     const [title, subtitle] = labels.entries[index + 2];
     return screenLink(name, navIcon(icon) +

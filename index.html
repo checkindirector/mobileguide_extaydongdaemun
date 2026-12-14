@@ -26,7 +26,7 @@
   <link rel="preload" href="/assets/font/oxanium-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/font/material-symbols-outlined.woff2" as="font" type="font/woff2" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/styles.css?v=20261214-stay2">
+  <link rel="stylesheet" href="/assets/styles.css?v=20261214-head1">
   <script type="application/ld+json">
     {"@context":"https://schema.org","@type":"Hostel","name":"익스테이 동대문","alternateName":"Extay Dongdaemun","url":"https://extaydongdaemun-guide.vercel.app/","checkinTime":"15:00","checkoutTime":"11:00","image":"https://extaydongdaemun-guide.vercel.app/assets/images/extay-dongdaemun-og.jpg","address":{"@type":"PostalAddress","streetAddress":"종로 294 선일빌딩 4층","addressLocality":"종로구","addressRegion":"서울특별시","addressCountry":"KR"}}
   </script>
@@ -94,10 +94,15 @@
     <div id="photoSources"></div>
   </details></footer>
 </section>
-<section class="screen" data-screen="checkin"><article class="checkin-hero"><p class="section-kicker">SELF CHECK-IN / OUT</p><h2>체크인·체크아웃·짐보관</h2></article><div class="checkin-stack" id="checkinContent"></div></section>
+<section class="screen" data-screen="checkin" aria-labelledby="checkinTitle">
+  <header class="guide-heading">
+    <p class="heading-label" lang="en">ARRIVAL &amp; DEPARTURE</p>
+    <h2 class="page-title" id="checkinTitle">체크인 · 체크아웃</h2>
+  </header>
+  <div class="checkin-stack" id="checkinContent"></div></section>
 <section class="screen transport-screen" data-screen="transport" aria-labelledby="transportTitle">
   <article class="transport-hero">
-    <p class="section-kicker">GETTING HERE</p>
+    <p class="heading-label" lang="en">GETTING HERE</p>
     <h2 class="page-title" id="transportTitle">숙소 찾아오기</h2>
     <p class="screen-summary"></p>
   </article>
@@ -105,32 +110,62 @@
   <div class="transport-stack" id="transportContent"></div>
 </section>
 <section class="screen transport-screen" data-screen="airport-transfers" aria-labelledby="airportChoiceTitle">
-  <article class="transport-hero">
-    <p class="section-kicker">AIRPORT TRANSFERS</p>
+  <header class="guide-heading">
+    <p class="heading-label" lang="en">AIRPORT TRANSFERS</p>
     <h2 class="page-title" id="airportChoiceTitle">공항 교통편</h2>
-    <p class="screen-summary" id="airportChoiceSummary"></p>
-  </article>
+    <p class="screen-summary" id="airportChoiceSummary">어디로 가시나요?</p>
+  </header>
   <nav class="trip-choices" id="airportChoiceContent"></nav>
 </section>
 <section class="screen transport-screen" data-screen="airport" aria-labelledby="arrivalTitle">
-  <article class="trip-header">
+  <header class="guide-heading">
+    <p class="heading-label" lang="en">FROM THE AIRPORT</p>
     <h2 class="page-title" id="arrivalTitle">공항에서 숙소</h2>
     <p class="screen-summary" id="arrivalSummary"></p>
-  </article>
+  </header>
   <div class="transport-stack trip-options" id="arrivalContent"></div>
 </section>
 <section class="screen transport-screen" data-screen="airport-departure" aria-labelledby="departureTitle">
-  <article class="trip-header">
+  <header class="guide-heading">
+    <p class="heading-label" lang="en">TO THE AIRPORT</p>
     <h2 class="page-title" id="departureTitle">숙소에서 공항</h2>
     <p class="screen-summary" id="departureSummary"></p>
-  </article>
+  </header>
   <div class="transport-stack trip-options" id="departureContent"></div>
 </section>
-<section class="screen restaurants-screen" data-screen="restaurants"><article class="restaurants-hero"><p class="section-kicker">NEIGHBORHOOD</p><h2>주변 추천</h2><p>동대문과 광장시장 사이, 걸어서 만나는 서울의 오래된 맛과 풍경입니다.</p></article><nav class="local-tabs"></nav><div class="restaurants-content" id="restaurantsContent"></div></section>
-<section class="screen restaurants-screen tours-screen" data-screen="tours"><article class="restaurants-hero tours-hero"><p class="section-kicker">NEARBY TOURS</p><h2>추천 근교 투어</h2><p class="tour-hero-summary">숙소에서 시작해 서울의 성곽, 시장, 궁궐과 디자인 명소를 만나는 21개의 로컬 코스입니다.</p></article><nav class="local-tabs"></nav><div class="restaurants-content" id="toursContent"></div></section><section class="screen guidebook-screen" data-screen="guidebook"><article class="guidebook-hero"><p class="section-kicker">STAY GUIDEBOOK</p><h2>게스트 가이드북</h2><p>체크인부터 체크아웃까지 필요한 안내를 한 번에 확인하세요.</p></article><div class="guidebook-viewer" id="guidebookContent"></div></section>
+<section class="screen restaurants-screen" data-screen="restaurants" aria-labelledby="diningTitle">
+  <header class="guide-heading">
+    <p class="heading-label" lang="en">LOCAL NOTES / FOOD &amp; CAFÉS</p>
+    <h2 class="page-title" id="diningTitle">맛집 · 카페</h2>
+    <p class="screen-summary" id="diningSummary"></p>
+  </header>
+  <nav class="local-tabs"></nav><div class="restaurants-content" id="restaurantsContent"></div></section>
+<section class="screen restaurants-screen tours-screen" data-screen="tours" aria-labelledby="tourTitle">
+  <header class="guide-heading">
+    <p class="heading-label" lang="en">LOCAL NOTES / SEOUL</p>
+    <h2 class="page-title" id="tourTitle">관광지 · 추천 코스</h2>
+    <p class="screen-summary" id="tourSummary"></p>
+  </header>
+  <nav class="local-tabs"></nav><div class="restaurants-content" id="toursContent"></div></section>
+<section class="screen guidebook-screen" data-screen="guidebook" aria-labelledby="guidebookTitle">
+  <header class="guide-heading">
+    <p class="heading-label" lang="en">STAY GUIDE</p>
+    <h2 class="page-title" id="guidebookTitle">투숙 가이드</h2>
+    <p class="screen-summary" id="guidebookSummary"></p>
+  </header>
+  <div class="guidebook-viewer" id="guidebookContent"></div></section>
 <section class="screen gallery-screen" data-screen="gallery"><div class="gallery-head"><p class="section-kicker">SPACE GALLERY</p><h2>객실 둘러보기</h2></div><section class="hotel-section stay-story" id="stayStory"><div class="stay-story-head"><p class="stay-story-kicker" id="stayStoryKicker">STAY STORY</p><span class="stay-story-index">EXTAY DONGDAEMUN · SEOUL</span></div><h2 class="stay-story-title" id="stayStoryTitle"></h2><div class="stay-story-layout"><p class="stay-story-body" id="stayStoryBody"></p><div class="stay-story-facts" id="stayStoryFacts"></div></div></section><section id="roomDirectory" tabindex="-1"></section><div class="gallery-magazine" id="galleryMagazine" aria-live="polite"></div></section>
-<section class="screen wifi-screen" data-screen="wifi"><article class="wifi-hero"><p class="section-kicker">IN-HOUSE WI-FI</p><h2 class="page-title">와이파이</h2></article><div class="wifi-stack" id="wifiContent"></div></section>
-<section class="screen guide-detail-screen" data-screen="appliances"><article class="guide-detail-hero appliances-hero"><p class="section-kicker">ROOMS &amp; FACILITIES</p><h2 class="page-title">객실 · 시설 안내</h2></article>
+<section class="screen wifi-screen" data-screen="wifi" aria-labelledby="wifiTitle">
+  <header class="guide-heading">
+    <p class="heading-label" lang="en">IN-HOUSE WI-FI</p>
+    <h2 class="page-title" id="wifiTitle">와이파이</h2>
+  </header>
+  <div class="wifi-stack" id="wifiContent"></div></section>
+<section class="screen guide-detail-screen" data-screen="appliances" aria-labelledby="facilitiesTitle">
+  <header class="guide-heading">
+    <p class="heading-label" lang="en">ROOMS &amp; FACILITIES</p>
+    <h2 class="page-title" id="facilitiesTitle">객실 · 시설 안내</h2>
+  </header>
   <div id="facilityIndex">
     <div class="device-card-stack" id="appliancesContent"></div>
     <article id="rulesContent" class="house-rules" aria-labelledby="rulesTitle" tabindex="-1"></article>
@@ -166,7 +201,7 @@
 <script src="/assets/site-data.js?v=20261214-type1"></script>
 <script src="/assets/tour-data.js"></script>
 <script src="/assets/area-data.js?v=20261214-local2"></script>
-<script src="/assets/tour-app.js?v=20261214-local2"></script>
-<script src="/assets/app.js?v=20261214-stay2"></script>
+<script src="/assets/tour-app.js?v=20261214-head1"></script>
+<script src="/assets/app.js?v=20261214-head1"></script>
 </body>
 </html>
