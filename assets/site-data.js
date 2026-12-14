@@ -17,14 +17,13 @@
   const wifiHelp = L('비밀번호는 숙소 안내 또는 예약 플랫폼 메시지로 확인해 주세요.', 'Check the on-site instructions or message us through your booking platform for the password.', 'パスワードは館内案内で確認するか、ご予約先のメッセージからお問い合わせください。', '密码请查看店内说明，或通过预订平台联系住宿。', '密碼請查看館內說明，或透過訂房平台聯繫住宿。');
   const editorial = {
     title: L('흥인지문 곁에서 머무는 하루', 'A stay by Heunginjimun Gate', '興仁之門のそばに泊まる', '在兴仁之门旁住一晚', '在興仁之門旁住一晚'),
-    headline: L('흥인지문 곁에서\n머무는 하루', 'A stay by\nHeunginjimun\nGate', '興仁之門の\nそばに泊まる', '在兴仁之门旁\n住一晚', '在興仁之門旁\n住一晚'),
-    intro: L('동대문역 6번 출구를 나서면 바로 앞이 익스테이 동대문입니다. 흥인지문을 지나 동대문시장 골목을 걸어 보세요.', 'Extay Dongdaemun is just outside Exit 6 of Dongdaemun Station. Walk past Heunginjimun Gate and explore the lanes of Dongdaemun Market.', '東大門駅6番出口の目の前にあるエクステイ東大門。興仁之門を眺めながら、東大門市場の路地を散策してみてください。', '走出东大门站6号出口，就能看到 Extay 东大门。漫步兴仁之门旁，逛逛东大门市场的小巷。', '走出東大門站6號出口，就能看到 Extay 東大門。漫步興仁之門旁，逛逛東大門市場的小巷。'),
-    room: L('객실마다 전용 욕실이 있고, 이층 침대는 위아래 모두 더블 사이즈입니다.', 'Each room has a private bathroom and a bunk bed with a double mattress on each level.', '全室に専用バスルームがあり、二段ベッドは上下段ともにダブルサイズです。', '每间客房均配有独立浴室，双层床的上下铺都是双人尺寸。', '每間客房均有獨立衛浴，雙層床的上下舖皆為雙人尺寸。'),
-    facts: [
-      ['EXIT 6', L('동대문역', 'Dongdaemun Station', '東大門駅', '东大门站', '東大門站')],
-      ['4F', L('선일빌딩', 'Sunil Building', 'ソニルビル', 'Sunil 大厦', 'Sunil 大樓')],
-      ['11', L('객실', 'Rooms', '客室', '间客房', '間客房')],
-    ],
+    intro: L(
+      '동대문역 6번 출구 앞, 선일빌딩 4층에 열한 개의 객실이 있습니다. 저녁에는 숙소를 나서서 불을 밝힌 흥인지문까지 걸어 보세요.',
+      'Our eleven rooms are on the fourth floor of Sunil Building, just outside Exit 6 of Dongdaemun Station. Take an evening stroll to see Heunginjimun Gate lit up.',
+      '東大門駅6番出口の目の前、ソニルビル4階に全11室。夜はライトアップされた興仁之門まで歩いてみませんか。',
+      '东大门站6号出口正对面的 Sunil 大厦4楼有11间客房。入夜后，步行到兴仁之门欣赏灯光下的城门。',
+      '東大門站6號出口正對面的 Sunil 大樓4樓有11間客房。入夜後，步行到興仁之門欣賞燈光下的城門。'
+    ),
   };
   const room = L('객실 전경', 'Room interior', '客室全景', '客房全景', '客房全景');
   const bed = L('더블 벙커 침대', 'Double bunk bed', 'ダブルの二段ベッド', '双人双层床', '雙人上下舖');

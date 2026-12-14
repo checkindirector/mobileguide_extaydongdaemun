@@ -69,7 +69,7 @@ retireLegacySiteCache();
 let revealObserver=null,motionMutationObserver=null,pageTransitionTimer=0,parallaxTick=false,heroAutoTimer=0,heroSlideIndex=0,heroAutoComplete=false,heroSwipeStartX=null;
 const heroAutoDelay=2400;
 const heroSlideCount = $$('.hero-slide-bar').length;
-const motionSelector='.hotel-section,.stay-story,.previous-gallery-preview,.concierge-hub,.quick-tile,.getting-card,.airport-access-card,.nearby-card,.stay-info-link,.checkin-hero,.checkin-text-section,.checkin-accordion,.checkin-guide-card,.transport-hero,.transport-card,.station-walk-step,.wifi-hero,.wifi-card,.guidebook-hero,.gallery-head,.gallery-magazine-card,.restaurants-hero,.tours-hero,.restaurants-controls,.restaurant-host-pick,.restaurant-summary,.restaurant-card,.tour-card,.guide-detail-hero,.device,.contact-card';
+const motionSelector='.hotel-section,.stay-story,.previous-gallery-preview,.concierge-hub,.quick-tile,.getting-card,.nearby-card,.stay-info-link,.checkin-hero,.checkin-text-section,.checkin-accordion,.checkin-guide-card,.transport-hero,.transport-card,.station-walk-step,.wifi-hero,.wifi-card,.guidebook-hero,.gallery-head,.gallery-magazine-card,.restaurants-hero,.tours-hero,.restaurants-controls,.restaurant-host-pick,.restaurant-summary,.restaurant-card,.tour-card,.guide-detail-hero,.device,.contact-card';
 const mediaSelector='.previous-gallery-mosaic button,.station-walk-step .image-zoom,.figure .image-zoom,.device-guide-visual,.gallery-magazine-card';
 const carouselSelector='.device-guide-carousel';
 const staggerGroups=['.quick-access-grid','.previous-gallery-mosaic','.nearby-list','.checkin-stack','.transport-stack','.wifi-stack','.restaurants-list','.device-card-stack','.guidebook-index','.station-walk-guide','.menu-panel'];
@@ -291,8 +291,7 @@ function renderAirportChoice() {
   const nav = $('#airportChoiceContent');
   nav.setAttribute('aria-label', pageLabel('airport-transfers'));
   nav.innerHTML = choices;
-  $('.airport-access-copy strong').textContent = pageLabel('airport-transfers');
-  $('.getting-section .airport-access-card').href = guideUrl('airport-transfers');
+
 }
 
 const c=()=>copy[lang]||copy.ko;
@@ -323,13 +322,8 @@ function renderPhotoSources() {
 }
 
 function renderEditorial() {
-  const editorial = D.editorial;
-  $('#homeEditorialTitle').textContent = t(editorial.headline);
-  $('#homeEditorialIntro').textContent = t(editorial.intro);
-  $('#homeEditorialRoom').textContent = t(editorial.room);
-  $('#homeEditorialFacts').innerHTML = editorial.facts.map(([figure, label]) =>
-    '<div class="home-editorial-fact"><strong>' + esc(figure) + '</strong><span>' + esc(t(label)) + '</span></div>'
-  ).join('');
+  $('#homeEditorialTitle').textContent = t(D.editorial.title);
+  $('#homeEditorialIntro').textContent = t(D.editorial.intro);
 }
 
 function renderHome(){renderEditorial();const x=c();const heroEyebrow=$('.landing-hero .eyebrow');if(heroEyebrow)heroEyebrow.textContent=t(D.heroSubtitle);const gallerySub=$('.previous-gallery-subtitle');if(gallerySub)gallerySub.textContent=pageLabel('gallery');const galleryHeadline=$('.gallery-head h2');if(galleryHeadline)galleryHeadline.textContent=pageLabel('gallery');$('#aiTitle').textContent=x.ask;$('#conciergeAskInput').placeholder=x.placeholder;
@@ -347,7 +341,7 @@ function renderHome(){renderEditorial();const x=c();const heroEyebrow=$('.landin
     $('b', tile).textContent = index === 3 ? pageLabel('wifi') : x.quick[index];
     $('small', tile).textContent = hints[index];
   });
-  const gh=$('.home-gallery-head h2');if(gh)gh.textContent=pageLabel('gallery');const ga=$('.home-gallery-all');if(ga)ga.textContent=x.all;const homeGallery=D.homeGallery||D.gallery;$$('.previous-gallery-mosaic img').forEach((e,i)=>{if(homeGallery[i]){e.src=homeGallery[i][0];e.alt=t(homeGallery[i][1])}});$('.getting-title').textContent=x.location;$$('.getting-actions a span:last-child').forEach((e,i)=>e.textContent=[x.naverMap,x.googleMap][i]);$('.nearby-title').textContent=pageLabel('restaurants');$('.nearby-all span:first-child').textContent=phrase('맛집 · 카페 전체 보기','All food & cafés','グルメ・カフェをすべて見る','查看所有美食与咖啡馆','查看所有美食與咖啡館');$('#homeAddress').textContent=t(D.address);$('#homeStation').textContent=t(D.station);
+  const gh=$('.home-gallery-head h2');if(gh)gh.textContent=pageLabel('gallery');const ga=$('.home-gallery-all');if(ga)ga.textContent=x.all;const homeGallery=D.homeGallery||D.gallery;$$('.previous-gallery-mosaic img').forEach((e,i)=>{if(homeGallery[i]){e.src=homeGallery[i][0];e.alt=t(homeGallery[i][1])}});$('.getting-section .getting-title').textContent=x.location;$$('.getting-actions a span:last-child').forEach((e,i)=>e.textContent=[x.naverMap,x.googleMap][i]);$('.nearby-title').textContent=pageLabel('restaurants');$('.nearby-all span:first-child').textContent=phrase('맛집 · 카페 전체 보기','All food & cafés','グルメ・カフェをすべて見る','查看所有美食与咖啡馆','查看所有美食與咖啡館');$('#homeAddress').textContent=t(D.address);$('#homeStation').textContent=t(D.station);
   const picks = D.pages.nearby.homePicks.map(id => D.pages.nearby.places.find(place => place.id === id));
 $('#homeNearby').innerHTML = picks.map(place =>
   '<button class="nearby-card" type="button" data-go="restaurants" data-place="' + esc(place.id) + '"><span class="nearby-card-media">' +
@@ -482,7 +476,6 @@ function renderHouseRules() {
     </div>`;
 }
 
-function parkingGuideMarkup(){const p=D.parking;if(!p)return '';const places=(p.places||[]).map(place=>'<div class="parking-place-row"><span class="parking-place-icon"><span class="mi">local_parking</span></span><div><strong>'+esc(t(place.name))+'</strong><small>'+esc(t(place.address))+'</small><p>'+esc(t(place.note))+'</p></div></div>').join('');return '<details class="checkin-accordion checkin-compact-accordion checkin-parking-card"><summary class="airport-summary"><span class="airport-icon"><span class="mi">local_parking</span></span><span class="airport-copy"><small>'+esc(p.kicker)+'</small><b>'+esc(t(p.title))+'</b></span><span class="mi airport-chevron">expand_more</span></summary><div class="airport-card-body"><p class="parking-guide-intro"><strong>'+esc(t(p.onSite))+'</strong>'+esc(t(p.intro))+'</p><div class="parking-place-list">'+places+'</div></div></details>'}
 function renderBookingLinks() {
   const labels = bookingCopy[lang];
   const platforms = t(D.ota.hint);
@@ -520,6 +513,13 @@ function kioskHelp() {
 }
 
 function applianceNoticeMarkup(){const n=D.applianceNotice;if(!n)return '';return '<article class="checkin-guide-card appliance-notice-card"><div class="checkin-card-header"><span class="checkin-card-icon"><span class="mi">tv</span></span><span class="airport-copy"><small>TV · OTT</small><b>'+esc(t(n.title))+'</b></span></div><div class="checkin-card-body"><p>'+esc(t(n.body))+'</p></div></article>'}
+function setStayTab(id) {
+  $$('.stay-jumps button').forEach(button => {
+    if (button.getAttribute('aria-controls') === id) button.setAttribute('aria-current','location');
+    else button.removeAttribute('aria-current');
+  });
+}
+
 function renderCheckin() {
   const {checkin, checkout} = D.pages;
   const self = checkin.sections.find(section => section.steps);
@@ -549,13 +549,14 @@ function renderCheckin() {
     kioskHelp() +
     card('stay-bags', D.luggage.label, 'luggage', 'LUGGAGE STORAGE', '<p>' + esc(t(D.luggage.value)) + '</p>') +
     card('stay-out', checkout.title, 'logout', 'DEPARTURE', '<p class="page-sub">' + esc(t(checkout.summary)) +
-      '</p>' + checkout.sections.map(s => '<h4>' + esc(t(s.title)) + '</h4>' + steps(s.steps)).join('')) +
-    parkingGuideMarkup();
+      '</p>' + checkout.sections.map(s => '<h4>' + esc(t(s.title)) + '</h4>' + steps(s.steps)).join(''));
+  setStayTab('stay-in');
   $$('.stay-jumps button', root).forEach(button => {
     button.onclick = () => {
+      setStayTab(button.getAttribute('aria-controls'));
       const target = document.getElementById(button.getAttribute('aria-controls'));
       target.focus({preventScroll: true});
-      target.scrollIntoView({behavior: reduceMotion ? 'instant' : 'smooth', block: 'start'});
+      target.scrollIntoView({behavior: 'instant', block: 'start'});
     };
   });
 }
@@ -860,6 +861,26 @@ function renderAirportRoutes(root, departing) {
   root.onchange = () => positionLauncher();
 }
 
+// A simple set of line drawings keeps the local filters recognisable at a glance.
+const foodMarks = {
+  all: '<path d="M5 29h38M9 29a15 15 0 0 1 30 0M24 14v-3m-3 0h6M7 33h34l-4 4H11zM14 25q2-5 6-6"/>',
+  host: '<path d="M24 6l5.5 11.4L42 19l-9 8.8 2.2 12.5L24 34.4l-11.2 5.9L15 28l-9-9 12.5-1.6zM10 7l3 4m25-4-3 4"/>',
+  korean: '<path d="M5 23h38c-1 9-8 14-19 14S6 32 5 23zm5 5h28M17 37v3h14v-3M12 20c-2-4 4-4 1-8m6 8c-2-4 4-4 1-8m7 9L41 6m-9 15L44 9"/>',
+  market: '<path d="M8 19v21h32V19M4 15l5-8h30l5 8v2a5 5 0 0 1-10 0 5 5 0 0 1-10 0 5 5 0 0 1-10 0 5 5 0 0 1-10 0zm1 0h38M14 15l2-8m8 0v8m8-8 2 8M8 31h32M14 31v-5h7v5m6 0v-5h7v5"/>',
+  global: '<circle cx="24" cy="24" r="13"/><circle cx="24" cy="24" r="9"/><path d="M4 8v9q3 5 6 0V8M7 8v32m35 0V8q-5 4-4 15l4 2"/>',
+  cafe: '<path d="M8 17h26v6c0 9-5 13-13 13S8 32 8 23zm26 3h3c8 0 7 11-5 10M5 38h34m-27 3h20M16 12c-3-4 4-4 0-8m9 8c-3-4 4-4 0-8"/>'
+};
+function isDiningCategory(place, key) {
+  return key === 'all' || (key === 'host' ? place.host : place.categories.includes(key));
+}
+function diningTab(cat) {
+  const count = D.pages.nearby.places.filter(place => isDiningCategory(place, cat.id)).length;
+  return `<button type="button" data-restaurant-category="${cat.id}">
+    <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${foodMarks[cat.id]}</svg>
+    <span>${esc(t(cat.label))}</span><small>${count}</small>
+  </button>`;
+}
+
 function restaurantDetails(place) {
   const nearby = D.pages.nearby;
   const info = nearby.info[place.id];
@@ -870,7 +891,7 @@ function restaurantDetails(place) {
   const source = phrase('상세 정보','More information','詳しく見る','详细信息','詳細資訊');
   const directions = phrase('길찾기','Directions','行き方','路线','路線');
   const zoom = phrase('사진 확대','Enlarge photo','写真を拡大','放大照片','放大照片');
-  const map = directionsUrl(D.address.ko, place.query || info.address, 'walking');
+  const map = directionsUrl(D.address.ko, info.address, 'walking');
   const link = (href,label) => `<a href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(label)}<span aria-hidden="true">↗</span></a>`;
   const number = String(nearby.places.indexOf(place)+1).padStart(2,'0');
   return `<article class="discovery-item" data-place-id="${esc(place.id)}" tabindex="-1">
@@ -887,7 +908,7 @@ function restaurantDetails(place) {
       <summary>${esc(t(nearby.details))}</summary>
       <dl class="place-facts">
         <div><dt>${esc(address)}</dt><dd lang="ko">${esc(info.address)}</dd></div>
-        <div><dt>${esc(hours)}</dt><dd>${esc(t(info.hours))}<small>${esc(t(nearby.hoursNote))}</small></dd></div>
+        <div><dt>${esc(hours)}</dt><dd>${info.hours ? esc(t(info.hours)) : ''}<small>${esc(t(nearby.hoursNote))}</small></dd></div>
       </dl>
       ${link(place.google,c().googleMap)}${link(info.source,source)}
     </details>
@@ -898,7 +919,7 @@ function renderRestaurantCards() {
   const p = D.pages.nearby;
   const q = restaurantQuery.trim().toLocaleLowerCase(lang);
   const places = p.places.filter(s => {
-    const category = restaurantCategory === 'all' || (restaurantCategory === 'host' ? s.host : s.categories.includes(restaurantCategory));
+    const category = isDiningCategory(s, restaurantCategory);
     const hay = [...Object.values(s.name), t(s.category), t(s.text), t(s.walk), p.info[s.id].address, ...t(s.tags)].join(' ').toLocaleLowerCase(lang);
     return category && (!q || hay.includes(q));
   });
@@ -916,10 +937,10 @@ function renderRestaurants() {
   hero.style.backgroundImage = "linear-gradient(180deg,rgba(35,26,18,.12),rgba(35,26,18,.86)),url('"+p.hero+"')";
   const empty = phrase('검색 결과가 없습니다. 다른 키워드를 입력해 보세요.','No matches. Try another search.','検索結果がありません。別のキーワードをお試しください。','没有搜索结果，请尝试其他关键词。','沒有搜尋結果，請嘗試其他關鍵字。');
   $('#restaurantsContent').innerHTML = `<section class="discovery-list">
-    <h2 class="discovery-list-title">${esc(t(p.title))}</h2>
+    <h2 class="discovery-list-title">${esc(phrase('무엇을 드시겠어요?', 'What are you in the mood for?', '何を食べたいですか？', '想吃点什么？', '想吃點什麼？'))}</h2>
     <label class="search-field">${menuIcon('search','')}<input id="restaurantSearch" type="search" value="${esc(restaurantQuery)}" placeholder="${esc(t(p.searchPlaceholder))}"></label>
     <div class="filter-tabs" role="group" aria-label="${esc(pageLabel('restaurants'))}">
-      ${p.categories.map(cat=>`<button type="button" data-restaurant-category="${cat.id}">${esc(t(cat.label))}</button>`).join('')}
+      ${p.categories.map(diningTab).join('')}
     </div>
     <p class="result-count" id="restaurantCount" role="status"></p>
     <div id="restaurantCards"></div>
@@ -938,12 +959,13 @@ function renderRestaurants() {
   }
   filters.forEach(button => {
     button.onclick = () => {
+      if (restaurantCategory !== button.dataset.restaurantCategory) search.value = restaurantQuery = '';
       filterBy(button.dataset.restaurantCategory);
     };
   });
   search.oninput = () => {
     restaurantQuery = search.value;
-    renderRestaurantCards();
+    filterBy('all');
   };
   search.setAttribute('aria-label', t(p.searchPlaceholder));
   filterBy(restaurantCategory);
@@ -1052,7 +1074,6 @@ function renderGallery() {
   const magazine = $('#galleryMagazine');
   const roomLabel = phrase('객실 타입별 사진','Rooms','客室タイプ別','房型','房型');
   const sharedLabel = phrase('공용 공간','Shared spaces','共用スペース','公共空间','公共空間');
-  const count = n => phrase('사진 '+n+'장', n+' photos', '写真'+n+'枚', n+'张照片', n+'張照片');
   $('.gallery-head h2').textContent = galleryRoom ? albumName(galleryRoom) : pageLabel('gallery');
   $('#stayStory').hidden = !!galleryRoom;
   magazine.hidden = !galleryRoom;
@@ -1063,10 +1084,10 @@ function renderGallery() {
       url.searchParams.set('room', album.id);
       return `<a class="room-choice" data-go="gallery" data-room="${album.id}" href="${esc(url.href)}">
         <img src="${esc(album.items[0][0])}" alt="" loading="lazy">
-        <span><strong>${esc(albumName(album))}</strong><small>${esc(count(album.items.length))}</small></span>
+        <span><strong>${esc(albumName(album))}</strong></span>
         ${menuIcon('chevron_right','')}</a>`;
     };
-    directory.innerHTML = `<h3>${esc(roomLabel)}</h3>${rooms.map(choice).join('')}
+    directory.innerHTML = `<h3>${esc(roomLabel)}</h3><div class="room-grid">${rooms.map(choice).join('')}</div>
       <h3 class="space-title" id="sharedSpaces">${esc(sharedLabel)}</h3>${sharedSpaces.map(choice).join('')}`;
     magazine.replaceChildren();
     return;
@@ -1179,7 +1200,7 @@ function positionLauncher() {
     // Clear map actions and other controls that share the bottom right corner.
     const left = launcher.getBoundingClientRect().left;
     const bottom = $('.bottom').getBoundingClientRect().top - 12;
-    const actions = $$('.screen.active :is(.restaurant-actions,.place-map-links,.place-details summary,.filter-tabs button,.leg-links,.trip-close,.driver-destination button,.trip-choice,.arrival-steps .image-zoom,.room-photo span,.room-choice,.device-action > span:not(.mi),.rules-body,.facility-controls a,.facility-sheet li,.home-editorial-fact,.getting-actions,.transport-actions,.ota-link-list,.place-details a)');
+    const actions = $$('.screen.active :is(.restaurant-actions,.place-map-links,.place-details summary,.filter-tabs button,.leg-links,.trip-close,.driver-destination button,.trip-choice,.arrival-steps .image-zoom,.room-photo span,.room-choice,.device-action > span:not(.mi),.rules-body,.facility-controls a,.facility-sheet li,.getting-actions,.transport-actions,.ota-link-list,.place-details a)');
     const rects = actions.map(el => el.getBoundingClientRect())
       .filter(rect => rect.right > left && rect.top < bottom && rect.bottom > bottom - 180)
       .sort((a, b) => b.bottom - a.bottom);
@@ -1313,6 +1334,7 @@ function show(name, push = true, placeId = '', sectionId = '', roomId = '') {
     galleryRoom = albums.find(album => album.id === id) || null;
     renderGallery();
   }
+  if (name === 'checkin') setStayTab(['stay-out','stay-bags'].includes(sectionId) ? sectionId : 'stay-in');
   restoreVisit(name, visit);
   if (push && (name === 'airport' || name === 'airport-departure')) {
     $$('details.trip-method[open]', screens.get(name)).forEach(card => card.open = false);
@@ -1322,8 +1344,8 @@ function show(name, push = true, placeId = '', sectionId = '', roomId = '') {
     restaurantQuery = '';
     renderRestaurants();
   }
-  if (placeId && name === 'tours') {
-    tours.restore({selectedCourse: 0, category: 'all', query: ''});
+  if (push && name === 'tours') {
+    tours.restore({selectedCourse: null, category: 'all', query: ''});
   }
   // Avoid measuring the much taller home screen when opening a rules bookmark.
   if (!rulesBookmark) markScreenExiting(previous, name);
@@ -1342,7 +1364,7 @@ function show(name, push = true, placeId = '', sectionId = '', roomId = '') {
   const card = section || (placeId && $$('[data-place-id]', screens.get(name)).find(item => item.dataset.placeId === placeId));
   if (card) {
     if (!$('#chatGreeting').hidden) dismissChatGreeting();
-    const details = section ? $('.contact-guide, .checkin-parking-card', section) : $('details', card);
+    const details = section ? $('.contact-guide', section) : $('details', card);
     if (details) details.open = true;
     card.classList.add('is-visible');
     // Scroll the window only. The exiting page temporarily overflows the app wrapper.

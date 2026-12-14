@@ -219,12 +219,6 @@ body:not(.is-home):not(.is-gallery):not(.is-checkin):not(.is-wifi):not(.is-trans
 .getting-actions a{min-height:44px;border:1px solid rgba(205,187,159,.72);border-radius:11px;background:transparent;color:#f5ead8;display:flex;align-items:center;justify-content:center;gap:6px;padding:0 9px;font-size:11px;font-weight:800;text-align:center}
 .getting-actions a:first-child{background:#f5ead8;color:#26382f;border-color:#f5ead8}
 .getting-actions .mi{font-size:17px}
-.airport-access-card{position:relative;width:100%;min-height:180px;margin-top:14px;border:0;border-radius:14px;overflow:hidden;background:linear-gradient(90deg,rgba(24,34,29,.78),rgba(24,34,29,.25)),url('/assets/images/menu-heroes/transportation-hero.jpg') center/cover no-repeat;color:#fff8eb;display:flex;align-items:flex-end;justify-content:space-between;gap:18px;padding:24px 20px;text-align:left;cursor:pointer}
-.airport-access-copy{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start}
-.airport-access-copy small,.nearby-kicker{font-size:10px;font-weight:900;line-height:1.2;letter-spacing:.12em!important}
-.airport-access-copy small{color:#e2d1b8}
-.airport-access-copy strong{margin-top:8px;color:#fff;font-size:24px;line-height:1.2;font-weight:800;word-break:keep-all}
-.airport-access-card>.mi{position:relative;z-index:1;flex:none;font-size:22px}
 .nearby-preview{margin-top:36px}
 .nearby-kicker{margin:0 0 9px;color:#7b6b5c}
 .nearby-title{margin:0 0 16px;color:#141414;font-size:26px;line-height:1.2;font-weight:800}
@@ -948,7 +942,6 @@ body .numeric-font{font-family:var(--font-main)!important;font-variant-numeric:t
 html,body,.app,[data-screen="home"]{background:var(--background)}
 .concierge-hub{background:var(--signature);border-color:rgba(48,48,46,.34);box-shadow:0 18px 42px rgba(48,48,46,.2)}.getting-card{background:var(--signature);border-color:color-mix(in srgb,var(--signature) 72%,var(--background));box-shadow:0 18px 42px color-mix(in srgb,var(--signature) 28%,transparent)}
 .concierge-kicker{color:#f7e8df}.concierge-ask{border-color:rgba(48,48,46,.32);background:var(--background)}.concierge-ask input{color:var(--secondary)}.concierge-ask button{background:var(--signature);color:#fff}.getting-actions a:first-child{background:var(--background);color:var(--secondary);border-color:var(--background)}
-.airport-access-card{background:linear-gradient(90deg,rgba(48,48,46,.9),rgba(48,48,46,.32)),url('/assets/images/menu-heroes/transportation-hero.jpg') center/cover no-repeat}
 .stay-contact-row{border-color:rgba(178,140,90,.35)}.stay-contact-row>.mi,.home-gallery-all,.home-gallery-count{color:var(--signature)}
 .hotel-footer{background:var(--secondary);color:var(--background)}.hotel-footer strong{color:var(--background)}
 .another-concierge-character{width:72px;height:72px;object-fit:contain;object-position:center bottom;justify-self:end;filter:drop-shadow(0 10px 20px rgba(25,15,11,.28))}
@@ -1425,7 +1418,6 @@ body{font-size:17px;font-weight:600;line-height:1.55}
 .getting-card h3{font-size:24px}
 .getting-address,.getting-transit{font-size:14px}
 .getting-actions a{font-size:13px}
-.airport-access-copy strong{font-size:19px}
 .nearby-card-label{font-size:11px}
 .nearby-card strong{font-size:17px}
 .nearby-card p{font-size:13px}
@@ -1582,58 +1574,13 @@ body:not(.motion-ready) .concierge-widget,body:has(.menu-panel.open,.chat-panel.
 .wifi-network-card .wifi-access-label { grid-column: 2 / -1; }
 .concierge-launcher img { object-fit: contain; }
 
-/* Welcome and location details sit on a single sheet above the room gallery. */
-.home-editorial {
-  margin-top: 36px;
-  padding: 40px var(--home-gutter) 34px;
-  color: var(--signature);
-  background: #F8F5EF;
-}
-.home-editorial-heading {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 37%;
-  align-items: end;
-  margin-bottom: 20px;
-}
-.home-editorial-kicker {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin: 0 0 16px;
-  font: 650 12px/1.15 'Oxanium', sans-serif;
-  letter-spacing: .14em;
-}
-.home-editorial-kicker::before { content: ''; width: 25px; height: 1px; background: var(--accent); }
-.home-editorial h2 {
-  margin: 0;
-  font: 800 clamp(25px, 7.8vw, 36px)/1.24 var(--font-ko);
-  letter-spacing: -.045em;
-  white-space: pre-line;
-  word-break: keep-all;
-}
-.home-editorial:lang(en) h2 { font: 600 clamp(23px, 7vw, 34px)/1.06 'Oxanium', sans-serif; }
-.home-editorial-gate { display: block; width: 100%; color: #795a46; }
-.home-editorial-copy {
-  margin: 0;
-  color: #514842;
-  font: 500 clamp(15px, 4.1vw, 17px)/1.78 var(--font-ko);
-  word-break: keep-all;
-  text-wrap: pretty;
-}
-.home-editorial-copy:lang(ja), .home-editorial-copy:lang(zh) { word-break: normal; }
-.home-editorial-copy + .home-editorial-copy { margin-top: 8px; }
-.home-editorial-facts {
-  display: grid;
-  grid-template-columns: repeat(3,minmax(0,1fr));
-  margin-top: 26px;
-  padding: 18px 0;
-  border-block: 1px solid var(--line);
-}
-.home-editorial-fact { display: grid; align-content: start; gap: 5px; text-align: center; }
-.home-editorial-fact + .home-editorial-fact { border-left: 1px solid var(--line); }
-.home-editorial-fact strong { font: 600 clamp(21px, 6vw, 28px)/1.12 'Oxanium', sans-serif; letter-spacing: -.035em; }
-.home-editorial-fact span { font: 600 13px/1.4 var(--font-ko); color: var(--secondary); text-wrap: balance; }
-.home-editorial-fact:lang(en) span { padding-inline: 3px; font-size: 12px; }
+/* Share the home section heading, gutters and walnut card treatment. */
+.home-editorial .getting-title { word-break:keep-all; text-wrap:balance; letter-spacing:-.04em; }
+.story-view { margin:0; border-radius:14px; overflow:hidden; color:#fff8eb; background:var(--signature); }
+.story-view img { display:block; width:100%; height:auto; aspect-ratio:2.08; object-fit:cover; object-position:50% 63%; }
+.story-view p { margin:0; padding:17px 20px 19px; font-size:15px; font-weight:550; line-height:1.7; word-break:keep-all; text-wrap:pretty; }
+.story-view p:lang(zh), .story-view p:lang(ja) { word-break:normal; }
+.getting-section { padding-bottom:36px; }
 .hero-panel .eyebrow { text-wrap: balance; }
 .station-walk-step > .figure { margin: 0; }
 
@@ -2171,11 +2118,22 @@ body.is-home:not(.hero-scrolled) .concierge-widget {
 #roomDirectory .space-title { margin-top:32px; }
 #roomDirectory .room-choice { text-wrap:pretty; word-break:keep-all; overflow-wrap:anywhere; }
 #roomDirectory .room-choice span { min-width:0; }
-.room-choice { display: grid; grid-template-columns: 36% minmax(0,1fr) 18px; gap: 14px; align-items: center; padding-block: 14px; border-bottom: 1px solid var(--line); text-decoration: none; color: inherit; }
+.room-choice { display: grid; grid-template-columns: 36% minmax(0,1fr) 23px; gap: 14px; align-items: center; padding-block: 14px; border-bottom: 1px solid var(--line); text-decoration: none; color: inherit; }
 .room-choice img { width: 100%; aspect-ratio: 1.32; object-fit: cover; border-radius: 6px; }
 .room-choice .mi { color: var(--signature); font-size: 20px; }
 .room-choice strong { font-size: 18px; line-height: 1.25; display: block; margin-bottom: 5px; }
-.room-choice small { display: block; font-size: 14px; line-height: 1.5; color: var(--secondary); }
+#roomDirectory .room-grid {
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px 10px; margin-top:14px;
+}
+.room-grid .room-choice {
+  display:grid; grid-template-columns:minmax(0,1fr) 23px; grid-template-rows:auto 1fr; align-items:center;
+  border:none; border-radius:10px; overflow:hidden; margin:0; padding:0; gap:0; background:var(--card); color:var(--signature);
+}
+.room-grid .room-choice img { grid-column:1/-1; border-radius:0; aspect-ratio:1.38; }
+.room-grid .room-choice strong { padding:12px 0 12px 11px; margin:0; font-size:clamp(14px,3.9vw,17px); line-height:1.42; text-wrap:balance; }
+.room-grid .room-choice .mi { justify-self:end; margin-right:4px; font-size:19px; }
+#roomDirectory > .room-choice strong { margin:0; }
+.room-grid .room-choice:active { background:var(--bronze-soft); }
 .room-choice:active, .room-choice:hover { border-color: var(--accent); }
 .room-choice:focus-visible, .room-photo:focus-visible, .room-back:focus-visible { outline:2px solid var(--signature);outline-offset:3px; }
 .room-back { color:var(--signature); min-height:44px; display:inline-flex; align-items:center; gap:4px; font-size:15px; font-weight:750; }
@@ -2209,7 +2167,6 @@ body.is-home:not(.hero-scrolled) .concierge-widget {
 }
 
 /* Directions and airport transfer guides. */
-.getting-section .airport-access-card { text-decoration:none; }
 .menu-copy :is(strong,small):lang(ko) { word-break:keep-all; overflow-wrap:anywhere; text-wrap:pretty; }
 body.is-transport .app { overflow: clip; }
 .transport-screen { --muted: #62605E; --soft: #E9DCC9; }
@@ -2604,7 +2561,9 @@ body.is-transport .app { overflow: clip; }
 .discovery-list .search-field:focus-within { outline:2px solid var(--signature); }
 .discovery-list .search-field input { min-width:0; width:100%; min-height:44px; border:0; padding:0; outline:0; background:transparent; font:600 16px/1.4 var(--font-ko); }
 .discovery-list .search-field input::placeholder { color:#655950; }
-.discovery-list .filter-tabs { display:flex; flex-wrap:wrap; margin:12px 0 18px; gap:6px; }
+.discovery-list .filter-tabs {
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin:14px 0 22px;
+}
 .discovery-list .result-count { margin:0 0 12px; font:600 13px/1.5 'Oxanium',sans-serif; letter-spacing:.07em; color:var(--secondary); }
 .discovery-item { border-top:1px solid var(--line); padding:28px 0 32px; scroll-margin-top:88px; }
 .discovery-meta { display:flex; justify-content:space-between; gap:12px; margin:0 0 15px; font-size:13px; line-height:1.5; font-weight:600; color:var(--secondary); }
@@ -2637,13 +2596,38 @@ body.is-transport .app { overflow: clip; }
   font-weight:800; line-height:1.35; overflow-wrap:anywhere; cursor:pointer; text-wrap:balance;
 }
 .screen .local-tabs a { min-height:56px; }
-.screen .filter-tabs button { flex:1 0 auto; padding-inline:12px; }
+.screen .filter-tabs button {
+  position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  padding:9px 4px 12px; gap:5px; min-height:87px; min-width:0; border-radius:10px;
+  font-size:clamp(13px,3.7vw,16px); word-break:keep-all;
+}
+.filter-tabs svg { width:37px; height:37px; flex:none; }
+.filter-tabs small { position:absolute; top:7px; right:8px; font:650 12px/1.2 'Oxanium',sans-serif; color:var(--secondary); }
+.filter-tabs button[aria-pressed="true"] small { color:#f8dedf; }
+.filter-tabs button:active svg { transform:translateY(1px); }
+.screen .filter-tabs button:lang(en) { font-size:clamp(12px,3.45vw,15px); }
+#toursContent .restaurants-empty:not([hidden]) { display:block; }
+#tourCourseDetail[hidden] { display:none; }
+.tour-course-options { scroll-margin-top:calc(82px + var(--safe-top)); }
+.tour-course-options button { position:relative; }
+.tour-course-options button::after {
+  content:''; position:absolute; width:7px; height:7px; right:13px; bottom:21px;
+  border:solid currentColor; border-width:0 1.8px 1.8px 0; transform:rotate(45deg);
+}
+.tour-course-options button[aria-expanded="true"]::after { transform:rotate(225deg); bottom:17px; }
+.tour-course-options button strong { padding-right:30px; font-size:14px; word-break:keep-all; overflow-wrap:anywhere; }
+.course-detail h4 { margin:22px 0 10px; color:var(--signature); font-size:18px; line-height:1.4; }
+#toursContent .restaurants-filter { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; overflow:visible; }
+#toursContent .restaurants-filter button { padding-inline:4px; font-size:clamp(13px,3.5vw,15px); min-width:0; }
+#restaurantsContent .place-feature-photo button { border-radius:10px; }
+#restaurantsContent .place-feature-photo img { aspect-ratio:1.65; object-fit:cover; }
+
 .screen .restaurants-filter .restaurant-chip { padding-inline:14px; }
 .screen :is(.arrival-switch a[aria-current],.local-tabs a[aria-current],.airport-picker label:has(input:checked),.filter-tabs button[aria-pressed="true"],.restaurants-filter .restaurant-chip.active) {
   background:var(--signature); color:var(--card); border-color:var(--signature);
   box-shadow:inset 0 -5px 0 var(--tab-indicator);
 }
-.screen .tour-course-options button[aria-pressed="true"], .screen .stay-jumps button:is(:active,:focus-visible) {
+.screen .tour-course-options button[aria-pressed="true"], .screen .stay-jumps button[aria-current] {
   box-shadow:inset 0 -5px 0 var(--tab-indicator);
 }
 .screen .stay-jumps button { font-size:clamp(14px,3.9vw,16px); }
@@ -2708,3 +2692,6 @@ body.is-transport .app { overflow: clip; }
 .trip-facts b { text-wrap:balance; }
 .trip-facts b:lang(ko) { font-size:clamp(13px,3.7vw,15px); }
 .trip-panel .airport-route-endpoints span:lang(ja), .rail-stations:lang(ja), .rail-stations:lang(zh) { word-break:normal; }
+
+.screen .stay-jumps button[aria-current] { color:white; background:var(--signature); border-color:var(--signature); }
+.screen .stay-jumps button[aria-current] :is(strong,.mi) { color:inherit; }

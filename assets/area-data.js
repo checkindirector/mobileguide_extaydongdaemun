@@ -1378,6 +1378,192 @@ Object.assign(window.EXTAY_DONGDAEMUN_DATA.pages, {
   kyochon.google = mapSearch('교촌치킨 동대문 1호점');
   kyochon.walk = L('같은 건물 2층', 'Same building, 2F', '同じビルの2階', '同一栋楼2层', '同一棟樓2樓');
   kyochon.text = L('선일빌딩 2층에 있는 교촌치킨 동대문 1호점입니다. 한국식 프라이드치킨을 즐길 수 있습니다.', 'Try Korean fried chicken at Kyochon’s Dongdaemun branch on the second floor of Sunil Building.', 'ソニルビル2階のキョチョンチキン東大門1号店で、韓国式フライドチキンを楽しめます。', '在 Sunil 大厦2楼的桥村炸鸡东大门1号店品尝韩式炸鸡。', '在 Sunil 大樓2樓的橋村炸雞東大門1號店品嚐韓式炸雞。');
+  // Local guide. Locations are neighbourhoods, not walking times from a different property.
+  const districts = {
+    station: L('동대문역','Dongdaemun Station','東大門駅','东大门站','東大門站'),
+    changsin: L('창신동','Changsin-dong','昌信洞','昌信洞','昌信洞'),
+    market: L('광장시장','Gwangjang Market','広蔵市場','广藏市场','廣藏市場'),
+    daehangno: L('대학로','Daehangno','大学路','大学路','大學路'),
+    euljiro: L('을지로','Euljiro','乙支路','乙支路','乙支路'),
+    jangchung: L('장충동','Jangchung-dong','奨忠洞','奖忠洞','獎忠洞'),
+    ikseon: L('익선동','Ikseon-dong','益善洞','益善洞','益善洞'),
+    anguk: L('안국역','Anguk Station','安国駅','安国站','安國站'),
+    wonseo: L('원서동','Wonseo-dong','苑西洞','苑西洞','苑西洞'),
+    ddp: L('동대문역사문화공원역','Dongdaemun History & Culture Park','東大門歴史文化公園駅','东大门历史文化公园站','東大門歷史文化公園站')
+  };
+  nearby.categories.splice(4,0,{id:'global',label:L('세계 요리','International','世界の料理','各国料理','各國料理')});
+  nearby.summary = L('동대문 시장 골목의 노포부터 익선동 한옥 카페까지, 취향에 맞는 20곳을 골라 보세요.',
+    'Browse 20 places, from neighbourhood kitchens in Dongdaemun to hanok cafés in Ikseon-dong.',
+    '東大門の老舗から益善洞の韓屋カフェまで、お好みに合わせて20軒から選べます。',
+    '从东大门市场的老店到益善洞的韩屋咖啡馆，探索20家餐厅与咖啡馆。','從東大門市場的老店到益善洞的韓屋咖啡館，探索20家餐廳與咖啡館。');
+  const addDining = ({id, query, address, source, creditUrl, ...place}) => {
+    nearby.places.push({
+      id, ...place, image:'/assets/images/restaurants/'+id+'.webp',
+      query, google:mapSearch(query), naver:'https://map.naver.com/p/search/'+encodeURIComponent(query),
+      credit:'어나더하우스 동대문', creditUrl
+    });
+    nearby.info[id] = {address, source};
+  };
+  addDining({
+    id: 'everest', walk: districts.station, host: true, categories: ["global"],
+    name: L("에베레스트 레스토랑", "Everest Restaurant", "エベレスト・レストラン", "珠穆朗玛餐厅", "珠穆朗瑪餐廳"),
+    category: L("네팔·인도", "Nepali · Indian", "ネパール・インド", "尼泊尔·印度", "尼泊爾·印度"),
+    text: L("동대문에서 오래 사랑받은 네팔 음식점. 커리, 탄두리, 모모를 채식 옵션과 함께 즐길 수 있습니다.", "A long-loved Dongdaemun Nepali restaurant for curry, tandoori, momo, and vegetarian-friendly choices.", "東大門で長く愛されるネパール料理店。カレー、タンドリー、モモ、ベジ対応もあります。", "东大门老牌尼泊尔餐厅，可品尝咖喱、坦都里和蒸饺，并有素食选择。", "東大門老牌尼泊爾餐廳，可品嚐咖哩、坦都裡和蒸餃，並有素食選擇。"),
+    tags: L(["동대문 아이콘", "채식 옵션", "모모"], ["Dongdaemun icon", "Vegetarian options", "Momo"], ["東大門名店", "ベジ対応", "モモ"], ["东大门名店", "素食选择", "尼泊尔饺子"], ["東大門名店", "素食選擇", "尼泊爾餃子"]),
+    query: "에베레스트 레스토랑 동대문", address: "서울 종로구 종로51가길 2-1",
+    source: "https://korean.visitseoul.net/dongdaemun-around/EverestRestaurantDongdaemuKR/KOPeuqftn",
+    creditUrl: "https://search.pstatic.net/common/?src=http%3A%2F%2Fblogfiles.naver.net%2FMjAyMjAyMDlfNTMg%2FMDAxNjQ0Mzk3MDM3MDI4.LwqALBodk_0jnKyVkjYK79JPIqoVQQa78vw5M4YrFvcg.ecIFLcBewkAXcsN_5lR0A1SeRSPyohlHBjHTo4wwUmwg.JPEG.ja0643%2FKakaoTalk_20220209_162844429_17.jpg&type=a340"
+  });
+  addDining({
+    id: 'jokbal', walk: districts.changsin, host: true, categories: ["korean"],
+    name: L("창신동매운족발", "Changsin-dong Spicy Jokbal", "昌信洞メウンチョッパル", "昌信洞辣猪蹄", "昌信洞辣豬蹄"),
+    category: L("한식·야식", "Korean · Late night", "韓国料理・夜食", "韩餐·夜宵", "韓餐·夜宵"),
+    text: L("숯향과 매운맛이 강렬한 창신동 대표 야식. 맵기를 즐기는 여행자에게 기억에 남을 한 접시입니다.", "Changsin-dong’s smoky, fiercely spicy late-night signature for travelers who enjoy serious heat.", "炭火の香りと辛さが強烈な昌信洞の夜食名物。辛党におすすめです。", "炭香与辣味鲜明的昌信洞夜宵代表，适合嗜辣旅客。", "炭香與辣味鮮明的昌信洞夜宵代表，適合嗜辣旅客。"),
+    tags: L(["매운맛", "숯불 향", "포장 가능"], ["Spicy", "Charcoal aroma", "Takeaway"], ["激辛", "炭火香", "テイクアウト"], ["香辣", "炭火香", "可打包"], ["香辣", "炭火香", "可打包"]),
+    query: "창신동매운족발", address: "서울 종로구 종로51길 23",
+    source: "https://www.diningcode.com/profile.php?rid=gf8KrP5dQOyG",
+    creditUrl: "http://blogfiles.naver.net/MjAxOTA1MTZfMTc4/MDAxNTU4MDEzOTQwNzY0.jacf-2_UmEVQKygC8n3CxkxAZxV8kJG-2lRP0f196KUg.VbnulfOw-PTSw5Grsd-yfWhsgbhIGtv8CyVcQjpTpwcg.JPEG.skor45/20190514_191647.jpg"
+  });
+  addDining({
+    id: 'jeonju', walk: districts.station, host: true, categories: ["korean"],
+    name: L("전주집", "Jeonjujip", "チョンジュチプ", "全州家", "全州家"),
+    category: L("생선구이·노포", "Grilled fish · Institution", "焼き魚・老舗", "烤鱼·老店", "烤魚·老店"),
+    text: L("동대문 생선구이 골목의 정석. 숯불에 구운 생선과 따뜻한 밥상으로 혼자서도 편안합니다.", "A classic of Dongdaemun’s grilled-fish alley, serving charcoal-grilled fish and a comforting set meal suitable for solo diners.", "東大門焼き魚横丁の定番。炭火焼きの魚定食は一人でも気軽です。", "东大门烤鱼胡同经典店，炭火烤鱼套餐也适合独自用餐。", "東大門烤魚衚衕經典店，炭火烤魚套餐也適合獨自用餐。"),
+    tags: L(["생선구이 골목", "혼밥", "아침 식사"], ["Grilled-fish alley", "Solo friendly", "Breakfast"], ["焼き魚横丁", "一人OK", "朝食"], ["烤鱼胡同", "适合单人", "早餐"], ["烤魚衚衕", "適合單人", "早餐"]),
+    query: "전주집 동대문 생선구이", address: "서울 종로구 종로40가길 5",
+    source: "https://www.diningcode.com/profile.php?rid=xQeHhjoewhvR",
+    creditUrl: "http://blogfiles.naver.net/MjAyMTExMTRfMjkw/MDAxNjM2ODgzMjM2ODE3.sg_-EG5GSqjkIv738t5TVPN8STFdWkhbGDl4w3A0GlEg.h_i8xy3AOdxos35kYvj1JfidczmD_q3nXmn7iw_Y9Ckg.JPEG.susu_01/1636883034331.jpg"
+  });
+  addDining({
+    id: 'soonhee', walk: districts.market, host: false, categories: ["korean", "market"],
+    name: L("원조순희네빈대떡", "Original Soonhee Bindaetteok", "元祖スニネピンデトッ", "元祖顺姬家绿豆煎饼", "元祖順姬家綠豆煎餅"),
+    category: L("광장시장·길거리", "Gwangjang · Street food", "広蔵市場・屋台", "广藏市场·街头美食", "廣藏市場·街頭美食"),
+    text: L("광장시장의 바삭한 빈대떡을 가장 활기찬 분위기에서 경험하는 곳. 막걸리 한 잔과 잘 어울립니다.", "One of the liveliest ways to experience Gwangjang Market’s crisp mung-bean pancakes, ideally with makgeolli.", "広蔵市場の活気の中で味わうカリッとしたピンデトッ。マッコリと好相性です。", "在广藏市场热闹氛围中品尝酥脆绿豆煎饼，适合搭配米酒。", "在廣藏市場熱鬧氛圍中品嚐酥脆綠豆煎餅，適合搭配米酒。"),
+    tags: L(["빈대떡", "시장 음식", "막걸리"], ["Bindaetteok", "Market food", "Makgeolli"], ["ピンデトッ", "市場グルメ", "マッコリ"], ["绿豆煎饼", "市场美食", "米酒"], ["綠豆煎餅", "市場美食", "米酒"]),
+    query: "원조순희네빈대떡 광장시장", address: "서울 종로구 종로32길 5",
+    source: "https://www.diningcode.com/profile.php?rid=8V0fzUQpo7jM",
+    creditUrl: "http://blogfiles.naver.net/MjAyNTA5MTVfMjQy/MDAxNzU3OTMyMTM0MzEz._B58k-pZ5TIDwLBGvZ1FhJ5nEoEptAn9l8W3_pgM2GEg.1pBaEymjumnOYVnsvmisEbhYoKbAd4klfESunPaJ-YEg.JPEG/900%A3%DF20250913%A3%DF114045.jpg"
+  });
+  addDining({
+    id: 'blt-steak', walk: districts.station, host: false, categories: ["global"],
+    name: L("BLT 스테이크", "BLT Steak", "BLTステーキ", "BLT牛排馆", "BLT牛排館"),
+    category: L("양식·스테이크", "Western · Steak", "洋食・ステーキ", "西餐·牛排", "西餐·牛排"),
+    text: L("JW 메리어트 동대문 안의 클래식 스테이크하우스. 기념일이나 격식 있는 저녁에 잘 맞습니다.", "A classic steakhouse inside JW Marriott Dongdaemun, best for celebrations and polished dinners.", "JWマリオット東大門内のクラシックなステーキハウス。記念日のディナーに。", "位于东大门JW万豪酒店内，适合纪念日及正式晚餐。", "位於東大門JW萬豪酒店內，適合紀念日及正式晚餐。"),
+    tags: L(["스테이크", "호텔 다이닝", "기념일"], ["Steak", "Hotel dining", "Celebration"], ["ステーキ", "ホテル", "記念日"], ["牛排", "酒店餐饮", "纪念日"], ["牛排", "酒店餐飲", "紀念日"]),
+    query: "BLT 스테이크 JW 메리어트 동대문", address: "서울 종로구 청계천로 279",
+    source: "https://www.marriott.com/ko/hotels/seldp-jw-marriott-dongdaemun-square-seoul/dining/",
+    creditUrl: "https://search.pstatic.net/common/?autoRotate=true&quality=100&type=f640_380&src=https%3A%2F%2Fldb-phinf.pstatic.net%2F20230106_226%2F1672972433312ux2aH_JPEG%2FSLEDP_BLT_STEAK.jpg"
+  });
+  addDining({
+    id: 'tavolo24', walk: districts.station, host: false, categories: ["global"],
+    name: L("타볼로 24", "Tavolo 24", "タボロ24", "Tavolo 24", "Tavolo 24"),
+    category: L("양식·뷔페", "Western · Buffet", "洋食・ビュッフェ", "西餐·自助餐", "西餐·自助餐"),
+    text: L("동대문 전망과 함께 즐기는 호텔 올데이다이닝. 아침 식사부터 여유로운 주말 브런치까지 편합니다.", "Hotel all-day dining with Dongdaemun views, from breakfast to an easy weekend brunch.", "東大門を望むホテルのオールデイダイニング。朝食や週末ブランチに便利です。", "可欣赏东大门景观的酒店全日餐厅，适合早餐和周末早午餐。", "可欣賞東大門景觀的酒店全日餐廳，適合早餐和週末早午餐。"),
+    tags: L(["호텔 뷔페", "아침", "동대문 전망"], ["Hotel buffet", "Breakfast", "View"], ["ホテルビュッフェ", "朝食", "眺望"], ["酒店自助餐", "早餐", "景观"], ["酒店自助餐", "早餐", "景觀"]),
+    query: "타볼로24 JW 메리어트 동대문", address: "서울 종로구 청계천로 279",
+    source: "https://www.marriott.com/ko/hotels/seldp-jw-marriott-dongdaemun-square-seoul/dining/",
+    creditUrl: "https://search.pstatic.net/common/?autoRotate=true&quality=100&type=f640_380&src=https%3A%2F%2Fldb-phinf.pstatic.net%2F20190208_55%2F1549586679089KhBDx_JPEG%2FJW_MDSS_Tavolo24_1.jpg"
+  });
+  addDining({
+    id: 'pizzeria-o', walk: districts.daehangno, host: false, categories: ["global"],
+    name: L("핏제리아오 대학로본점", "Pizzeria O Daehakro", "ピッツェリア・オ 大学路", "Pizzeria O 大学路", "Pizzeria O 大學路"),
+    category: L("양식·이탈리안", "Western · Italian", "洋食・イタリアン", "西餐·意大利菜", "西餐·義大利菜"),
+    text: L("대학로에서 리뷰가 특히 많은 화덕 피자 전문점. 여러 명이 피자와 파스타를 나누기 좋습니다.", "A heavily reviewed Daehakro destination for wood-fired pizza and pasta to share.", "大学路で口コミの多い薪窯ピザ店。ピザとパスタのシェアに。", "大学路高评论量柴火披萨店，适合多人分享披萨与意面。", "大學路高評論量柴火披薩店，適合多人分享披薩與意麵。"),
+    tags: L(["화덕 피자", "파스타", "그룹"], ["Wood-fired pizza", "Pasta", "Groups"], ["薪窯ピザ", "パスタ", "グループ"], ["柴火披萨", "意面", "多人"], ["柴火披薩", "意麵", "多人"]),
+    query: "핏제리아오 대학로본점", address: "서울 종로구 동숭길 86",
+    source: "https://www.diningcode.com/profile.php?rid=HMMehkPIXmmI",
+    creditUrl: "http://blogfiles.naver.net/MjAyNTAzMTZfNjAg/MDAxNzQyMTI5NDU0MTM0.PPonkyCEtjFkHUkw_0MMaFKBoSYfdEfkSrw4anl0xJgg.4wo1hTbWKMeeFPKhLYPxjdt-5RHxYg6Xk8aV7oo45g8g.JPEG/KakaoTalk_20250307_110737459.jpg"
+  });
+  addDining({
+    id: 'coffee', walk: districts.euljiro, host: true, categories: ["cafe"],
+    name: L("커피한약방", "Coffee Hanyakbang", "コーヒー韓薬房", "咖啡韩药房", "咖啡韓藥房"),
+    category: L("카페·디저트", "Cafe · Dessert", "カフェ・デザート", "咖啡·甜点", "咖啡·甜點"),
+    text: L("을지로 골목 안, 오래된 가구와 손글씨 메뉴가 만드는 독보적인 분위기. 핸드드립과 디저트로 마무리하기 좋습니다.", "A singular Euljiro alley cafe of antique furniture and handwritten menus—perfect for hand-drip coffee and dessert.", "乙支路の路地にあるアンティークな名物カフェ。ハンドドリップとデザートに。", "藏在乙支路小巷的复古名店，适合以手冲咖啡和甜点收尾。", "藏在乙支路小巷的復古名店，適合以手衝咖啡和甜點收尾。"),
+    tags: L(["을지로 감성", "핸드드립", "사진 명소"], ["Euljiro mood", "Hand drip", "Photogenic"], ["乙支路レトロ", "ハンドドリップ", "フォトスポット"], ["乙支路复古", "手冲咖啡", "拍照打卡"], ["乙支路復古", "手衝咖啡", "拍照打卡"]),
+    query: "커피한약방", address: "서울 중구 삼일대로12길 16-6",
+    source: "https://www.diningcode.com/profile.php?rid=MHtFxhNdbAFX",
+    creditUrl: "https://naverbooking-phinf.pstatic.net/20241130_167/1732934965602Yy4PL_JPEG/20211113_0002.jpg"
+  });
+  addDining({
+    id: 'taegeukdang', walk: districts.jangchung, host: false, categories: ["cafe"],
+    name: L("태극당", "Taegeukdang", "太極堂", "太极堂", "太極堂"),
+    category: L("카페·노포 빵집", "Cafe · Heritage bakery", "カフェ・老舗パン屋", "咖啡·老字号面包店", "咖啡·老字號麵包店"),
+    text: L("1946년부터 이어진 서울의 대표 노포 빵집. 모나카 아이스크림과 클래식한 빵을 맛보기 좋습니다.", "A landmark Seoul bakery dating to 1946, known for monaka ice cream and classic breads.", "1946年創業のソウルを代表する老舗パン屋です。", "创立于1946年的首尔老字号面包店，以最中冰淇淋闻名。", "創立於1946年的首爾老字號麵包店，以最中冰淇淋聞名。"),
+    tags: L(["1946년", "모나카", "노포 빵집"], ["Since 1946", "Monaka", "Heritage bakery"], ["1946年創業", "モナカ", "老舗"], ["始于1946", "最中冰淇淋", "老字号"], ["始於1946", "最中冰淇淋", "老字號"]),
+    query: "태극당 장충동", address: "서울 중구 동호로24길 7",
+    source: "https://www.diningcode.com/profile.php?rid=EW9knakN823b",
+    creditUrl: "https://thingool123.godohosting.com/data/goods/20/08/33/1000010393/1000010393_detail_031.jpg"
+  });
+  addDining({
+    id: 'mil-toast', walk: districts.ikseon, host: false, categories: ["cafe"],
+    name: L("밀토스트 익선점", "Mil Toast House", "ミルトースト 益善店", "Mil Toast 益善店", "Mil Toast 益善店"),
+    category: L("브런치·토스트", "Brunch · Toast", "ブランチ・トースト", "早午餐·吐司", "早午餐·吐司"),
+    text: L("익선동 한옥에서 수플레 토스트와 스팀 식빵을 맛보는 곳. 가벼운 아침 산책 코스와 잘 어울립니다.", "A hanok brunch stop in Ikseon-dong for souffle toast and steamed bread.", "益善洞の韓屋でスフレトーストと蒸しパンを楽しめます。", "在益善洞韩屋品尝舒芙蕾吐司和蒸面包。", "在益善洞韓屋品嚐舒芙蕾吐司和蒸麵包。"),
+    tags: L(["수플레 토스트", "한옥", "익선동"], ["Souffle toast", "Hanok", "Ikseon-dong"], ["スフレトースト", "韓屋", "益善洞"], ["舒芙蕾吐司", "韩屋", "益善洞"], ["舒芙蕾吐司", "韓屋", "益善洞"]),
+    query: "밀토스트 익선점", address: "서울 종로구 수표로28길 30-3",
+    source: "https://www.diningcode.com/profile.php?rid=uJWuyIiT47lQ",
+    creditUrl: "https://search.pstatic.net/common/?autoRotate=true&quality=100&type=f640_380&src=https%3A%2F%2Fldb-phinf.pstatic.net%2F20250527_300%2F1748324378234wbYFC_JPEG%2FKakaoTalk_20250527_114812797_05.jpg"
+  });
+  addDining({
+    id: 'onion-anguk', walk: districts.anguk, host: false, categories: ["cafe"],
+    name: L("어니언 안국점", "Cafe Onion Anguk", "オニオン 安国店", "Cafe Onion 安国店", "Cafe Onion 安國店"),
+    category: L("브런치·베이커리", "Brunch · Bakery", "ブランチ・ベーカリー", "早午餐·烘焙", "早午餐·烘焙"),
+    text: L("한옥 공간에서 빵과 커피를 즐기는 서울 대표 카페. 이른 시간 방문하면 비교적 여유롭습니다.", "A signature Seoul hanok cafe for bread and coffee; earlier visits are usually calmer.", "韓屋でパンとコーヒーを楽しむソウルの人気店。早めの訪問がおすすめです。", "在韩屋空间享用面包和咖啡的首尔人气店，建议较早到访。", "在韓屋空間享用麵包和咖啡的首爾人氣店，建議較早到訪。"),
+    tags: L(["한옥", "베이커리", "아침 추천"], ["Hanok", "Bakery", "Go early"], ["韓屋", "ベーカリー", "朝がおすすめ"], ["韩屋", "烘焙", "建议早到"], ["韓屋", "烘焙", "建議早到"]),
+    query: "카페 어니언 안국", address: "서울 종로구 계동길 5",
+    source: "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=191156",
+    creditUrl: "https://www.ladyironchef.com/wp-content/uploads/2022/02/Cafe-Onion-Bread.jpg"
+  });
+  addDining({
+    id: 'fritz-wonseo', walk: districts.wonseo, host: false, categories: ["cafe"],
+    name: L("프릳츠 원서", "Fritz Coffee Wonseo", "フリッツ 原西", "Fritz Coffee 苑西店", "Fritz Coffee 苑西店"),
+    category: L("카페·로스터리", "Cafe · Roastery", "カフェ・ロースタリー", "咖啡·烘焙工坊", "咖啡·烘焙工坊"),
+    text: L("창덕궁 옆 오래된 공간을 살린 로스터리 카페. 커피 품질과 베이커리 모두 안정적입니다.", "A roastery in a restored old space beside Changdeokgung, reliable for both coffee and bread.", "昌徳宮近くの古い建物を活かしたロースタリーです。", "位于昌德宫旁的复古烘焙咖啡馆，咖啡和面包品质稳定。", "位於昌德宮旁的復古烘焙咖啡館，咖啡和麵包品質穩定。"),
+    tags: L(["로스터리", "창덕궁", "베이커리"], ["Roastery", "Changdeokgung", "Bakery"], ["ロースタリー", "昌徳宮", "ベーカリー"], ["烘焙咖啡", "昌德宫", "面包"], ["烘焙咖啡", "昌德宮", "麵包"]),
+    query: "프릳츠 원서", address: "서울 종로구 율곡로 83",
+    source: "https://m.en.fritz.co.kr/contact.html",
+    creditUrl: "https://search.pstatic.net/common/?autoRotate=true&quality=100&type=f640_380&src=https%3A%2F%2Fldb-phinf.pstatic.net%2F20240402_172%2F1712037942572gsrLk_JPEG%2F1.jpg"
+  });
+  addDining({
+    id: 'cheongsudang', walk: districts.ikseon, host: false, categories: ["cafe"],
+    name: L("청수당 베이커리", "Cheongsudang Bakery", "清水堂ベーカリー", "清水堂烘焙店", "清水堂烘焙店"),
+    category: L("카페·디저트", "Cafe · Dessert", "カフェ・デザート", "咖啡·甜点", "咖啡·甜點"),
+    text: L("대나무와 물길이 만든 익선동의 몰입형 카페. 수플레 카스텔라와 야간 분위기가 인기입니다.", "An immersive Ikseon-dong cafe of bamboo and water, known for souffle castella and evening ambience.", "竹と水の演出が印象的な益善洞のカフェ。夜の雰囲気も人気です。", "以竹林与水景著称的益善洞沉浸式咖啡馆。", "以竹林與水景著稱的益善洞沉浸式咖啡館。"),
+    tags: L(["익선동", "수플레", "야간 분위기"], ["Ikseon-dong", "Souffle", "Evening mood"], ["益善洞", "スフレ", "夜景"], ["益善洞", "舒芙蕾", "夜间氛围"], ["益善洞", "舒芙蕾", "夜間氛圍"]),
+    query: "청수당 베이커리 익선동", address: "서울 종로구 돈화문로11나길 31-9",
+    source: "https://www.diningcode.com/profile.php?rid=HcU5rhMmWAve",
+    creditUrl: "http://blogfiles.naver.net/MjAyNDA4MDVfMTkw/MDAxNzIyODY0NjA3Njkw.8Ma7nzavQVRJE89l1I5FQBee6CkAdXAxZkYENa_SeRwg.EVM7h9zja8UYvpsjSmXJg3nPAUmohRC9-SDewk8h3Lcg.JPEG/20240802%A3%DF122219.jpg"
+  });
+  addDining({
+    id: 'donut-jungsu', walk: districts.changsin, host: false, categories: ["cafe"],
+    name: L("도넛정수 창신", "Donut Jungsu Changsin", "ドーナツジョンス 昌信", "Donut Jungsu 昌信", "Donut Jungsu 昌信"),
+    category: L("카페·도넛", "Cafe · Donut", "カフェ・ドーナツ", "咖啡·甜甜圈", "咖啡·甜甜圈"),
+    text: L("창신동 절벽마을 전망과 한국식 도넛을 함께 즐기는 목적지형 카페입니다.", "A destination cafe pairing Korean-style donuts with Changsin-dong hill views.", "昌信洞の丘の景色と韓国式ドーナツを楽しめます。", "可同时享受昌信洞山坡景观与韩式甜甜圈。", "可同時享受昌信洞山坡景觀與韓式甜甜圈。"),
+    tags: L(["전망", "한국식 도넛", "창신동"], ["View", "Korean donut", "Changsin-dong"], ["眺望", "韓国式ドーナツ", "昌信洞"], ["景观", "韩式甜甜圈", "昌信洞"], ["景觀", "韓式甜甜圈", "昌信洞"]),
+    query: "도넛정수 창신", address: "서울 종로구 창신12길 40",
+    source: "https://korean.visitseoul.net/restaurants/donut-jungsu/KOPvpkrum",
+    creditUrl: "https://d12zq4w4guyljn.cloudfront.net/20250627214636_photo1_21549ecc19be.webp"
+  });
+  addDining({
+    id: 'london-bagel', walk: districts.anguk, host: false, categories: ["cafe"],
+    name: L("런던베이글뮤지엄 안국점", "London Bagel Museum Anguk", "ロンドンベーグルミュージアム 安国", "伦敦贝果博物馆 安国店", "倫敦貝果博物館 安國店"),
+    category: L("브런치·베이글", "Brunch · Bagel", "ブランチ・ベーグル", "早午餐·贝果", "早午餐·貝果"),
+    text: L("두툼한 베이글과 크림치즈로 유명한 안국의 대표 브런치 스폿. 대기가 긴 편입니다.", "Anguk’s famous brunch stop for substantial bagels and cream cheese; expect a queue.", "厚いベーグルとクリームチーズで有名。待ち時間を見込んでください。", "以厚实贝果和奶油奶酪闻名，通常需要排队。", "以厚實貝果和奶油乳酪聞名，通常需要排隊。"),
+    tags: L(["베이글", "테이크아웃", "대기 가능"], ["Bagel", "Takeaway", "Expect a wait"], ["ベーグル", "テイクアウト", "待ち時間あり"], ["贝果", "外带", "可能排队"], ["貝果", "外帶", "可能排隊"]),
+    query: "런던베이글뮤지엄 안국점", address: "서울 종로구 북촌로4길 20",
+    source: "https://www.londonbagelmuseum.com/brand/london-bagel-museum.html",
+    creditUrl: "https://media-cdn.tripadvisor.com/media/photo-m/1280/29/87/f1/84/caption.jpg"
+  });
+  addDining({
+    id: 'haejang', walk: districts.ddp, host: false, categories: ["korean"],
+    name: L("대화정 진짜해장국", "Daehwajeong Jinjja Haejangguk", "テファジョン チンチャヘジャングク", "大和亭醒酒汤", "大和亭醒酒湯"),
+    category: L("아침·해장국", "Breakfast · Haejangguk", "朝食・ヘジャングク", "早餐·醒酒汤", "早餐·醒酒湯"),
+    text: L("이른 시간 든든한 국밥이 필요할 때 가까운 선택. 진한 국물과 빠른 한 끼로 현지 직장인도 찾습니다.", "A nearby, satisfying bowl for an early start, known for deep broth and a quick local-style meal.", "早い時間にしっかり食べたい時の近場の一杯。濃いスープで地元客にも人気です。", "清早想吃饱时的近距离选择，浓郁汤底也深受本地上班族喜爱。", "清早想吃飽時的近距離選擇，濃郁湯底也深受本地上班族喜愛。"),
+    tags: L(["해장국", "아침 가능"], ["Haejangguk", "Early meal"], ["ヘジャングク", "朝食"], ["醒酒汤", "早餐"], ["醒酒湯", "早餐"]),
+    query: "대화정 진짜해장국 동대문", address: "서울 중구 장충단로 249-20",
+    source: "https://www.diningcode.com/profile.php?rid=szamW2FGIXqT",
+    creditUrl: "http://blogfiles.naver.net/MjAyMjEwMjVfMjA2/MDAxNjY2NjkzMTAwMTg2.p-w2dWWOlFLMHYuh6WoBCM7QKLiV6ep4bLUHTaBJoTYg.Yjy8mUG5S6_oMWs58R_GYTMhhRHMgoRTNx-FZ4SUwwMg.JPEG.itsddp/20220119_183026.jpg"
+  });
   nearby.homePicks = ['kyochon', 'jinokhwa'];
 
   const tours = window.EXTAY_DONGDAEMUN_TOURS;

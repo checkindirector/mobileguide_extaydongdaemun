@@ -26,7 +26,7 @@
   <link rel="preload" href="/assets/font/oxanium-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/font/material-symbols-outlined.woff2" as="font" type="font/woff2" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/styles.css?v=20261214-stay1">
+  <link rel="stylesheet" href="/assets/styles.css?v=20261214-local2">
   <script type="application/ld+json">
     {"@context":"https://schema.org","@type":"Hostel","name":"익스테이 동대문","alternateName":"Extay Dongdaemun","url":"https://extaydongdaemun-guide.vercel.app/","checkinTime":"15:00","checkoutTime":"11:00","image":"https://extaydongdaemun-guide.vercel.app/assets/images/extay-dongdaemun-og.jpg","address":{"@type":"PostalAddress","streetAddress":"종로 294 선일빌딩 4층","addressLocality":"종로구","addressRegion":"서울특별시","addressCountry":"KR"}}
   </script>
@@ -57,31 +57,16 @@
   </div>
 </div></section>
 
-<section class="home-editorial" id="homeEditorial" aria-labelledby="homeEditorialTitle">
-  <div class="home-editorial-heading">
-    <div>
-      <p class="home-editorial-kicker">STAY STORY</p>
-      <h2 id="homeEditorialTitle">흥인지문 곁에서<br>머무는 하루</h2>
-    </div>
-    <svg class="home-editorial-gate" viewBox="0 0 152 128" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-      <circle cx="111" cy="32" r="24" fill="var(--accent)" fill-opacity=".25" stroke="none"/>
-      <g stroke-width="1.55">
-        <path d="M49 29q26 5 54 0m-55-3 1 5c-6 8-15 13-28 13 14 7 96 7 110 0-13 0-22-5-28-13l1-5"/>
-        <path d="M23 46l9 6q43 6 88 0l9-6M36 53v13m80-13v13M47 55v10m58-10v10M61 56v10m30-10v10M73 56v10m6-10v10"/>
-        <path d="M36 60Q22 70 12 67c15 8 113 8 128 0q-10 3-24-7M15 69l10 6q51 7 102 0l10-6M30 77v13h92V77M40 78v12m12-11v11m14-11v11m20-11v11m14-11v11m12-12v12"/>
-        <path d="M24 94v-4h104v4H24l-5 19h46v-6a11 11 0 0 1 22 0v6h46l-5-19M69 113v-6a7 7 0 0 1 14 0v6M5 113h14m114 0h14"/>
-      </g>
-      <path d="M41 43q8-3 13-10m43 0q5 7 13 10M62 35l-3 9m12-8-1 9m11-9 1 9m8-10 3 9M38 66h76M23 100h39m28 0h39m-108 6h39m32 0h39m-94-12v6m14 0v6m-20 0v7m71-19v6m13 0v6m-16 0v7M11 87h12v8H4m137-8h-12v8h19M33 119h45m7 0h20" stroke-opacity=".7"/>
-    </svg>
+<section class="hotel-section home-editorial" id="homeEditorial" aria-labelledby="homeEditorialTitle">
+  <p class="getting-kicker">STAY STORY</p>
+  <h2 class="getting-title" id="homeEditorialTitle">흥인지문 곁에서 머무는 하루</h2>
+  <div class="story-view">
+    <img src="/assets/images/tours/spots/02-heunginjimun.webp" alt="" loading="lazy" decoding="async" width="1280" height="800">
+    <p id="homeEditorialIntro"></p>
   </div>
-  <p class="home-editorial-copy" id="homeEditorialIntro"></p>
-  <p class="home-editorial-copy" id="homeEditorialRoom"></p>
-  <div class="home-editorial-facts" id="homeEditorialFacts"></div>
 </section>
 
 <section class="previous-gallery-preview"><div class="previous-gallery-heading"><div class="previous-gallery-title-copy"><h2>A stay in<br>Dongdaemun.</h2><p class="previous-gallery-kicker">ROOM PHOTOS</p><p class="previous-gallery-subtitle">객실 둘러보기</p></div><button type="button" data-go="gallery">VIEW ALL ↗</button></div><div class="previous-gallery-mosaic"><button type="button" data-go="gallery"><img src="assets/images/rooms/017.webp" alt="객실 전경"></button><button type="button" data-go="gallery"><img src="assets/images/rooms/037.webp" alt="객실 내 벙커 침대"></button><button type="button" data-go="gallery"><img src="assets/images/rooms/003.webp" alt="객실 세면대"></button></div></section>
-
-<section class="hotel-section getting-section"><p class="getting-kicker">GETTING HERE</p><h2 class="getting-title">위치와 교통</h2><div class="getting-card"><h3>Extay Dongdaemun</h3><p class="getting-address" id="homeAddress"></p><p class="getting-transit" id="homeStation"></p><div class="getting-actions"><a href="https://map.naver.com/p/entry/place/1927545036" target="_blank" rel="noopener"><span class="mi">location_on</span><span>네이버 지도</span></a><a href="https://www.google.com/maps?cid=4302861184030308913" target="_blank" rel="noopener"><span class="mi">map</span><span>Google Maps</span></a></div></div><a class="airport-access-card" data-go="airport-transfers" href="?guide=airport-transfers"><span class="airport-access-copy"><small>AIRPORT TRANSFERS</small><strong>공항 교통편</strong></span><span class="mi" aria-hidden="true">arrow_forward</span></a></section>
 
 <section class="hotel-section home-nearby"><div class="nearby-preview"><p class="nearby-kicker">NEARBY PICKS</p><h2 class="nearby-title">주변 추천</h2><div class="nearby-list" id="homeNearby"></div><button class="nearby-all" type="button" data-go="restaurants"><span>주변 맛집 보기</span><span class="mi">arrow_forward</span></button></div><div class="nearby-preview tour-home-preview"><p class="nearby-kicker">NEARBY TOURS</p><h2 class="nearby-title" id="homeToursTitle">추천 근교 투어</h2><div class="nearby-list" id="homeTours"></div><button class="nearby-all" type="button" data-go="tours"><span id="tourBrowseLabel">추천 근교 투어 21곳 보기</span><span class="mi">arrow_forward</span></button></div></section>
 
@@ -97,6 +82,8 @@
   <h2 id="faqHeading" class="getting-title"></h2>
   <div id="faqList"></div>
 </section>
+
+<section class="hotel-section getting-section"><p class="getting-kicker">GETTING HERE</p><h2 class="getting-title">위치와 교통</h2><div class="getting-card"><h3>Extay Dongdaemun</h3><p class="getting-address" id="homeAddress"></p><p class="getting-transit" id="homeStation"></p><div class="getting-actions"><a href="https://map.naver.com/p/entry/place/1927545036" target="_blank" rel="noopener"><span class="mi">location_on</span><span>네이버 지도</span></a><a href="https://www.google.com/maps?cid=4302861184030308913" target="_blank" rel="noopener"><span class="mi">map</span><span>Google Maps</span></a></div></div></section>
 
 <footer class="hotel-footer"><strong>EXTAY DONGDAEMUN</strong><span>A TRAVEL TO EXPERIENCE ENJOY</span>
   <details class="site-info">
@@ -173,10 +160,10 @@
 <button class="concierge-launcher" id="openChatFab" type="button" aria-label="익스테이 동대문 챗봇 열기" aria-controls="chatPanel" aria-expanded="false" aria-haspopup="dialog"><img src="assets/images/extay-logo.svg" alt="" width="38" height="44"><span class="concierge-launcher-caption" id="chatLauncherCompact">숙소 안내</span></button>
 </div>
 <div class="chat-backdrop" id="chatBackdrop"></div><section class="chat-panel" id="chatPanel" role="dialog" aria-modal="true" aria-label="EXTAY DONGDAEMUN CONCIERGE" inert><header class="chat-head"><div><h2>EXTAY DONGDAEMUN CONCIERGE</h2><p>숙소 이용 안내만 답변합니다.</p></div><button class="chat-close" id="closeChat" type="button" aria-label="상담창 닫기"><span class="mi">close</span></button></header><div class="chat-log" id="chatLog"><div class="msg bot">안녕하세요. 체크인, 교통, Wi-Fi, 기기 사용법을 물어보세요.</div></div><div><div class="chat-suggestions"><button class="suggestion">체크인은 몇 시야?</button><button class="suggestion">와이파이 알려줘</button><button class="suggestion">동대문역에서 어떻게 가?</button></div><div class="chat-note">비밀번호와 출입 코드는 예약 플랫폼 메시지에서 확인해 주세요.</div><form class="chat-form" id="chatForm"><textarea id="chatInput" rows="1" placeholder="질문을 입력하세요"></textarea><button class="send-btn"><span class="mi">arrow_upward</span></button></form></div></section><div class="toast" id="toast">복사했습니다</div>
-<script src="/assets/site-data.js?v=20261214-stay1"></script>
+<script src="/assets/site-data.js?v=20261214-local2"></script>
 <script src="/assets/tour-data.js"></script>
-<script src="/assets/area-data.js?v=20261214-guide"></script>
-<script src="/assets/tour-app.js?v=20261214-guide"></script>
-<script src="/assets/app.js?v=20261214-stay1"></script>
+<script src="/assets/area-data.js?v=20261214-local2"></script>
+<script src="/assets/tour-app.js?v=20261214-local2"></script>
+<script src="/assets/app.js?v=20261214-local2"></script>
 </body>
 </html>

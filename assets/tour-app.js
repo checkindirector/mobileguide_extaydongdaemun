@@ -47,8 +47,8 @@
     ko: ['코스 고르기', '장소별로 보기'], en: ['Choose a route', 'Browse places'],
     ja: ['コースを選ぶ', '場所から探す'], zh: ['选择路线', '按地点浏览'], 'zh-TW': ['選擇路線', '按地點瀏覽'],
   }[lang()]);
-  let selectedCourse = 0;
-  let category = 'host';
+  let selectedCourse = null;
+  let category = 'all';
   let query = '';
 
   const normalized = (place) => [
@@ -107,20 +107,32 @@
     return `<section class="tour-course-picker" aria-labelledby="tourCourseTitle">
       <h3 id="tourCourseTitle">${esc(choose)}</h3>
       <div class="tour-course-options">${courses.map((course, index) =>
-        `<button type="button" data-course="${index}" aria-pressed="${index === selectedCourse}" aria-controls="tourCourseStops">
+        `<button type="button" data-course="${index}" aria-pressed="${index === selectedCourse}" aria-controls="tourCourseDetail" aria-expanded="${index === selectedCourse}">
           <img loading="lazy" src="${esc(placesById.get(course.stops[0]).image)}" alt="">
           <small>COURSE ${String(index + 1).padStart(2, '0')}</small><strong>${esc(t(course.name))}</strong>
         </button>`
       ).join('')}</div>
-      <ol class="tour-course-stops" id="tourCourseStops" aria-live="polite"></ol>
+      <div class="course-detail" id="tourCourseDetail" aria-live="polite" hidden>
+        <h4></h4><ol class="tour-course-stops" id="tourCourseStops"></ol>
+      </div>
     </section><h3 class="tour-directory-title">${esc(browse)}</h3>`;
   }
 
   function renderCourse(root) {
     $$('[data-course]', root).forEach(button => {
-      button.setAttribute('aria-pressed', String(Number(button.dataset.course) === selectedCourse));
+      const active = Number(button.dataset.course) === selectedCourse;
+      button.setAttribute('aria-pressed', String(active));
+      button.setAttribute('aria-expanded', String(active));
     });
     const course = courses[selectedCourse];
+    const detail = $('#tourCourseDetail',root);
+    detail.hidden = !course;
+    if (!course) {
+      $('#tourCourseStops',root).replaceChildren();
+      $('h4',detail).textContent = '';
+      return;
+    }
+    $('h4',detail).textContent = t(course.name);
     const [fromStay, walk, minutes, route, map] = {
       ko: ['숙소 출발', '도보 약 ', '분', '길찾기', '지도'],
       en: ['From the stay', 'Walk ≈ ', ' min', 'Directions', 'Map'],
@@ -165,7 +177,7 @@
     $('.tour-hero-summary', hero).textContent = t(DATA.summary);
     hero.style.backgroundImage = `linear-gradient(180deg,rgba(25,19,16,.08),rgba(25,19,16,.84)),url('${DATA.hero}')`;
     root.innerHTML = `${courseMarkup()}<div class="restaurants-controls">
-      <div class="restaurants-filter" role="tablist" aria-label="Tour categories">${DATA.categories.map((item) => `<button class="restaurant-chip ${item.id === category ? 'active' : ''}" type="button" data-tour-category="${esc(item.id)}">${esc(t(item.label))}</button>`).join('')}</div>
+      <div class="restaurants-filter" role="group" aria-label="${esc(t(DATA.title))}">${DATA.categories.map((item) => `<button class="restaurant-chip ${item.id === category ? 'active' : ''}" type="button" data-tour-category="${esc(item.id)}" aria-pressed="${item.id===category}">${esc(t(item.label))}</button>`).join('')}</div>
       <label class="restaurant-search"><span class="mi">search</span><input id="tourSearch" type="search" value="${esc(query)}" placeholder="${esc(t(DATA.searchPlaceholder))}"></label>
     </div>
     <section class="restaurant-host-pick" id="tourHostPick"><div class="restaurant-host-pick-head"><span class="restaurant-host-pick-icon"><span class="mi">hotel_class</span></span><div><small>HOST’S PICK</small><strong>${esc(t(DATA.hostTitle))}</strong></div></div></section>
@@ -174,15 +186,23 @@
     <div class="restaurants-empty" id="toursEmpty">${esc(l.empty)}</div>`;
     $$('[data-course]', root).forEach(button => {
       button.onclick = () => {
-        selectedCourse = Number(button.dataset.course);
+        const next = Number(button.dataset.course);
+        selectedCourse = next === selectedCourse ? null : next;
         renderCourse(root);
+        const detail = $('#tourCourseDetail',root);
+        if (!detail.hidden && detail.getBoundingClientRect().top > innerHeight - 250) {
+          $('.tour-course-options',root).scrollIntoView({block:'start',behavior:'instant'});
+        }
       };
     });
     renderCourse(root);
     $$('[data-tour-category]', root).forEach((button) => {
       button.onclick = () => {
         category = button.dataset.tourCategory;
-        $$('[data-tour-category]', root).forEach((item) => item.classList.toggle('active', item === button));
+        $$('[data-tour-category]', root).forEach(item => {
+          item.classList.toggle('active', item === button);
+          item.setAttribute('aria-pressed', String(item === button));
+        });
         renderCards();
       };
     });
