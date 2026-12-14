@@ -1217,7 +1217,7 @@ function positionLauncher() {
     // Clear map actions and other controls that share the bottom right corner.
     const left = launcher.getBoundingClientRect().left;
     const bottom = $('.bottom').getBoundingClientRect().top - 12;
-    const actions = $$('.screen.active :is(.restaurant-actions,.place-map-links,.place-details summary,.filter-tabs button,.leg-links,.trip-close,.driver-destination button,.trip-choice,.arrival-steps .image-zoom,.room-photo span,.room-choice,.device-action > span:not(.mi),.rules-body,.facility-controls a,.facility-sheet li,.getting-actions,.transport-actions,.ota-link-list,.place-details a)');
+    const actions = $$('.screen.active :is(.restaurant-actions,.place-map-links,.place-details summary,.filter-tabs button,.course-access a,.course-stops a,.course-enlarge,.trip-close,.driver-destination button,.trip-choice,.arrival-steps .image-zoom,.room-photo span,.room-choice,.device-action > span:not(.mi),.rules-body,.facility-controls a,.facility-sheet li,.getting-actions,.transport-actions,.ota-link-list,.place-details a)');
     const rects = actions.map(el => el.getBoundingClientRect())
       .filter(rect => rect.right > left && rect.top < bottom && rect.bottom > bottom - 180)
       .sort((a, b) => b.bottom - a.bottom);

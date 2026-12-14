@@ -20,33 +20,41 @@
     zh: { places: '处', from: '距住宿', map: '地图', official: '详细信息', empty: '没有符合条件的地点。' }, "zh-TW":{ places: "處", from: "距住宿", map: "地圖", official: "詳細資訊", empty: "沒有符合條件的地點。" },
   }[lang()] || {});
 
+  const phrases = (ko, en, ja, zh, tw) => ({ ko, en, ja, zh, 'zh-TW': tw });
+
   const courses = [
     {
-      name: { ko:'흥인지문과 동대문의 밤', en:'Heunginjimun and Dongdaemun at night', ja:'興仁之門と東大門の夜', zh:'兴仁之门与东大门夜景', 'zh-TW':'興仁之門與東大門夜景' },
+      name: phrases('동대문 야경 산책','Dongdaemun at night','東大門の夜散歩','东大门夜游','東大門夜遊'),
+      meta: phrases('동대문 · 도보','Dongdaemun · Walk','東大門 · 徒歩','东大门 · 步行','東大門 · 步行'),
+      cover: 'heunginjimun', mode: 'walk', point: '127.0095691,37.5711397',
       walks: ['8–12', '5–8', '3–5'],
       stops: ['heunginjimun', 'ddp', 'doota-mall', 'cheonggyecheon'],
     },
     {
-      name: { ko:'한양도성에서 대학로까지', en:'City walls to Daehangno', ja:'漢陽都城から大学路へ', zh:'从汉阳都城到大学路', 'zh-TW':'從漢陽都城到大學路' },
+      name: phrases('성곽길 따라 대학로까지','City wall to Daehangno','城郭沿いに大学路へ','沿城墙走到大学路','沿城牆走到大學路'),
+      meta: phrases('낙산 · 도보','Naksan · Walk','駱山 · 徒歩','骆山 · 步行','駱山 · 步行'),
+      cover: 'naksan', mode: 'walk', point: '127.0086173,37.5729295',
       walks: ['15–20', '8–12', '10–15'],
       stops: ['wall-museum', 'naksan', 'ihwa', 'daehangno'],
     },
     {
-      name: { ko:'동묘와 시장 골목', en:'Dongmyo and market alleys', ja:'東廟と市場の路地', zh:'东庙与市场小巷', 'zh-TW':'東廟與市場巷弄' },
+      name: phrases('동묘에서 광장시장까지','Dongmyo to Gwangjang Market','東廟から広蔵市場へ','从东庙到广藏市场','從東廟到廣藏市場'),
+      meta: phrases('동묘 · 도보','Dongmyo · Walk','東廟 · 徒歩','东庙 · 步行','東廟 · 步行'),
+      cover: 'gwangjang', mode: 'walk', point: '127.017712,37.573169',
       walks: ['8–12', '12–18', '10–15'],
       stops: ['dongmyo', 'toy-market', 'shopping-complex', 'gwangjang'],
     },
     {
-      name: { ko:'궁궐과 한옥 골목', en:'Palaces and hanok lanes', ja:'宮殿と韓屋の路地', zh:'宫殿与韩屋小巷', 'zh-TW':'宮殿與韓屋巷弄' },
+      name: phrases('창덕궁과 한옥 골목','Changdeokgung and hanok lanes','昌徳宮と韓屋の路地','昌德宫与韩屋小巷','昌德宮與韓屋巷弄'),
+      meta: phrases('종로 · 대중교통·도보','Jongno · Transit & walk','鐘路 · 公共交通・徒歩','钟路 · 公交及步行','鐘路 · 大眾運輸及步行'),
+      cover: 'changdeokgung', mode: 'transit', point: '126.9900257,37.5778787',
       walks: ['8–12', '5–10', '8–12'],
       stops: ['changdeokgung', 'seosulla', 'ikseon', 'insadong'],
     },
   ];
   const placesById = new Map(DATA.places.map(place => [place.id, place]));
-  const courseLabels = () => ({
-    ko: ['코스 고르기', '장소별로 보기'], en: ['Choose a route', 'Browse places'],
-    ja: ['コースを選ぶ', '場所から探す'], zh: ['选择路线', '按地点浏览'], 'zh-TW': ['選擇路線', '按地點瀏覽'],
-  }[lang()]);
+  const local = (...values) => t(phrases(...values));
+  let courseCardTop = 0;
   let selectedCourse = null;
   let category = 'all';
   let query = '';
@@ -103,76 +111,97 @@
   }
 
   function courseMarkup() {
-    const [choose, browse] = courseLabels();
-    return `<section class="tour-course-picker" aria-labelledby="tourCourseTitle">
-      <h3 id="tourCourseTitle">${esc(choose)}</h3>
-      <div class="tour-course-options">${courses.map((course, index) =>
-        `<button type="button" data-course="${index}" aria-pressed="${index === selectedCourse}" aria-controls="tourCourseDetail" aria-expanded="${index === selectedCourse}">
-          <img loading="lazy" src="${esc(placesById.get(course.stops[0]).image)}" alt="">
-          <small>COURSE ${String(index + 1).padStart(2, '0')}</small><strong>${esc(t(course.name))}</strong>
-        </button>`
-      ).join('')}</div>
-      <div class="course-detail" id="tourCourseDetail" aria-live="polite" hidden>
-        <h4></h4><ol class="tour-course-stops" id="tourCourseStops"></ol>
+    const count = DATA.places.length;
+    const skip = local(`명소 ${count}곳 보기`,`View ${count} sights`,`名所${count}件を見る`,`查看${count}个景点`,`查看${count}個景點`);
+    const title = local('하루를 엮는 네 가지 방법','Four ways to plan a day','一日をつなぐ4つのコース','四种方式，串起一天','四種方式，串起一天');
+    const directory = local('장소별로 둘러보기','Explore all places','スポットから探す','按景点浏览','依景點瀏覽');
+    const label = local('관광지 · 추천 코스','Sights & itineraries','観光・モデルコース','景点·推荐路线','景點・推薦路線');
+    const choices = courses.map((course, index) => `
+      <button type="button" class="course-choice" data-course="${index}" aria-controls="tourCourseDetail" aria-expanded="${selectedCourse === index}">
+        <img src="${esc(placesById.get(course.cover).image)}" alt="" decoding="async" loading="lazy">
+        <span class="course-caption"><strong>${esc(t(course.name))}</strong><small>${esc(t(course.meta))}</small><i aria-hidden="true"></i></span>
+      </button>`).join('');
+    return `<section class="day-courses" aria-labelledby="tourCourseTitle">
+      <div class="course-heading"><p id="tourTitle">${esc(label)}</p>
+        <button class="course-skip" type="button" aria-controls="sights-directory">${esc(skip)} <span aria-hidden="true">↓</span></button>
       </div>
-    </section><h3 class="tour-directory-title">${esc(browse)}</h3>`;
+      <h2 id="tourCourseTitle">${esc(title)}</h2>
+      <div class="course-choices">${choices}</div>
+      <div class="course-detail" id="tourCourseDetail" hidden></div>
+    </section><h2 id="sights-directory" tabindex="-1">${esc(directory)}</h2>`;
+  }
+
+  // Naver Maps uses longitude, latitude, label and two optional fields per point.
+  function firstRoute(course, stay, first) {
+    const point = (coords, name) => `${coords},${encodeURIComponent(name.replaceAll(',', '，'))},,`;
+    return `https://map.naver.com/p/directions/${point('127.0107296,37.5712691', stay)}/${point(course.point, first)}/-/${course.mode}`;
   }
 
   function renderCourse(root) {
     $$('[data-course]', root).forEach(button => {
-      const active = Number(button.dataset.course) === selectedCourse;
-      button.setAttribute('aria-pressed', String(active));
-      button.setAttribute('aria-expanded', String(active));
+      button.setAttribute('aria-expanded', String(Number(button.dataset.course) === selectedCourse));
     });
+    const detail = $('#tourCourseDetail', root);
     const course = courses[selectedCourse];
-    const detail = $('#tourCourseDetail',root);
     detail.hidden = !course;
     if (!course) {
-      $('#tourCourseStops',root).replaceChildren();
-      $('h4',detail).textContent = '';
+      detail.replaceChildren();
       return;
     }
-    $('h4',detail).textContent = t(course.name);
-    const [fromStay, walk, minutes, route, map] = {
-      ko: ['숙소 출발', '도보 약 ', '분', '길찾기', '지도'],
-      en: ['From the stay', 'Walk ≈ ', ' min', 'Directions', 'Map'],
-      ja: ['宿から', '徒歩約', '分', '経路', '地図'],
-      zh: ['从住宿出发', '步行约', '分钟', '路线', '地图'],
-      'zh-TW': ['從住宿出發', '步行約', '分鐘', '路線', '地圖'],
-    }[lang()];
-    const stops = course.stops.map(id => placesById.get(id));
-    const queryFor = place => place.id === 'cheonggyecheon' ? '청계천 오간수교' :
-      new URL(place.google).searchParams.get('query');
-    $('#tourCourseStops', root).innerHTML = stops.map((place, i) => {
-      const previous = stops[i - 1];
-      const start = previous ? t(previous.name) : fromStay;
-      const travel = previous ? walk + course.walks[i - 1] + minutes : t(place.travel);
-      const params = new URLSearchParams({
-        api: '1',
-        origin: previous ? queryFor(previous) : '서울 종로구 종로 294',
-        destination: queryFor(place),
-        travelmode: place.id === 'changdeokgung' ? 'transit' : 'walking',
-      });
-      return `<li>
-        <div class="leg-info"><span>${esc(start)} →</span> <strong>${esc(travel)}</strong></div>
-        <div class="leg-place"><img loading="lazy" src="${esc(place.image)}" alt="">
-          <div><strong>${esc(t(place.name))}</strong>
-            <div class="leg-links">
-              <a href="https://www.google.com/maps/dir/?${esc(params.toString())}" target="_blank" rel="noopener">${route} ↗</a>
-              <a href="${esc(place.google)}" target="_blank" rel="noopener">${map} ↗</a>
-            </div>
-          </div>
-        </div>
-      </li>`;
+    const first = placesById.get(course.stops[0]);
+    const firstName = t(first.name);
+    const stay = lang() === 'ko' ? '익스테이 동대문' : 'EXTAY DONGDAEMUN';
+    const directions = local('네이버 길찾기','Naver route','NAVERルート','NAVER路线','NAVER路線');
+    const map = local('지도','Map','地図','地图','地圖');
+    const close = local('코스 다시 고르기','Choose again','コースを選び直す','重选路线','重選路線');
+    const enlarge = local('코스 사진 확대','Enlarge course photo','コース写真を拡大','放大路线照片','放大路線照片');
+    const walk = m => local(`도보 약 ${m}분`,`Walk ${m} min`,`徒歩約${m}分`,`步行约${m}分钟`,`步行約${m}分鐘`);
+    const stops = course.stops.map((id, i) => {
+      const place = placesById.get(id);
+      const name = esc(t(place.name));
+      const leg = course.walks[i];
+      return `<li><a href="${esc(place.naver)}" target="_blank" rel="noopener noreferrer" aria-label="${name} · ${map}">
+        <span class="course-sequence" aria-hidden="true">${i+1}</span><span>${name}</span>
+        <span class="course-map-label"><span class="mi" aria-hidden="true">location_on</span>${map}</span></a>
+        ${leg ? `<span class="course-leg">${walk(leg)}</span>` : ''}</li>`;
     }).join('');
+    detail.innerHTML = `<header><h3 tabindex="-1">${esc(t(course.name))}</h3>
+      <button type="button" class="course-close"><span aria-hidden="true">↑</span>${close}</button></header>
+      <div class="course-access">
+        <p><span>${stay} →</span> <strong>${esc(firstName)}</strong></p>
+        <span class="course-access-summary">${esc(t(first.travel))}</span>
+        <a href="${esc(firstRoute(course,stay,firstName))}" target="_blank" rel="noopener noreferrer" aria-label="${stay} → ${esc(firstName)} · ${directions}">${directions}<span aria-hidden="true">↗</span></a>
+      </div>
+      <ol class="course-stops">${stops}</ol>
+      <button class="course-enlarge" type="button" data-fullscreen-image="${esc(placesById.get(course.cover).image)}" data-fullscreen-title="${esc(t(course.name))}">
+        <span class="mi" aria-hidden="true">image</span>${enlarge}</button>`;
+    $('.course-close', detail).onclick = () => chooseCourse(root, null);
+  }
+
+  function scrollToCourse(element, top) {
+    element.focus({preventScroll:true});
+    const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
+    window.scrollBy({top:element.getBoundingClientRect().top - top, behavior});
+  }
+
+  function chooseCourse(root, button) {
+    const previous = $('.course-choice[aria-expanded="true"]', root);
+    const headerBottom = $('.top').getBoundingClientRect().bottom;
+    selectedCourse = button && button !== previous ? Number(button.dataset.course) : null;
+    if (selectedCourse !== null) courseCardTop = button.getBoundingClientRect().top;
+    renderCourse(root);
+    if (selectedCourse !== null) {
+      scrollToCourse($('#tourCourseDetail h3', root), headerBottom + 12);
+    } else if (previous) {
+      const limit = $('.bottom').getBoundingClientRect().top - previous.getBoundingClientRect().height - 4;
+      scrollToCourse(previous, Math.max(headerBottom + 4, Math.min(courseCardTop, limit)));
+    }
   }
 
   function renderTours() {
     const root = $('#toursContent');
     if (!root) return;
     const l = labels();
-    $('#tourTitle').textContent = t({ko:'관광지 · 추천 코스', en:'Sights & itineraries', ja:'観光・モデルコース', zh:'景点·推荐路线', 'zh-TW':'景點・推薦路線'});
-    $('#tourSummary').textContent = t(DATA.summary);
     root.innerHTML = `${courseMarkup()}<div class="restaurants-controls">
       <div class="restaurants-filter" role="group" aria-label="${esc(t(DATA.title))}">${DATA.categories.map((item) => `<button class="restaurant-chip ${item.id === category ? 'active' : ''}" type="button" data-tour-category="${esc(item.id)}" aria-pressed="${item.id===category}">${esc(t(item.label))}</button>`).join('')}</div>
       <label class="restaurant-search"><span class="mi">search</span><input id="tourSearch" type="search" value="${esc(query)}" placeholder="${esc(t(DATA.searchPlaceholder))}"></label>
@@ -182,16 +211,11 @@
     <div class="restaurants-list" id="tourCards"></div>
     <div class="restaurants-empty" id="toursEmpty">${esc(l.empty)}</div>`;
     $$('[data-course]', root).forEach(button => {
-      button.onclick = () => {
-        const next = Number(button.dataset.course);
-        selectedCourse = next === selectedCourse ? null : next;
-        renderCourse(root);
-        const detail = $('#tourCourseDetail',root);
-        if (!detail.hidden && detail.getBoundingClientRect().top > innerHeight - 250) {
-          $('.tour-course-options',root).scrollIntoView({block:'start',behavior:'instant'});
-        }
-      };
+      button.onclick = () => chooseCourse(root, button);
     });
+    $('.course-skip', root).onclick = () => {
+      scrollToCourse($('#sights-directory', root), $('.top').getBoundingClientRect().bottom + 12);
+    };
     renderCourse(root);
     $$('[data-tour-category]', root).forEach((button) => {
       button.onclick = () => {
