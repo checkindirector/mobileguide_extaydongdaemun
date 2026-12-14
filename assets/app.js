@@ -1213,7 +1213,7 @@ $('.chat-head p').textContent=ui.scope;$$('.suggestion').forEach((button,index)=
 }
 function renderGuestHelp() {
   const heading = phrase('안내가 더 필요하신가요?', 'Need a little help?', 'お困りですか？', '需要更多帮助吗？', '需要更多協助嗎？');
-  for (const name of ['wifi', 'appliances', 'facilities', ...servicePages, 'rules', 'guidebook']) {
+  for (const name of ['wifi', 'facilities', ...servicePages, 'rules', 'guidebook']) {
     const screen = screens.get(name);
     let help = $('.guide-help', screen);
     if (!help) {

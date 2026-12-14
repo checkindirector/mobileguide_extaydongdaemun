@@ -2411,8 +2411,6 @@ body.is-transport .app { overflow: clip; }
   .trip-facts b { letter-spacing:-.035em; }
 }
 .guide-help h3 { margin:0 0 12px; color:var(--signature); font-size:18px; line-height:1.4; font-weight:800; }
-[data-screen="appliances"] .appliances-hero { min-height: clamp(136px, 18svh, 210px); padding: 20px; }
-[data-screen="appliances"] .appliances-hero .page-title { font-size: clamp(26px, 8vw, 38px); }
 #facilitiesContent .device-summary { margin-bottom: 18px; }
 #appliancesContent .device-actions { margin: 0; gap: 12px; }
 .device-action {
@@ -2455,7 +2453,6 @@ body.is-transport .app { overflow: clip; }
 .device-action .mi { flex: none; font-size: 18px; color: var(--accent); }
 .device-action:focus-visible { outline: 2px solid var(--signature); outline-offset: 2px; }
 @media (max-height: 780px) {
-  [data-screen="appliances"] .appliances-hero { min-height: 110px; padding: 16px; margin-bottom: 14px; }
   .facility-drawing { height: clamp(60px, 18vw, 78px); padding-top: 3px; }
 }
 @media (hover:hover) {
