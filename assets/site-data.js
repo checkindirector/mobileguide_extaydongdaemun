@@ -17,12 +17,19 @@
   const wifiHelp = L('비밀번호는 숙소 안내 또는 예약 플랫폼 메시지로 확인해 주세요.', 'Check the on-site instructions or message us through your booking platform for the password.', 'パスワードは館内案内で確認するか、ご予約先のメッセージからお問い合わせください。', '密码请查看店内说明，或通过预订平台联系住宿。', '密碼請查看館內說明，或透過訂房平台聯繫住宿。');
   const editorial = {
     title: L('흥인지문 곁에서 머무는 하루', 'A stay by Heunginjimun Gate', '興仁之門のそばに泊まる', '在兴仁之门旁住一晚', '在興仁之門旁住一晚'),
+    headline: L(
+      '낮에는 시장 골목,\n밤에는 흥인지문',
+      'Market lanes by day,\nHeunginjimun by night',
+      '昼は市場の路地へ、\n夜は興仁之門へ',
+      '白天逛市场小巷，\n夜晚看兴仁之门',
+      '白天逛市場小巷，\n夜晚看興仁之門'
+    ),
     intro: L(
-      '동대문역 6번 출구 앞, 선일빌딩 4층에 열한 개의 객실이 있습니다. 저녁에는 숙소를 나서서 불을 밝힌 흥인지문까지 걸어 보세요.',
-      'Our eleven rooms are on the fourth floor of Sunil Building, just outside Exit 6 of Dongdaemun Station. Take an evening stroll to see Heunginjimun Gate lit up.',
-      '東大門駅6番出口の目の前、ソニルビル4階に全11室。夜はライトアップされた興仁之門まで歩いてみませんか。',
-      '东大门站6号出口正对面的 Sunil 大厦4楼有11间客房。入夜后，步行到兴仁之门欣赏灯光下的城门。',
-      '東大門站6號出口正對面的 Sunil 大樓4樓有11間客房。入夜後，步行到興仁之門欣賞燈光下的城門。'
+      '동대문 시장을 둘러본 뒤 방에서 잠시 쉬어 가세요. 해가 지면 불을 밝힌 흥인지문까지 가볍게 산책하기 좋습니다.',
+      'After exploring Dongdaemun Market, take a break in your room. At dusk, stroll over to see Heunginjimun Gate light up.',
+      '東大門市場を歩いたら、お部屋でひと休み。日が暮れたら、ライトアップされた興仁之門まで散歩に出かけてみませんか。',
+      '逛完东大门市场，回房间歇一歇。傍晚再出门散步，去看看亮起灯光的兴仁之门。',
+      '逛完東大門市場，回房間歇一歇。傍晚再出門散步，去看看亮起燈光的興仁之門。'
     ),
   };
   const room = L('객실 전경', 'Room interior', '客室全景', '客房全景', '客房全景');

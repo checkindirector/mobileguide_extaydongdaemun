@@ -322,7 +322,7 @@ function renderPhotoSources() {
 }
 
 function renderEditorial() {
-  $('#homeEditorialTitle').textContent = t(D.editorial.title);
+  $('#homeEditorialTitle').textContent = t(D.editorial.headline);
   $('#homeEditorialIntro').textContent = t(D.editorial.intro);
 }
 
@@ -544,10 +544,10 @@ function renderCheckin() {
   root.innerHTML = '<div class="stay-jumps">' + jumps + '</div>' +
     screenLink('transport', menuIcon('location_on', '') + '<span>' + esc(t(D.address)) + '<small>' +
       esc(t(D.station)) + '</small></span>' + menuIcon('chevron_right', ''), 'stay-address') +
+    card('stay-bags', D.luggage.label, 'luggage', 'LUGGAGE STORAGE', '<p>' + esc(t(D.luggage.value)) + '</p>') +
     card('stay-in', self.title, 'login', 'SELF CHECK-IN', steps(self.steps) +
       imageFigure(checkin.kioskImage, t(self.title))) +
     kioskHelp() +
-    card('stay-bags', D.luggage.label, 'luggage', 'LUGGAGE STORAGE', '<p>' + esc(t(D.luggage.value)) + '</p>') +
     card('stay-out', checkout.title, 'logout', 'DEPARTURE', '<p class="page-sub">' + esc(t(checkout.summary)) +
       '</p>' + checkout.sections.map(s => '<h4>' + esc(t(s.title)) + '</h4>' + steps(s.steps)).join(''));
   setStayTab('stay-in');
@@ -1046,11 +1046,11 @@ const roomTypes = [
   { id:'twin', photos:['006','008'],
     title:['스탠다드 트윈룸','Standard Twin Room','スタンダード ツインルーム','标准双床间','標準雙床房'] },
   { id:'queen', photos:['001','011','016','002','010','003','020'],
-    title:['스탠다드 퀸룸 - 퀸침대 2개','Standard Queen Room with Two Queen Beds','スタンダード クイーンルーム クイーンベッド2台','标准大号床间（两张大号床）','標準加大雙人床房（兩張加大雙人床）'] },
+    title:['스탠다드 퀸룸','Standard Queen Room','スタンダード クイーンルーム','标准大号床间','標準加大雙人床房'] },
   { id:'deluxe', photos:['017','036','046','018','019'],
     title:['디럭스 퀸룸','Deluxe Queen Room','デラックス クイーンルーム','豪华大号床间','豪華加大雙人床房'] },
   { id:'triple', photos:['triple-room','triple-sofa','009'],
-    title:['트리플룸 - 도시 전망','Triple Room with City View','トリプルルーム シティビュー','市景三人间','市景三人房'] }
+    title:['트리플룸','Triple Room','トリプルルーム','三人间','三人房'] }
 ];
 const galleryGroups = D.galleryCategories.map(group => {
   if (group.id !== 'rooms') return group;
@@ -1069,6 +1069,14 @@ const albumName = album => album.title ? phrase(...album.title) : t(album.label)
 const currentGalleryItems = () => galleryRoom?.items || [];
 let galleryRoom = null;
 
+// Line drawings for the four room choices. Shared spaces keep the list layout.
+const roomMarks = {
+  twin: 'M4 5v23M28 5v23M4 12h24M4 24h24M4 8h6q3 0 3 4M4 20h6q3 0 3 4M19 8v20M25 8v20M19 16h6m-6 4h6',
+  queen: 'M4 17V9q0-3 3-3h18q3 0 3 3v8M7 17v-4q0-2 2-2h4q3 0 3 3v3m0-3q0-3 3-3h4q2 0 2 2v4M5 17h22q3 0 3 3v4H2v-4q0-3 3-3ZM5 24v3m22-3v3',
+  deluxe: 'M4 18v-7q0-3 3-3h10M7 18v-3q0-2 2-2h4q3 0 3 3v2m0-2q0-3 3-3h1M5 18h22q3 0 3 3v3H2v-3q0-3 3-3ZM5 24v3m22-3v3M25 2q0 6 6 6-6 0-6 6 0-6-6-6 6 0 6-6Z',
+  triple: 'M5 14v-3q0-4 4-4h14q4 0 4 4v3M12 7v11M20 7v11M7 18h18m-18 0v-2a2.5 2.5 0 0 0-5 0v5q0 3 3 3h22q3 0 3-3v-5a2.5 2.5 0 0 0-5 0v2M6 24v3m20-3v3'
+};
+
 function renderGallery() {
   const directory = $('#roomDirectory');
   const magazine = $('#galleryMagazine');
@@ -1084,6 +1092,7 @@ function renderGallery() {
       url.searchParams.set('room', album.id);
       return `<a class="room-choice" data-go="gallery" data-room="${album.id}" href="${esc(url.href)}">
         <img src="${esc(album.items[0][0])}" alt="" loading="lazy">
+        ${roomMarks[album.id] ? '<svg class="room-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="'+roomMarks[album.id]+'"/></svg>' : ''}
         <span><strong>${esc(albumName(album))}</strong></span>
         ${menuIcon('chevron_right','')}</a>`;
     };
