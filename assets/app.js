@@ -238,8 +238,8 @@ function renderActiveNavigation(name) {
   const labels = menuText();
   const index = menuEntries.findIndex(([destination]) => destination === name);
   const title = index >= 0 ? labels.entries[index][0] : {
-    airport: labels.travel[1],
-    'airport-departure': labels.travel[3],
+    airport: tripTitle(false),
+    'airport-departure': tripTitle(true),
     facilities: labels.facilities[1],
     trash: labels.facilities[2],
     booking: labels.booking,
@@ -266,23 +266,32 @@ function renderActiveNavigation(name) {
   });
 }
 
+const tripTitle = departing => departing
+  ? phrase('숙소에서 공항','EXTAY to airport','宿から空港へ','从住宿前往机场','從住宿前往機場')
+  : phrase('공항에서 숙소','Airport to EXTAY','空港から宿へ','从机场前往住宿','從機場前往住宿');
+
 function renderAirportChoice() {
-  const [, arrive, arriveDirection, depart, departDirection] = menuText().travel;
-  $('#airportChoiceTitle').textContent = phrase('인천·김포공항 교통편','Incheon & Gimpo airport transfers','仁川・金浦空港アクセス','仁川、金浦机场交通','仁川、金浦機場交通');
-  $('#airportChoiceSummary').textContent = phrase('어디로 가시나요?', 'Where are you headed?', 'どちらへ向かいますか？', '您要去哪里？', '您要去哪裡？');
-  $('#arrivalTitle').textContent = arrive;
-  $('#departureTitle').textContent = depart;
-  const choice = (name, icon, title, subtitle) => screenLink(name,
-    `<span class="airport-destination-icon">${icon}</span>
-    <span class="airport-choice-label"><strong>${esc(title)}</strong><small>${esc(subtitle)}</small></span>
-    <span class="airport-choice-chevron" aria-hidden="true">›</span>`, 'airport-destination-link');
-  const choices = choice('airport', navIcon('home'), arrive, arriveDirection) +
-    choice('airport-departure', airportIllustration('departure'), depart, departDirection);
-  for (const nav of $$('.airport-choice-list')) {
+  const u = airportLabels();
+  const [, , arrival, , departure] = menuText().travel;
+  $('#airportChoiceTitle').textContent = pageLabel('airport-transfers');
+  $('#airportChoiceSummary').textContent = u.choose;
+  $('#arrivalTitle').textContent = tripTitle(false);
+  $('#departureTitle').textContent = tripTitle(true);
+  $('#arrivalSummary').textContent = arrival;
+  $('#departureSummary').textContent = departure;
+  const choices = [false,true].map(departing => {
+    const home = menuIcon('home','');
+    const start = departing ? home : airportIllustration('arrival');
+    const end = departing ? airportIllustration('departure') : home;
+    return screenLink(departing ? 'airport-departure' : 'airport',
+      `<span class="trip-direction" aria-hidden="true">${start}${menuIcon('arrow_forward','')}${end}</span>
+        <strong>${esc(tripTitle(departing))}</strong><small>${esc(departing ? u.departure : u.arrival)} ›</small>`, 'trip-choice');
+  }).join('');
+  for (const nav of $$('.trip-choices')) {
     nav.setAttribute('aria-label', pageLabel('airport-transfers'));
     nav.innerHTML = choices;
   }
-  $$('.airport-access-copy strong').forEach(title => title.textContent = pageLabel('airport-transfers'));
+  $('.airport-access-copy strong').textContent = pageLabel('airport-transfers');
   $('.getting-section .airport-access-card').href = guideUrl('airport-transfers');
 }
 
@@ -344,7 +353,7 @@ function renderEditorial() {
 function renderHome(){renderEditorial();const x=c();$('#essentialsMap').href=lang==='ko'?D.maps.naver:D.maps.google;const heroEyebrow=$('.landing-hero .eyebrow');if(heroEyebrow)heroEyebrow.textContent=t(D.heroSubtitle);const gallerySub=$('.previous-gallery-subtitle');if(gallerySub)gallerySub.textContent=pageLabel('gallery');const galleryHeadline=$('.gallery-head h2');if(galleryHeadline)galleryHeadline.textContent=pageLabel('gallery');$('#aiTitle').textContent=x.ask;$('#conciergeAskInput').placeholder=x.placeholder;
   $('#quickAccessTitle').textContent = x.quickTitle;
   $$('.quick-tile b').forEach((label, index) => label.textContent = index === 3 ? pageLabel('wifi') : x.quick[index]);
-  $('.essentials-title').textContent=x.essTitle;$('.essentials-sub').textContent=x.essSub;$$('.essentials-link span:first-child').forEach((e,i)=>e.textContent=x.links[i]);const gh=$('.home-gallery-head h2');if(gh)gh.textContent=pageLabel('gallery');const ga=$('.home-gallery-all');if(ga)ga.textContent=x.all;const homeGallery=D.homeGallery||D.gallery;$$('.previous-gallery-mosaic img').forEach((e,i)=>{if(homeGallery[i]){e.src=homeGallery[i][0];e.alt=t(homeGallery[i][1])}});$('.getting-title').textContent=x.location;$$('.getting-actions a span:last-child').forEach((e,i)=>e.textContent=[x.naverMap,x.googleMap][i]);$('.nearby-title').textContent=pageLabel('restaurants');$('.nearby-all span:first-child').textContent=phrase('맛집 · 카페 전체 보기','All food & cafés','グルメ・カフェをすべて見る','查看所有美食与咖啡馆','查看所有美食與咖啡館');$('.stay-guide-title').textContent=x.often;$('#homeAddress').textContent=t(D.address);$('#homeStation').textContent=t(D.station);$('#homeContact').textContent=t(D.contact);const homeHelp=D.pages.checkin.sections.find(s=>!s.steps),homeHelpTitle=$('#homeHelpTitle');if(homeHelp&&homeHelpTitle)homeHelpTitle.textContent=t(homeHelp.title);
+  $('.essentials-title').textContent=x.essTitle;$('.essentials-sub').textContent=x.essSub;$$('.essentials-link span:first-child').forEach((e,i)=>e.textContent=x.links[i]);const gh=$('.home-gallery-head h2');if(gh)gh.textContent=pageLabel('gallery');const ga=$('.home-gallery-all');if(ga)ga.textContent=x.all;const homeGallery=D.homeGallery||D.gallery;$$('.previous-gallery-mosaic img').forEach((e,i)=>{if(homeGallery[i]){e.src=homeGallery[i][0];e.alt=t(homeGallery[i][1])}});$('.getting-title').textContent=x.location;$$('.getting-actions a span:last-child').forEach((e,i)=>e.textContent=[x.naverMap,x.googleMap][i]);$('.nearby-title').textContent=pageLabel('restaurants');$('.nearby-all span:first-child').textContent=phrase('맛집 · 카페 전체 보기','All food & cafés','グルメ・カフェをすべて見る','查看所有美食与咖啡馆','查看所有美食與咖啡館');$('.stay-guide-title').textContent=x.often;$('#homeAddress').textContent=t(D.address);$('#homeStation').textContent=t(D.station);$('#homeContact').textContent=t(D.contact);
   $('#stationNote').textContent = t(D.station);
   $('#essentialsGrid').innerHTML = D.essentials.map(item =>
     `<button class="essential-item" type="button" data-go="checkin" data-section="${item.section}">
@@ -429,7 +438,7 @@ function rememberVisit() {
       break;
     case 'airport':
     case 'airport-departure':
-      state.airport = selectedAirport;
+      state.airport = $('.airport-picker input:checked',screen)?.value;
       break;
   }
   visits.set(currentEntry, state);
@@ -447,7 +456,10 @@ function restoreVisit(name, state) {
     galleryCategory = state.gallery;
     renderGallery();
   }
-  if (state.airport != null) airportSelectors.forEach(select => select(state.airport));
+  if (state.airport) {
+    const choice = $$('.airport-picker input',screens.get(name)).find(input => input.value === state.airport);
+    if (choice) choice.checked = true;
+  }
   $$('details', screens.get(name)).forEach((item, i) => { item.open = !!state.open[i]; });
 }
 
@@ -469,7 +481,10 @@ function renderBookingLinks() {
   const linkMarkup = otaLinksMarkup();
   const bookingUrl = guideUrl('booking');
   $$('a[data-go="booking"]').forEach(link => link.href = bookingUrl);
-  $('#heroBookingLabel').textContent = labels.title;
+  $('#homeBookingTitle').textContent = phrase('객실 예약','Book a room','客室を予約','预订客房','預訂客房');
+  $('#homeInquiryTitle').textContent = phrase('예약 문의','Booking inquiries','予約のお問い合わせ','预订咨询','訂房諮詢');
+  $('#homeBookingOptions').setAttribute('aria-label', platforms);
+  $('#homeBookingOptions').innerHTML = linkMarkup;
   $('#bookingTitle').textContent = labels.title;
   $('#bookingSummary').textContent = labels.summary;
   $('#bookingOptions').setAttribute('aria-label', platforms);
@@ -539,211 +554,266 @@ function renderCheckin() {
   });
 }
 
-function renderTransport() {
-  const p = D.pages.transport;
-  renderAirportChoice();
-  $('.transport-hero h2').textContent = menuText().entries[3][0];
-  $('.transport-hero p:last-child').textContent = t(D.station);
-  const destination = `<div class="arrival-start">
-    <strong>${esc(t(D.address))}</strong>
-    <div class="arrival-actions">
-      <a href="${esc(D.maps.naver)}" target="_blank" rel="noopener noreferrer">${esc(c().naverMap)}</a>
-      <a href="${esc(D.maps.google)}" target="_blank" rel="noopener noreferrer">${esc(c().googleMap)}</a>
-      <button type="button" data-copy="${esc(t(D.address))}">${menuIcon('content_copy', '')}${esc(t(D.ui.copy))}</button>
-    </div>
-  </div>`;
-  const station = p.walk.map((step, i) =>
-    `<article class="arrival-step">
-      ${imageFigure(step.image, t(step.title))}
-      <div><small>STEP ${i + 1}</small><h3>${esc(t(step.title))}</h3><p>${esc(t(step.body))}</p></div>
-    </article>`
-  ).join('');
-  const taxiText = `<p>기사님, 여기로 가 주세요.</p><strong>${esc(D.address.ko).replace(', ', ',<br>')}</strong>
-    <p>익스테이 동대문<br>동대문역 6번 출구 앞</p>`;
-  const taxi = `<section class="taxi-card" id="taxiInfo" tabindex="-1">
-    <h3>${menuIcon('local_taxi', '')}${esc(t(D.taxi.title))}</h3>
-    <div class="taxi-text" lang="ko">${taxiText}</div>
-    <div class="taxi-actions">
-      <button type="button" data-copy="${esc(D.address.ko)}">${esc(t(D.taxi.copy))}</button>
-      <button type="button" id="expandTaxi" aria-haspopup="dialog">${esc(t(D.taxi.expand))}</button>
-    </div>
-  </section>`;
-  $('#transportContent').innerHTML = destination +
-    `<nav class="section-shortcuts" aria-label="${esc(pageLabel('transport'))}">
-      <button type="button" aria-controls="walkPhotos">${phrase('입구 사진','Entrance','入口写真','入口照片','入口照片')}</button>
-      <button type="button" aria-controls="taxiInfo">${phrase('택시 주소','Taxi address','タクシー','出租车地址','計程車地址')}</button>
-      <button type="button" aria-controls="arrivalParking">${phrase('주차','Parking','駐車場','停车','停車')}</button>
-    </nav>` +
-    '<section id="walkPhotos" tabindex="-1">' + station + '</section>' + taxi + `<div id="arrivalParking" tabindex="-1">${parkingGuideMarkup()}</div>`;
-  $('#taxiDialogTitle').textContent = t(D.taxi.title);
-  $('#taxiDestination').innerHTML = taxiText;
-  $('#closeTaxi').setAttribute('aria-label', t(D.taxi.close));
-  $$('.section-shortcuts button').forEach(button => {
-    button.onclick = () => {
-      const target = document.getElementById(button.getAttribute('aria-controls'));
-      const details = $('details', target);
-      if (details) details.open = true;
-      target.focus({preventScroll:true});
-      target.scrollIntoView({behavior:reduceMotion ? 'instant' : 'smooth', block:'start'});
-    };
-  });
-  $('#expandTaxi').onclick = () => $('#taxiDialog').showModal();
-  renderAirportRoutes($('#arrivalContent'), p.sections, false);
-  renderAirportRoutes($('#departureContent'), D.pages.departure.groups, true);
+function travelLink(url, title, icon = 'map', primary = false) {
+  return `<a class="hotel-btn${primary ? ' primary' : ''}" href="${esc(url)}" target="_blank" rel="noopener noreferrer">
+    ${menuIcon(icon,'')}<span>${esc(title)}</span></a>`;
 }
 
-let selectedAirport = 0;
-const airportSelectors = new Map();
+function directionsUrl(origin, destination, travelmode) {
+  const params = new URLSearchParams({api:'1', origin, destination, travelmode});
+  return 'https://www.google.com/maps/dir/?' + params;
+}
+
+function copyButton(address, label) {
+  return `<button class="hotel-btn" type="button" data-copy="${esc(address)}">${menuIcon('content_copy','')}${esc(label)}</button>`;
+}
+
+const arrivalNav = $('.arrival-switch');
+const arrivalStack = $('#transportContent');
+function syncArrivalNav() {
+  if (!screens.get('transport').classList.contains('active')) return;
+  const header = $('.top').offsetHeight;
+  const navHeight = arrivalNav.offsetHeight;
+  const screen = screens.get('transport');
+  for (const [key, value] of [['--arrival-top',header],['--arrival-tabs',navHeight]]) {
+    if (screen.style.getPropertyValue(key) !== value + 'px') screen.style.setProperty(key, value + 'px');
+  }
+  const links = $$('a', arrivalNav);
+  const threshold = arrivalNav.getBoundingClientRect().bottom + 12;
+  const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+  const selected = atEnd ? links.at(-1) : links.filter(a =>
+    document.getElementById(a.getAttribute('aria-controls')).getBoundingClientRect().top <= threshold
+  ).at(-1) || links[0];
+  const previous = $('[aria-current]',arrivalNav);
+  if (previous !== selected) {
+    previous?.removeAttribute('aria-current');
+    selected?.setAttribute('aria-current','location');
+  }
+}
+
+function renderTransport() {
+  const p = D.pages.transport;
+  const parking = D.parking;
+  const labels = menuText().entries[3];
+  const walk = phrase('동대문역 도보','Station walk','駅から徒歩','车站步行','車站步行');
+  const entrance = phrase('건물 입구','Entrance','建物入口','大楼入口','大樓入口');
+  const parkingLabel = phrase('주차·엘리베이터','Parking & lift','駐車・エレベーター','停车与电梯','停車與電梯');
+  const elevator = phrase('입구 안쪽 계단을 몇 칸 올라가 엘리베이터로 4층에 오세요.', 'Climb the few steps inside the entrance and take the lift to 4F.', '入口の階段を数段上がり、エレベーターで4階へお越しください。', '进门后上几级台阶，再乘电梯到4楼。', '進門後上幾級台階，再搭電梯到4樓。');
+  $('#transportTitle').textContent = labels[0];
+  $('#transportTitle + p').textContent = labels[1];
+  arrivalNav.setAttribute('aria-label',labels[0]);
+  arrivalNav.innerHTML = [['station-walk',walk],['entrance',entrance],['arrivalParking',parkingLabel]]
+    .map(([id,title]) => `<a href="#${id}" aria-controls="${id}">${esc(title)}</a>`).join('');
+  const brand = lang === 'ko' ? '익스테이 동대문' : 'EXTAY Dongdaemun';
+  const place = (icon,label,value) => `${menuIcon(icon,'')}<div><small>${label}</small><b>${esc(value)}</b></div>`;
+  const destination = `<article class="transport-card transport-destination-card"><div class="destination-graphic">
+    <div class="destination-pin">${place('location_on','DESTINATION',brand)}</div>
+    <div class="destination-grid">
+      <div class="destination-chip">${place('pin_drop','ADDRESS',t(D.address))}</div>
+      <div class="destination-chip">${place('subway','SUBWAY',t(D.station))}</div>
+    </div>
+    <div class="transport-actions">${travelLink(D.maps.naver,c().naverMap,'location_on',true)}${travelLink(D.maps.google,c().googleMap)}</div>
+    <div class="arrival-taxi">
+      <p lang="ko">${esc(D.address.ko)}</p>
+      ${copyButton(D.address.ko,phrase('택시용 주소 복사','Copy taxi address','タクシー用住所をコピー','复制出租车地址','複製計程車地址'))}
+      <button type="button" class="hotel-btn" id="expandTaxi" aria-haspopup="dialog">${menuIcon('search','')}${esc(t(D.taxi.expand))}</button>
+    </div>
+    <p class="arrival-stairs">${menuIcon('directions_walk','')}<span>${esc(elevator)}</span></p>
+  </div></article>`;
+  const card = (id,icon,title,content) => `<article class="checkin-card guide-card" id="${id}" tabindex="-1">
+    <div class="checkin-card-header"><span class="checkin-card-icon">${menuIcon(icon,'')}</span>
+      <div class="airport-copy"><h3>${esc(title)}</h3></div></div>${content}</article>`;
+  const walkTitle = phrase('동대문역 6번 출구 바로 앞','Just outside Dongdaemun Exit 6','東大門駅6番出口の正面','东大门站6号出口正前方','東大門站6號出口正前方');
+  const walkSteps = [
+    phrase('1호선이나 4호선 동대문역에서 내려 6번 출구로 나오세요.', 'Take Line 1 or 4 to Dongdaemun Station and use Exit 6.', '1・4号線の東大門駅で降りて、6番出口へお進みください。', '乘1号线或4号线至东大门站，从6号出口出站。', '搭1號線或4號線至東大門站，從6號出口出站。'),
+    t(p.walk[0].body)
+  ];
+  const map = directionsUrl('서울 동대문역 6번 출구','서울 종로구 종로 294 선일빌딩','walking');
+  const walking = card('station-walk','directions_walk',walkTitle,
+    `<div class="checkin-card-body guide-card-body">${steps(walkSteps)}
+      <p class="walk-distance">${esc(t(p.destination.landmark))}</p>
+      <div class="transport-actions">${travelLink(map,phrase('지도에서 도보 경로 보기','Walking directions','地図で徒歩ルートを見る','查看步行路线','查看步行路線'),'directions_walk')}</div></div>`);
+  const photos = card('entrance','directions_walk',phrase('건물에서 입구 찾기','Finding the entrance','建物の入口を探す','找到大楼入口','找到大樓入口'),
+    `<ol class="arrival-steps">${p.walk.map((step,i) => `<li>
+      <div class="arrival-step-copy"><span class="arrival-step-number" aria-hidden="true">${i+1}</span>
+        <div><h4>${esc(t(step.title))}</h4><p>${esc(t(step.body))}</p></div></div>
+      ${imageFigure(step.image,t(step.title))}</li>`).join('')}</ol>`);
+  const park = card('arrivalParking','local_parking',parkingLabel,
+    `<div class="checkin-card-body guide-card-body"><p><strong>${esc(t(parking.onSite))}</strong> · ${esc(t(parking.intro))}</p>
+    ${parking.places.map(item=>`<p>${esc(t(item.name))}<br>${esc(t(item.address))}<br>${esc(t(item.note))}</p>`).join('')}
+    <p>${esc(elevator)}</p></div>`);
+  arrivalStack.innerHTML = destination + walking + photos + park +
+    screenLink('airport-transfers',esc(pageLabel('airport-transfers'))+menuIcon('chevron_right',''),'stay-info-link');
+  $('#taxiDialogTitle').textContent = t(D.taxi.title);
+  $('#taxiDestination').innerHTML = `<p>기사님, 여기로 가 주세요.</p><strong>${esc(D.address.ko)}</strong>
+    <p>익스테이 동대문<br>동대문역 6번 출구 앞</p>`;
+  $('#closeTaxi').setAttribute('aria-label', t(D.taxi.close));
+  $('#expandTaxi').onclick = () => $('#taxiDialog').showModal();
+  arrivalNav.onclick = event => {
+    const link = event.target.closest('a[aria-controls]');
+    if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    syncArrivalNav();
+    const target = document.getElementById(link.getAttribute('aria-controls'));
+    target.focus({preventScroll:true});
+    target.scrollIntoView({block:'start',behavior:'instant'});
+    syncArrivalNav();
+  };
+  syncArrivalNav();
+  renderAirportChoice();
+  renderAirportRoutes($('#arrivalContent'), false);
+  renderAirportRoutes($('#departureContent'), true);
+}
+
 
 const airportIllustrations={
   rail:'<path class="airport-icon-wash" d="M14 9h20v20H14z"/><rect x="11" y="6" width="26" height="31" rx="7"/><path d="M17 6V3h14v3M11 23h26M24 12v11M17 12h14M16 37l-5 7M32 37l5 7M15 41h18"/><circle cx="18" cy="30" r="1.5"/><circle cx="30" cy="30" r="1.5"/>',
   bus:'<path class="airport-icon-wash" d="M13 12h22v14H13z"/><rect x="10" y="6" width="28" height="34" rx="5"/><path d="M16 6V3h16v3M15 12h18v14H15zM24 12v14M6 15v9M42 15v9M6 19h4M38 19h4M15 40v4M33 40v4M17 35h14"/><path d="M14 31h4M30 31h4"/>',
   taxi:'<path class="airport-icon-wash" d="m15 14-4 12h26l-4-12Z"/><path d="m8 26 5-13h22l5 13M8 26h32v12H8zM7 23H4M41 23h3M18 13V8h12v5M24 17v9M12 38v5h5v-5M31 38v5h5v-5M13 31h4M31 31h4M21 33h6"/>',
+  arrival:'<path class="airport-icon-wash" d="m7 12 14 9 15-2 5 4-18 5-9-6Z"/><path d="m5 11 5 1 10 8 14-1 7 5-17 5-10-7-7-1-2-10ZM21 21l-2 9 4 1 7-10M6 40h36M32 34l5 3 3-5"/>',
   departure:'<path class="airport-icon-wash" d="m6 23 7 3 22-14 6 2-12 15-16 4Z"/><path d="m5 23 5-1 6 3 18-13 8 2-14 16-15 4-6-5-2-6ZM21 22l-5-10 4-2 10 6M6 40h36M33 5h7v7M33 12l7-7"/>'
 };
 const airportIllustration=id=>`<svg class="airport-illustration" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${airportIllustrations[id]}</svg>`;
-const airportRouteArrow=()=>'<svg viewBox="0 0 32 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 8h28m-7-6 7 6-7 6"/></svg>';
 const airportFactIcon=id=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${id==='fare'?'<circle cx="12" cy="12" r="9"/><path d="m6.5 8 2.75 9L12 9l2.75 8 2.75-9M6 12h12"/>':'<circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/>'}</svg>`;
 
 function airportLabels() {
   return {
-    changeDirection:phrase('방향 다시 선택','Change direction','行き先を選び直す','重新选择方向','重新選擇方向'),
-    routeShow:phrase('경로 보기','View route','ルートを見る','查看路线','查看路線'),
-    routeHide:phrase('경로 접기','Hide route','ルートを閉じる','收起路线','收起路線'),
-    routeClose:phrase('경로 접고 교통편 비교하기','Close route and compare options','ルートを閉じて交通手段を比較','收起路线并比较交通方式','收起路線並比較交通方式'),
-    fareShort:phrase('요금','Fare','料金','费用','費用'),
-    timeShort:phrase('소요 시간','Travel time','所要時間','所需时间','所需時間'),
-    walkToStop:phrase('정류소까지 도보 길 보기','Walking route to the bus stop','停留所までの徒歩ルート','查看步行至站点路线','查看步行至站點路線'),
-    compare:phrase('한눈에 비교','Compare at a glance','ひと目で比較','一目了然','一目瞭然'),
-    route:phrase('이동 경로','Your route','移動ルート','出行路线','移動路線'),
-    official:phrase('공식 안내','Official information','公式案内','官方说明','官方說明'),
-    driver:phrase('기사님께 보여주세요','Show your driver','運転手に見せてください','请向司机出示','請向司機出示'),
-    flightNote:phrase('항공권의 터미널과 항공사 권장 공항 도착시간을 먼저 확인하세요. 아래 시간에는 체크인·보안검색이 포함되지 않습니다.','Check your flight terminal and your airline’s recommended airport arrival time. Check-in and security are not included below.','航空券のターミナルと航空会社推奨の空港到着時刻を確認。以下にチェックイン・保安検査の時間は含みません。','先确认航站楼及航司建议抵达机场的时间。以下不含值机与安检。','先確認航廈及航空公司建議抵達機場的時間。以下不含報到與安檢。'),
-    perCar: phrase('1대','per car','1台','每车','每車'),
-    perPerson: phrase('1인','per person','1人','每人','每人'),
+    routeShow: phrase("경로 보기","View route","ルートを見る","查看路线","查看路線"),
+    routeHide: phrase("경로 접기","Hide route","ルートを閉じる","收起路线","收起路線"),
+    routeClose: phrase("경로 접고 교통편 비교하기","Close route and compare options","ルートを閉じて交通手段を比較","收起路线并比较交通方式","收起路線並比較交通方式"),
+    driver: phrase("기사님께 보여주세요","Show your driver","運転手に見せてください","请向司机出示","請向司機出示"),
+    flightNote: phrase("항공권의 터미널과 항공사 권장 공항 도착시간을 먼저 확인하세요. 아래 시간에는 체크인·보안검색이 포함되지 않습니다.","Check your flight terminal and your airline’s recommended airport arrival time. Check-in and security are not included below.","航空券のターミナルと航空会社推奨の空港到着時刻を確認。以下にチェックイン・保安検査の時間は含みません。","先确认航站楼及航司建议抵达机场的时间。以下不含值机与安检。","先確認航廈及航空公司建議抵達機場的時間。以下不含報到與安檢。"),
+    compare: phrase("한눈에 비교","Compare at a glance","ひと目で比較","一目了然","一目瞭然"),
+    choose: phrase("어디로 가시나요?","Where are you headed?","どちらへ向かいますか？","您要去哪里？","您要去哪裡？"),
+    arrival: phrase("숙소로 오기","To the stay","宿へ行く","去住宿地","前往住宿處"),
+    departure: phrase("공항으로 가기","To the airport","空港へ行く","去机场","前往機場"),
+    rail: phrase("철도","Rail","鉄道","铁路","鐵路"),
+    bus: phrase("리무진 버스","Limousine bus","リムジンバス","机场大巴","機場巴士"),
+    seoulFare: phrase("서울역 구간 운임","Fare to/from Seoul Stn","ソウル駅区間の運賃","首尔站区间票价","首爾站區間票價"),
+    seoulTime: phrase("서울역 구간 시간","Time to/from Seoul Stn","ソウル駅区間の時間","首尔站区间车程","首爾站區間車程"),
+    railTime: phrase("약 59~66분","Approx. 59–66 min","約59～66分","约59–66分钟","約59–66分鐘"),
+    transfer: phrase("환승 안내","Transfer","乗換","换乘","轉乘"),
+    once: phrase("서울역에서 1회","Once at Seoul Stn","ソウル駅で1回","首尔站换乘1次","首爾站轉乘1次"),
+    lines: phrase("이용 노선","Routes","路線","路线","路線"),
+    cabFare: phrase("요금 · 1대","Fare per car","1台の運賃","每车车费","每車車費"),
+    meter: phrase("미터 요금","Metered","メーター制","按表计费","按錶計費"),
+    drive: phrase("차량 경로","Driving route","車のルート","行车路线","行車路線"),
+    eta: phrase("예상 시간","Travel time","所要時間","预计时间","預計時間"),
+    mapTime: phrase("차량 경로에서 확인","See driving route","車のルートで確認","查看行车路线","查看行車路線"),
+    domestic: phrase("국내선","Domestic","国内線","国内航站楼","國內航廈"),
+    international: phrase("국제선","International","国際線","国际航站楼","國際航廈"),
+    basis: phrase("철도는 공항과 서울역 사이 일반열차 기준입니다. 4호선 환승과 도보 시간은 별도이며, 운임과 시간표는 출발 전 확인해 주세요.","Rail figures cover the all-stop train between the airport and Seoul Station. Allow extra time for Line 4 and walking. Check fares and schedules before leaving.","鉄道は空港とソウル駅の間の一般列車が基準です。4号線への乗換と徒歩は別途。出発前に運賃と時刻表をご確認ください。","铁路信息为机场与首尔站间的普通列车，不含4号线换乘与步行时间。出发前请确认票价及时刻表。","鐵路資訊為機場與首爾站間的普通列車，不含4號線轉乘與步行時間。出發前請確認票價及時刻表。"),
+    chooseAirport: phrase('이용 공항','Select airport','利用空港','选择机场','選擇機場'),
+    back: phrase('이동 방향 다시 선택','Change direction','方向を選び直す','重新选择方向','重新選擇方向'),
+    adult: phrase('성인 편도','Adult one way','大人片道','成人单程','成人單程'),
     taxi: phrase('택시','Taxi','タクシー','出租车','計程車'),
-    rail: phrase('공항철도 + 4호선','AREX + Line 4','空港鉄道＋4号線','机场铁路 + 4号线','機場鐵路 + 4號線'),
-    metro: phrase('지하철 5 + 4호선','Metro 5 + 4','地下鉄5＋4号線','地铁5 + 4号线','地鐵5 + 4號線'),
-    budget: phrase('요금 절약 추천','Budget pick','費用重視に','省钱推荐','省錢推薦'),
-    bags: phrase('짐·일행 많을 때','Groups & bags','荷物・同行者が多い方','多人·行李多','多人・行李多'),
-    bus: phrase('환승 줄이기','Fewer changes','乗換を減らす','减少换乘','減少轉乘'),
-    toStay: phrase('숙소까지 도보 길 보기','Walk to the stay','宿までの徒歩ルート','步行至住宿','步行至住宿'),
-    toAirport: phrase('공항까지 길찾기','Directions to airport','空港へのルート','前往机场路线','前往機場路線'),
-    photos: phrase('6번 출구부터 사진으로 보기','Photos from Exit 6','6番出口からの写真','6号出口步行图解','6號出口步行圖解'),
-    routeMap: phrase('대중교통 길찾기','Transit directions','公共交通ルート','公共交通路线','公共交通路線'),
-    boarding: phrase('탑승','Board','乗車','上车','上車'),
-    terminal: phrase('출발 터미널','Departure terminal','出発ターミナル','出发航站楼','出發航廈'),
-    taxiHere: phrase('숙소 앞에서 탑승','Outside the stay','宿の前で乗車','住宿门前上车','住宿門前上車'),
-    line4: phrase('동대문역 4호선','Dongdaemun · Line 4','東大門駅4号線','东大门站4号线','東大門站4號線'),
-    walk: phrase('도보','Walk','徒歩','步行','步行'),
-    again: phrase('이용 당일 공식 운행 정보를 다시 확인해 주세요.', 'Check live services on your travel date.', '当日の公式運行情報をご確認ください。', '请在出行当天确认官方运营信息。', '請在出行當天確認官方營運資訊。')
+    official: phrase('공식 운임 안내','Official fares','公式運賃','官方票价','官方票價'),
+    walk: phrase('정류장까지 도보','Walk to stop','乗り場への徒歩','步行至车站','步行至車站'),
+    toStay: phrase('정류장에서 숙소까지','Walk to the stay','停留所から宿へ','从车站步行至住宿','從車站步行至住宿'),
+    map: phrase('대중교통 길찾기','Transit directions','公共交通ルート','公共交通路线','公共交通路線'),
+    alternate: phrase('다른 경로','Alternative','別ルート','其他路线','其他路線'),
+    railBadge: phrase('요금 절약 추천','Budget pick','費用重視に','省钱推荐','省錢推薦'),
+    busBadge: phrase('환승 줄이기','Fewer changes','乗換を減らす','减少换乘','減少轉乘'),
+    taxiBadge: phrase('짐·일행 많을 때','Groups & bags','荷物・同行者が多い方','多人·行李多','多人・行李多'),
   };
 }
 
-function routeCard(route, airport, index, departing, u) {
-  const notes = D.pages.transport.airportNotes;
-  const taxi = route.mode === 'taxi';
-  const bus = !!route.stop || (!airport && index === 1);
-  const metro = airport === 1 && index === 1;
-  const mode = taxi ? 'taxi' : bus ? 'bus' : 'rail';
-  const key = (departing ? 'out' : 'in') + '-' + airport + '-' + index;
-  const railTitle = metro
-    ? phrase('4호선 → 5호선', 'Line 4 → Line 5', '4号線 → 5号線', '4号线 → 5号线', '4號線 → 5號線')
-    : phrase('4호선 → 공항철도','Line 4 → AREX','4号線 → 空港鉄道','4号线 → 机场铁路','4號線 → 機場鐵路');
-  const title = taxi ? u.taxi : bus ? t(route.title) : departing ? railTitle : metro ? u.metro : u.rail;
-  const allStop = !airport && !index;
-  const fareLabel = u.fareShort + ' · ' + (taxi ? u.perCar : u.perPerson);
-  const fare = t(route.fare).replace(/^.*?(?=₩)/, '');
-  const badge = taxi ? u.bags : bus && index === 1 ? u.bus : index === 0 ? u.budget : t(route.badge);
-  const time = route.minutes ? '≈ ' + route.minutes + t(notes.minutes) : t(route.tags)[0];
-  const terminal = airport === 0 ? '인천국제공항' : '김포국제공항';
-  const stay = '서울 종로구 종로 294';
-  const airportName = t(D.pages.departure.groups[airport].title);
-  const stayName = lang === 'ko' ? '익스테이 동대문' : 'EXTAY Dongdaemun';
-  const [from, to] = departing ? [stayName, airportName] : [airportName, stayName];
-  const map = new URL('https://www.google.com/maps/dir/');
-  map.search = new URLSearchParams({
-    api: '1', origin: departing ? stay : bus ? '동대문종합시장 종로6가 01771' : terminal,
-    destination: route.stop || (departing ? terminal : stay),
-    travelmode: bus ? 'walking' : taxi ? 'driving' : 'transit'
-  });
-  const mapLabel = bus ? (departing ? u.walkToStop : u.toStay) :
-    taxi ? (departing ? u.toAirport : c().naverMap) : u.routeMap;
-  const links = items => items.map(link =>
-    `<a class="text-link" href="${esc(link.url)}" target="_blank" rel="noopener noreferrer">${esc(t(link.label))} ↗</a>`).join('');
-  const step = (label, title, body) => ({label, title, body});
-  const timeline = departing ? [
-    ...(bus ? [step(u.walk, t(notes.stop), route.stop)] : []),
-    step(u.boarding, bus ? title : taxi ? u.taxiHere : u.line4, route.text),
-    step(u.terminal, airportName, notes.terminal)
-  ] : route.steps;
-  const driver = departing ? (airport ? ['김포국제공항 국내선 출발층', '김포국제공항 국제선 출발층'] :
-    ['인천국제공항 제1여객터미널 출발층', '인천국제공항 제2여객터미널 출발층']) :
-    ['익스테이 동대문 · 동대문역 6번 출구 앞, ' + D.address.ko];
-  const terminalLabels = airport ? [phrase('국내선','Domestic','国内線','国内','國內'),phrase('국제선','International','国際線','国际','國際')] : ['T1','T2'];
-  const taxiPanel = taxi ? `<section class="airport-driver"><p>${esc(u.driver)}</p>
-    ${driver.map((dest, i) => `<div><strong lang="ko">${esc(dest)}</strong>
-      <button type="button" data-copy="${esc(dest)}">${departing ? terminalLabels[i] + ' · ' : ''}${esc(t(D.ui.copy))}</button></div>`).join('')}
-    </section>` : '';
-  const fact = (name, label, value) => `<span>${airportFactIcon(name)}<span><small>${esc(label)}</small><strong>${esc(value)}</strong></span></span>`;
-  return `<details class="airport-method" name="methods-${departing ? 'out' : 'in'}">
-    <summary class="airport-method-summary" id="summary-${key}" aria-controls="route-${key}">
-      <span class="airport-method-heading"><span>${airportIllustration(mode)}<strong>${esc(title)}</strong>
-        <span class="airport-recommendation">${esc(badge)}</span></span>
-        <span class="airport-route-toggle"><span class="airport-route-show">${esc(u.routeShow)}</span>
-          <span class="airport-route-hide">${esc(u.routeHide)}</span>${menuIcon('expand_more','airport-method-chevron')}</span>
-      </span>
-      <span class="airport-method-facts">${fact('fare', fareLabel, fare)}${fact('time',u.timeShort,time)}</span>
-    </summary>
-    <div class="airport-method-content" role="region" id="route-${key}" aria-labelledby="summary-${key}">
-      ${allStop ? `<p class="fare-basis">${phrase('표시 요금은 공항철도 일반열차 기준입니다.', 'Fare shown is for the AREX all-stop train.', '表示料金は空港鉄道の一般列車利用時です。', '显示的是机场铁路普通列车票价。', '顯示的是機場鐵路普通列車票價。')}</p>` : ''}
-      ${departing ? `<aside class="airport-trip-note">${esc(u.flightNote)}</aside>` : `<p class="airport-method-best">${esc(t(route.note))}</p>`}
-      <section class="airport-route-infographic">
-        <p class="airport-route-endpoints"><span>${esc(from)}</span>${airportRouteArrow()}<span>${esc(to)}</span></p>
-        <section class="airport-route" aria-label="${esc(u.route)}"><ol class="airport-timeline">
-          ${timeline.map((s,i)=>`<li><span class="airport-step-number" aria-hidden="true">${String(i+1).padStart(2,'0')}</span>
-            <div><span class="airport-line-label">${esc(t(s.label))}</span><h4>${esc(t(s.title))}</h4><p>${esc(t(s.body))}</p></div></li>`).join('')}
-        </ol></section>
-        ${allStop ? `<aside class="airport-key-note">${esc(t(notes.express))}</aside>` : ''}
-      </section>
-      ${taxiPanel}
-      <div class="airport-quick-actions">
-        <a class="primary-button" href="${esc(taxi && !departing ? D.maps.naver : map.href)}" target="_blank" rel="noopener noreferrer">${esc(mapLabel)} ↗</a>
-        ${!departing ? screenLink('transport',esc(u.photos),'outline-button') : ''}
-      </div>
-      <section class="airport-sources"><h4>${esc(u.official)}</h4><div>${links(route.links)}</div></section>
-      <button type="button" class="airport-close-guide">${esc(u.routeClose)} ↑</button>
-    </div>
-  </details>`;
+function taxiGuide(icn, departing, u) {
+  const terminals = icn ? [['T1','인천국제공항 제1여객터미널'],['T2','인천국제공항 제2여객터미널']] :
+    [[u.domestic,'김포국제공항 국내선청사'],[u.international,'김포국제공항 국제선청사']];
+  const address = D.address.ko;
+  const driver = departing ? terminals.map(([label,point]) =>
+    `<p lang="ko">${point}</p>${copyButton(point + ' 출발층',label+' · '+t(D.ui.copy))}`).join('') :
+    `<p lang="ko">${esc(address)}</p>${copyButton(address,t(D.taxi.copy))}`;
+  const actions = terminals.map(([label,point]) => {
+    const url = directionsUrl(departing ? address : point, departing ? point : address, 'driving');
+    return travelLink(url,label+' · '+u.drive);
+  }).join('');
+  return `<div class="driver-destination"><b>${esc(u.driver)}</b>${driver}</div>
+    <div class="transport-actions">${actions}</div>`;
 }
 
-function renderAirportRoutes(root, groups, departing) {
-  const u = airportLabels();
-  const airports = D.pages.departure.groups;
-  const info = D.pages.transport;
-  const back = screenLink('airport-transfers', menuIcon('arrow_forward', 'back-icon') + esc(u.changeDirection), 'travel-back');
-  root.innerHTML = '<div class="airport-tabs" role="group" aria-label="' + esc(pageLabel('airport-transfers')) + '">' +
-    airports.map(group => `<button type="button">${esc(t(group.title))}</button>`).join('') +
-    '</div><div class="airport-method-list"></div><div class="airport-meta"></div>' + back;
-  const tabs = $$('.airport-tabs button', root);
-  const list = $('.airport-method-list', root);
-  function selectAirport(index) {
-    selectedAirport = index;
-    const name = t(airports[index].title);
-    const stay = lang === 'ko' ? '익스테이 동대문' : 'EXTAY Dongdaemun';
-    $(departing ? '#departureSummary' : '#arrivalSummary').textContent = departing ? stay + ' → ' + name : name + ' → ' + stay;
-    tabs.forEach((button,i) => button.setAttribute('aria-pressed', String(index === i)));
-    list.setAttribute('aria-label', u.compare);
-    list.setAttribute('role', 'group');
-    list.innerHTML = groups[index].routes.map((route,i) => routeCard(route, index, i, departing, u)).join('');
-    const source = info.sections[index];
-    $('.airport-meta', root).innerHTML = `<p>${esc(t(info.airportNotes.estimates))} ${esc(u.again)}</p>
-      <a href="${esc(source.sourceUrl)}" target="_blank" rel="noopener noreferrer">${esc(t(source.sourceLabel))} ↗</a>`;
+function airportComparison(code, departing, u) {
+  const icn = code === 'icn';
+  const index = icn ? 0 : 1;
+  const airport = D.pages.departure.groups[index];
+  const {routes} = departing ? airport : D.pages.transport.sections[index];
+  const stay = lang === 'ko' ? '익스테이 동대문' : 'EXTAY Dongdaemun';
+  const endpoints = [t(airport.title),stay];
+  if (departing) endpoints.reverse();
+  const fare = amount => new Intl.NumberFormat(lang,{style:'currency',currency:'KRW',maximumFractionDigits:0}).format(amount);
+  const method = (mode,title,facts,content) => {
+    const key = (departing ? 'departure' : 'arrival') + '-' + code + '-' + mode;
+    return `<details class="trip-method" data-method="${key}">
+      <summary id="summary-${key}" aria-controls="panel-${key}">
+        <span class="trip-heading">${airportIllustration(mode)}<strong>${esc(title)}</strong>
+          <small>${esc(u[mode+'Badge'])}</small>
+          <span class="trip-toggle"><span>${esc(u.routeShow)}</span><span>${esc(u.routeHide)}</span>${menuIcon('expand_more','')}</span>
+        </span>
+        <span class="trip-facts">${facts.map(([label,value],i) => `<span><small>${airportFactIcon(i?'time':'fare')}${esc(label)}</small><b>${esc(value)}</b></span>`).join('')}</span>
+      </summary>
+      <div class="trip-panel" id="panel-${key}" role="region" aria-labelledby="summary-${key}">
+        <h3>${esc(endpoints.join(' → '))}</h3>${content}
+        ${departing ? '' : screenLink('transport',menuIcon('directions_walk','')+esc(pageLabel('transport'))+' ↗','trip-walk')}
+        <button type="button" class="trip-close" data-close-route>${esc(u.routeClose)} ↑</button>
+      </div>
+    </details>`;
+  };
+  const routeSteps = route => departing ? `<p>${esc(t(route.text))}</p>` :
+    steps(route.steps.map(step => t(step.title) + ' · ' + t(step.body)));
+  const links = route => route.links.map(item => travelLink(item.url,t(item.label),'schedule')).join('');
+  const station = icn ? '인천국제공항' : '김포국제공항';
+  const stayStation = '동대문역 6번 출구';
+  const trainMap = directionsUrl(departing ? stayStation : station, departing ? station : stayStation,'transit');
+  const train = routes[0];
+  const railFacts = [[u.seoulFare,icn ? fare(4750)+'–'+fare(5350) : fare(1750)],
+    icn ? [u.seoulTime,u.railTime] : [u.transfer,u.once]];
+  const railGuide = `<p class="trip-route">${departing ? '4 → AREX' : 'AREX → 4'}</p>
+    ${routeSteps(train)}
+    ${icn ? `<p>T1 ${fare(4750)} / T2 ${fare(5350)}</p><p>${esc(t(D.pages.transport.airportNotes.express))}</p>` :
+      `<p class="trip-route">${esc(u.alternate)} · ${departing ? '4 → 5' : '5 → 4'}</p>${routeSteps(routes[1])}`}
+    <div class="transport-actions">${travelLink(trainMap,u.map,'map',true)}${links(train)}
+      ${travelLink('https://www.airportrailroad.com/train/normal/fare',u.official,'open_in_new')}</div>`;
+  // Keep Dongdaemun's day and night routes together under the ICN bus comparison.
+  let bus = '';
+  if (icn) {
+    const buses = routes.slice(1,-1);
+    const busGuide = buses.map(route => {
+      const walkMap = departing ? directionsUrl(D.address.ko,route.stop,'walking') :
+        directionsUrl('동대문종합시장 종로6가 01771',D.address.ko,'walking');
+      return `<p class="trip-route">${esc(t(route.title))} · ${esc(t(route.badge))}</p>
+        ${routeSteps(route)}<div class="transport-actions">${links(route)}
+        ${travelLink(walkMap,departing ? u.walk : u.toStay,'directions_walk')}</div>`;
+    }).join('');
+    bus = method('bus',u.bus,[[u.adult,t(buses[0].fare)],[u.lines,departing?'6702 · N6701':'6002']],busGuide);
   }
-  airportSelectors.set(root, selectAirport);
-  tabs.forEach((button,i) => button.onclick = () => airportSelectors.forEach(select => select(i)));
-  list.onclick = event => {
-    const close = event.target.closest('.airport-close-guide');
+  const taxi = routes.find(route => route.mode === 'taxi');
+  const taxiBody = routeSteps(taxi) + taxiGuide(icn,departing,u) +
+    `<div class="transport-actions">${links(taxi)}</div>`;
+  return `<div class="trip-methods" data-airport-option="${code}">
+    ${method('rail',u.rail,railFacts,railGuide)}${bus}
+    ${method('taxi',u.taxi,[[u.cabFare,u.meter],[u.eta,u.mapTime]],taxiBody)}
+  </div>`;
+}
+
+function renderAirportRoutes(root, departing) {
+  const u = airportLabels();
+  const direction = departing ? 'departure' : 'arrival';
+  const selected = $('input:checked',root)?.value || 'icn';
+  const opened = new Set($('details',root) ? $$('details[open]',root).map(el => el.dataset.method) : []);
+  root.setAttribute('role','region');
+  root.setAttribute('aria-label',u.compare);
+  root.innerHTML = `<fieldset class="airport-picker"><legend>${esc(u.chooseAirport)}</legend>
+    ${['icn','gmp'].map((code,i) => `<label><input type="radio" name="airport-${direction}" value="${code}" ${code===selected?'checked':''}>
+      <span>${esc(t(D.pages.departure.groups[i].title))} <small lang="en">${code.toUpperCase()}</small></span></label>`).join('')}
+    </fieldset>
+    ${airportComparison('icn',departing,u)}${airportComparison('gmp',departing,u)}
+    <p class="trip-note">${esc(u.basis)}</p>
+    ${departing ? `<p class="trip-note">${esc(u.flightNote)}</p>` : ''}
+    ${screenLink('airport-transfers',menuIcon('chevron_left','')+esc(u.back),'trip-back')}`;
+  $$('details',root).forEach(el => el.open = opened.has(el.dataset.method));
+  root.onclick = event => {
+    const close = event.target.closest('[data-close-route]');
     const summary = event.target.closest('summary');
     if (!close && !summary) return;
     const card = event.target.closest('details');
@@ -751,10 +821,10 @@ function renderAirportRoutes(root, groups, departing) {
       card.open = false;
       $('summary',card).focus({preventScroll:true});
     } else if (card.open) return;
-    for (const other of $$('details[open]',list)) if (other !== card) other.open = false;
-    requestAnimationFrame(() => card.scrollIntoView({block:'start', behavior:reduceMotion ? 'instant' : 'smooth'}));
+    for (const other of $$('details[open]',card.parentElement)) if (other !== card) other.open = false;
+    requestAnimationFrame(() => card.scrollIntoView({block:'start',behavior:'instant'}));
   };
-  selectAirport(selectedAirport);
+  root.onchange = () => positionLauncher();
 }
 
 function restaurantDetails(place) {
@@ -935,7 +1005,7 @@ function positionLauncher() {
     // Clear map actions and other controls that share the bottom right corner.
     const left = launcher.getBoundingClientRect().left;
     const bottom = $('.bottom').getBoundingClientRect().top - 12;
-    const actions = $$('.screen.active :is(.restaurant-actions,.leg-links,.airport-quick-actions,.airport-sources a,.airport-close-guide,.airport-driver button,.airport-destination-link,.getting-actions,.transport-actions,.arrival-actions,.taxi-actions,.taxi-shortcut,.transport-source-link,.ota-link-list,.place-details a)');
+    const actions = $$('.screen.active :is(.restaurant-actions,.leg-links,.trip-close,.trip-walk,.driver-destination button,.trip-choice,.arrival-taxi,.arrival-steps .image-zoom,.getting-actions,.transport-actions,.ota-link-list,.place-details a)');
     const rects = actions.map(el => el.getBoundingClientRect())
       .filter(rect => rect.right > left && rect.top < bottom && rect.bottom > bottom - 180)
       .sort((a, b) => b.bottom - a.bottom);
@@ -950,6 +1020,7 @@ function positionLauncher() {
 }
 
 function onGuideScroll() {
+  syncArrivalNav();
   const y = Math.max(0, window.scrollY);
   if (Math.abs(y - lastScroll) >= 8 || y === 0) {
     const hide = y > lastScroll && y > 24;
@@ -963,6 +1034,12 @@ function onGuideScroll() {
 function initMotion() {
   window.addEventListener('scroll', onGuideScroll, { passive: true });
   window.addEventListener('resize', positionLauncher);
+  window.addEventListener('resize', syncArrivalNav);
+  if (window.ResizeObserver) {
+    const observer = new ResizeObserver(syncArrivalNav);
+    observer.observe(arrivalNav);
+    observer.observe($('.top'));
+  }
   document.addEventListener('toggle', positionLauncher, true);
   document.addEventListener('click', positionLauncher);
   window.addEventListener('scroll', updateHeroMotion, { passive: true });
@@ -1042,7 +1119,7 @@ $('.chat-head p').textContent=ui.scope;$$('.suggestion').forEach((button,index)=
 }
 function renderGuestHelp() {
   const heading = phrase('안내가 더 필요하신가요?', 'Need a little help?', 'お困りですか？', '需要更多帮助吗？', '需要更多協助嗎？');
-  for (const name of [...airportPages, 'transport', 'wifi', 'appliances', 'facilities', ...servicePages, 'rules', 'guidebook']) {
+  for (const name of ['wifi', 'appliances', 'facilities', ...servicePages, 'rules', 'guidebook']) {
     const screen = screens.get(name);
     let help = $('.guide-help', screen);
     if (!help) {
@@ -1063,7 +1140,7 @@ function show(name, push = true, placeId = '', sectionId = '') {
   const previous = $('.screen.active')?.dataset.screen || '';
   restoreVisit(name, visit);
   if (push && (name === 'airport' || name === 'airport-departure')) {
-    $$('details.airport-method[open]', screens.get(name)).forEach(card => card.open = false);
+    $$('details.trip-method[open]', screens.get(name)).forEach(card => card.open = false);
   }
   if (placeId && name === 'restaurants') {
     restaurantCategory = 'all';
@@ -1084,6 +1161,7 @@ function show(name, push = true, placeId = '', sectionId = '') {
   updateHeroSlideState();
   closeHomeLanguage();
   closeMenu();
+  syncArrivalNav();
   const section = sectionId && screens.get(name).querySelector('#' + CSS.escape(sectionId));
   const card = section || (placeId && $$('[data-place-id]', screens.get(name)).find(item => item.dataset.placeId === placeId));
   if (card) {
@@ -1092,7 +1170,7 @@ function show(name, push = true, placeId = '', sectionId = '') {
     if (details) details.open = true;
     card.classList.add('is-visible');
     // Scroll the window only. The exiting page temporarily overflows the app wrapper.
-    const top = window.scrollY + card.getBoundingClientRect().top - $('.top').offsetHeight - 14;
+    const top = window.scrollY + card.getBoundingClientRect().top - $('.top').offsetHeight - (name === 'transport' ? arrivalNav.offsetHeight : 0) - 10;
     window.scrollTo({top, behavior: 'instant'});
     card.focus({ preventScroll: true });
   } else {
@@ -1162,7 +1240,7 @@ document.addEventListener('click',e=>{const go=e.target.closest('[data-go]');if(
     field.remove();
     cp.focus({preventScroll:true});
     if (copied) notifyCopy(t(D.ui.copied));
-    else if (cp.closest('#transportContent,.airport-driver')) notifyCopy(t(D.taxi.copyHelp));
+    else if (cp.closest('#transportContent,.driver-destination')) notifyCopy(t(D.taxi.copyHelp));
   };
   if (navigator.clipboard?.writeText) {
     navigator.clipboard.writeText(cp.dataset.copy).then(() => notifyCopy(t(D.ui.copied)), fallback);
@@ -1212,7 +1290,7 @@ languageOptions.forEach(option => {
       // The language remains available through the current URL.
     }
     closeHomeLanguage(true);
-    const expandedRoute = $('.screen.active .airport-method[open] summary')?.id;
+    const expandedRoute = $$('.screen.active .trip-method[open] summary').find(el=>el.offsetWidth)?.id;
     renderAll();
     if (expandedRoute) {
       const card = document.getElementById(expandedRoute)?.closest('details');
