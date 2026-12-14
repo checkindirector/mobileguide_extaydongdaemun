@@ -1543,7 +1543,7 @@ body{font-size:17px;font-weight:600;line-height:1.55}
 .concierge-launcher>img{display:block;width:38px;height:44px;object-fit:contain;mix-blend-mode:multiply;pointer-events:none}
 .concierge-launcher-badge{position:absolute;right:-2px;bottom:0;width:24px;height:24px;border:2px solid #FFFFFF;border-radius:50%;background:#4B372F;color:white;display:grid;place-items:center}
 .concierge-launcher-message[hidden]{display:none}
-body:is(.is-transport,.is-airport-transfers,.is-airport,.is-airport-departure) #chatGreeting { display:none; }
+body:is(.is-gallery,.is-transport,.is-airport-transfers,.is-airport,.is-airport-departure) #chatGreeting { display:none; }
 .concierge-launcher-message{position:absolute;right:78px;bottom:var(--concierge-caption-space);display:grid;gap:4px;width:max-content;max-width:min(230px,calc(100vw - 122px));padding:0;border:1px solid rgba(48,48,46,.18);border-radius:19px;background:#FFFFFF;box-shadow:0 6px 24px rgba(49,32,22,.14);text-align:left;font-family:inherit;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;color:#2d241e}
 .concierge-launcher-message::after{content:"";position:absolute;right:-6px;bottom:22px;width:10px;height:10px;background:#FFFFFF;border-top:1px solid rgba(48,48,46,.18);border-right:1px solid rgba(48,48,46,.18);transform:rotate(45deg)}
 .concierge-greeting-open{display:grid;gap:4px;width:100%;padding:14px 42px 14px 16px;border:0;border-radius:19px;background:transparent;color:inherit;font:inherit;text-align:inherit;cursor:pointer}
@@ -2098,17 +2098,14 @@ body:has(#taxiDialog[open]) { overflow: hidden; }
 .contact-guide .steps { display: block; margin: 0; padding: 0 18px 16px 36px; list-style: decimal; }
 .contact-guide .steps li { display: list-item; margin: 0; padding: 4px 0; font-size: 15px; line-height: 1.55; }
 .contact-guide .steps li::before, .contact-guide .steps li::after { content: none; }
-.home-booking-cards {display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin:24px 0;grid-column:1/-1}
+.home-booking-cards {display:grid;grid-template-columns:minmax(0,1fr);margin:24px 0;grid-column:1/-1}
 .reservation-card { border: 1px solid #D9CBBB; background: #FBF7F2; color: var(--signature); }
 .reservation-card header { padding: 16px 18px; display: flex; gap: 14px; align-items: center; border-bottom: 1px solid #E4DBD2; }
 .reservation-card header .mi { font-size: 26px; }
 .reservation-card header small { display: block; letter-spacing: .13em; font: 700 11px/1.5 Oxanium, sans-serif; color: #785B40; }
 .reservation-card h3 { font-size: 18px; font-weight: 800; line-height: 1.35; margin: 0; color: inherit; }
-.reservation-card > p { font-size: 15px; line-height: 1.7; color: var(--secondary); margin: 14px 18px; }
 #homeBookingOptions { padding: 14px; background: transparent; }
 #homeBookingOptions a { min-height: 56px; border-radius: 6px; background: white; border: 1px solid var(--line); }
-#homeSupportSteps { margin: 0 14px 14px; }
-#homeSupportSteps .contact-guide { background: var(--card); }
 @media (max-width: 370px) {
   .essential-item { grid-template-columns: 1fr; gap: 6px; }
 }
@@ -2200,6 +2197,39 @@ body:has(#taxiDialog[open]) { overflow: hidden; }
 #homeGuideRows .menu-link { gap: 10px; min-height: 72px; }
 #homeGuideRows .menu-copy strong { overflow-wrap: anywhere; }
 .local-tabs a { overflow-wrap:anywhere; line-height:1.4; }
+
+/* Same room list and photo grouping as Chungmuro. */
+.gallery-screen #stayStory[hidden] { display:none; }
+#roomDirectory { margin: 14px 0; scroll-margin-top: calc(86px + var(--safe-top)); }
+#roomDirectory h3 { margin:0; color:var(--signature); font-size:20px; line-height:1.4; }
+#roomDirectory .space-title { margin-top:32px; }
+#roomDirectory .room-choice { text-wrap:pretty; word-break:keep-all; overflow-wrap:anywhere; }
+#roomDirectory .room-choice span { min-width:0; }
+.room-choice { display: grid; grid-template-columns: 36% minmax(0,1fr) 18px; gap: 14px; align-items: center; padding-block: 14px; border-bottom: 1px solid var(--line); text-decoration: none; color: inherit; }
+.room-choice img { width: 100%; aspect-ratio: 1.32; object-fit: cover; border-radius: 6px; }
+.room-choice .mi { color: var(--signature); font-size: 20px; }
+.room-choice strong { font-size: 18px; line-height: 1.25; display: block; margin-bottom: 5px; }
+.room-choice small { display: block; font-size: 14px; line-height: 1.5; color: var(--secondary); }
+.room-choice:active, .room-choice:hover { border-color: var(--accent); }
+.room-choice:focus-visible, .room-photo:focus-visible, .room-back:focus-visible { outline:2px solid var(--signature);outline-offset:3px; }
+.room-back { color:var(--signature); min-height:44px; display:inline-flex; align-items:center; gap:4px; font-size:15px; font-weight:750; }
+.room-back .mi { font-size:20px; }
+.room-amenities { background:var(--signature); color:white; text-align:center; padding:14px 8px; font-size:15px; border-radius:6px; margin:6px 0 14px; }
+#galleryCategoryTabs.room-filters { display:flex; flex-wrap:wrap; background:transparent; border:none; padding:0; gap:6px; }
+#galleryCategoryTabs.room-filters button { flex:1 0 auto; min-height:44px; padding:8px 10px; font-size:14px; border-radius:24px; background:var(--line); color:var(--signature); }
+#galleryCategoryTabs.room-filters .active { background:var(--signature); color:white; }
+#galleryMagazine.room-albums { display:block; }
+.room-album h3 { margin:22px 0 10px; font-size:19px; color:var(--signature); }
+.room-images { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); align-items: center; gap: 7px; }
+.room-images button { padding: 0; border: 0; background: transparent; cursor: zoom-in; }
+.room-images-full button, .room-images button:first-child, .room-images button:last-child:nth-child(even) { grid-column: span 2; }
+.room-images img { display: block; width: 100%; height: auto; border-radius: 6px; }
+.gallery-screen:has(.room-albums) .gallery-head { padding-bottom:0; }
+.gallery-screen:has(.room-albums) .gallery-head h2 { font-size:clamp(26px,7.5vw,34px); line-height:1.25; text-wrap:balance; overflow-wrap:anywhere; }
+@media (max-width:359px) {
+  .room-choice { gap:9px; }
+  .room-choice strong { font-size:16px; }
+}
 
 /* Arrival and airport guide, following the Chungmuro mobile guide. */
 .getting-section .airport-access-card { text-decoration:none; }
@@ -2401,7 +2431,6 @@ body.is-transport .app { overflow: clip; }
 .trip-options .trip-note { word-break:normal; text-wrap:pretty; }
 .trip-facts > span, .trip-heading strong { min-width:0; overflow-wrap:anywhere; }
 #station-walk .walk-distance { margin-top:14px; }
-.home-booking-cards :is(p,summary) { word-break:keep-all; overflow-wrap:anywhere; text-wrap:pretty; }
 :lang(ja) :is(.faq-item,.contact-guide) summary { word-break:normal; overflow-wrap:anywhere; }
 @media (max-width: 360px) {
   .arrival-switch a { font-size:13px; }

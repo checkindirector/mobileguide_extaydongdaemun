@@ -353,7 +353,7 @@ function renderEditorial() {
 function renderHome(){renderEditorial();const x=c();$('#essentialsMap').href=lang==='ko'?D.maps.naver:D.maps.google;const heroEyebrow=$('.landing-hero .eyebrow');if(heroEyebrow)heroEyebrow.textContent=t(D.heroSubtitle);const gallerySub=$('.previous-gallery-subtitle');if(gallerySub)gallerySub.textContent=pageLabel('gallery');const galleryHeadline=$('.gallery-head h2');if(galleryHeadline)galleryHeadline.textContent=pageLabel('gallery');$('#aiTitle').textContent=x.ask;$('#conciergeAskInput').placeholder=x.placeholder;
   $('#quickAccessTitle').textContent = x.quickTitle;
   $$('.quick-tile b').forEach((label, index) => label.textContent = index === 3 ? pageLabel('wifi') : x.quick[index]);
-  $('.essentials-title').textContent=x.essTitle;$('.essentials-sub').textContent=x.essSub;$$('.essentials-link span:first-child').forEach((e,i)=>e.textContent=x.links[i]);const gh=$('.home-gallery-head h2');if(gh)gh.textContent=pageLabel('gallery');const ga=$('.home-gallery-all');if(ga)ga.textContent=x.all;const homeGallery=D.homeGallery||D.gallery;$$('.previous-gallery-mosaic img').forEach((e,i)=>{if(homeGallery[i]){e.src=homeGallery[i][0];e.alt=t(homeGallery[i][1])}});$('.getting-title').textContent=x.location;$$('.getting-actions a span:last-child').forEach((e,i)=>e.textContent=[x.naverMap,x.googleMap][i]);$('.nearby-title').textContent=pageLabel('restaurants');$('.nearby-all span:first-child').textContent=phrase('맛집 · 카페 전체 보기','All food & cafés','グルメ・カフェをすべて見る','查看所有美食与咖啡馆','查看所有美食與咖啡館');$('.stay-guide-title').textContent=x.often;$('#homeAddress').textContent=t(D.address);$('#homeStation').textContent=t(D.station);$('#homeContact').textContent=t(D.contact);
+  $('.essentials-title').textContent=x.essTitle;$('.essentials-sub').textContent=x.essSub;$$('.essentials-link span:first-child').forEach((e,i)=>e.textContent=x.links[i]);const gh=$('.home-gallery-head h2');if(gh)gh.textContent=pageLabel('gallery');const ga=$('.home-gallery-all');if(ga)ga.textContent=x.all;const homeGallery=D.homeGallery||D.gallery;$$('.previous-gallery-mosaic img').forEach((e,i)=>{if(homeGallery[i]){e.src=homeGallery[i][0];e.alt=t(homeGallery[i][1])}});$('.getting-title').textContent=x.location;$$('.getting-actions a span:last-child').forEach((e,i)=>e.textContent=[x.naverMap,x.googleMap][i]);$('.nearby-title').textContent=pageLabel('restaurants');$('.nearby-all span:first-child').textContent=phrase('맛집 · 카페 전체 보기','All food & cafés','グルメ・カフェをすべて見る','查看所有美食与咖啡馆','查看所有美食與咖啡館');$('.stay-guide-title').textContent=x.often;$('#homeAddress').textContent=t(D.address);$('#homeStation').textContent=t(D.station);
   $('#stationNote').textContent = t(D.station);
   $('#essentialsGrid').innerHTML = D.essentials.map(item =>
     `<button class="essential-item" type="button" data-go="checkin" data-section="${item.section}">
@@ -406,6 +406,7 @@ function otaLinksMarkup() {
 
 function guideUrl(name) {
   const url = new URL(location.href);
+  url.searchParams.delete('room');
   if (name === 'home') url.searchParams.delete('guide');
   else {
     url.searchParams.set('guide', name);
@@ -452,10 +453,6 @@ function restoreVisit(name, state) {
     renderRestaurants();
   }
   if (state.tour) tours.restore(state.tour);
-  if (state.gallery) {
-    galleryCategory = state.gallery;
-    renderGallery();
-  }
   if (state.airport) {
     const choice = $$('.airport-picker input',screens.get(name)).find(input => input.value === state.airport);
     if (choice) choice.checked = true;
@@ -465,6 +462,7 @@ function restoreVisit(name, state) {
 
 function updateGuideUrl(name, replace = false) {
   const url = guideUrl(name);
+  if (name === 'gallery' && galleryRoom) url.searchParams.set('room',galleryRoom.id);
   if (!replace && url.href === location.href) return;
   if (!replace) currentEntry = ++lastEntry;
   const state = { screen: name, language: lang, entry: currentEntry };
@@ -482,14 +480,12 @@ function renderBookingLinks() {
   const bookingUrl = guideUrl('booking');
   $$('a[data-go="booking"]').forEach(link => link.href = bookingUrl);
   $('#homeBookingTitle').textContent = phrase('객실 예약','Book a room','客室を予約','预订客房','預訂客房');
-  $('#homeInquiryTitle').textContent = phrase('예약 문의','Booking inquiries','予約のお問い合わせ','预订咨询','訂房諮詢');
   $('#homeBookingOptions').setAttribute('aria-label', platforms);
   $('#homeBookingOptions').innerHTML = linkMarkup;
   $('#bookingTitle').textContent = labels.title;
   $('#bookingSummary').textContent = labels.summary;
   $('#bookingOptions').setAttribute('aria-label', platforms);
   $('#bookingOptions').innerHTML = linkMarkup;
-  $('#homeSupportSteps').innerHTML = contactGuide();
 }
 
 function contactGuide() {
@@ -918,17 +914,102 @@ function renderGuides() {
   }
   renderFacilities();
   $('.screen[data-screen="laundry"] .page-title').textContent=pageLabel('laundry');$('#laundryContent').innerHTML=deviceCard(washer,'washer');const w=D.pages.trash;$('.screen[data-screen="trash"] .page-title').textContent=t(w.title);$('#trashContent').innerHTML='<article class="device trash-guide-card"><div class="device-header"><span class="circle"><span class="mi">delete_sweep</span></span><div><h3>'+esc(t(w.sections[0].title))+'</h3></div></div><div class="device-body"><p>'+esc(t(w.summary))+'</p>'+steps(w.sections[0].steps)+imageFigure(w.hero,t(w.title))+'</div></article>';}
-function currentGalleryItems() {
-  if (galleryCategory === 'all') return D.galleryCategories.flatMap(category => category.items);
-  return D.galleryCategories.find(category => category.id === galleryCategory)?.items || [];
+// Room IDs and photo assignments checked against the property's four Booking.com
+// albums. Shared or inconclusive photos remain in the general gallery only.
+// The two city-view bedroom photos are property images 653674061 and 653674063.
+const roomTypes = [
+  { id:'twin', area:20, photos:['006','008'],
+    title:['스탠다드 트윈룸','Standard Twin Room','スタンダード ツインルーム','标准双床间','標準雙床房'] },
+  { id:'queen', area:20, photos:['001','011','016','002','010','003','020'],
+    title:['스탠다드 퀸룸 - 퀸침대 2개','Standard Queen Room with Two Queen Beds','スタンダード クイーンルーム クイーンベッド2台','标准大号床间（两张大号床）','標準加大雙人床房（兩張加大雙人床）'] },
+  { id:'deluxe', area:22, photos:['017','036','046','018','019'],
+    title:['디럭스 퀸룸','Deluxe Queen Room','デラックス クイーンルーム','豪华大号床间','豪華加大雙人床房'] },
+  { id:'triple', area:25, photos:['triple-room','triple-sofa','009'],
+    title:['트리플룸 - 도시 전망','Triple Room with City View','トリプルルーム シティビュー','市景三人间','市景三人房'] }
+];
+const galleryGroups = D.galleryCategories.map(group => {
+  if (group.id !== 'rooms') return group;
+  return {...group, items:[...group.items,
+    ['/assets/images/rooms/triple-room.jpg',{ko:'트리플룸 침대와 소파',en:'Triple room bed and sofa',ja:'トリプルルームのベッドとソファ',zh:'三人间的床和沙发','zh-TW':'三人房的床和沙發'}],
+    ['/assets/images/rooms/triple-sofa.jpg',{ko:'트리플룸 창가 소파',en:'Sofa by the triple room window',ja:'トリプルルームの窓辺のソファ',zh:'三人间的窗边沙发','zh-TW':'三人房的窗邊沙發'}]
+  ]};
+});
+const galleryPhotos = new Map(galleryGroups.flatMap(group => group.items)
+  .map(item => [item[0].split('/').pop().split('.')[0],item]));
+let galleryRoom = null;
+
+function galleryAlbums() {
+  if (!galleryRoom) return galleryGroups;
+  return [
+    {id:'rooms', label:galleryGroups.find(group => group.id === 'rooms').label,
+      items:galleryRoom.photos.map(id => galleryPhotos.get(id))},
+    {id:'bathroom', label:galleryGroups.find(group => group.id === 'bathroom').label,
+      heading:phrase('전용 욕실 예시','Private bathroom example','専用バスルームの一例','独立浴室示例','私人衛浴範例'),
+      items:['bathroom','shower'].map(id => galleryPhotos.get(id))},
+    ...galleryGroups.filter(group => group.id === 'lounge' || group.id === 'facilities')
+  ];
 }
-function renderGallery(){
-  const categories = [{id:'all', label:phrase('전체','All','すべて','全部','全部')}, ...D.galleryCategories];
-  const items = currentGalleryItems(), tabs = $('#galleryCategoryTabs'), magazine = $('#galleryMagazine');
+
+function currentGalleryItems(albums = galleryAlbums()) {
+  return albums.filter(group => galleryCategory === 'all' || group.id === galleryCategory)
+    .flatMap(group => group.items);
+}
+
+function renderRoomDirectory() {
+  const directory = $('#roomDirectory');
+  const title = phrase('객실별 사진','View rooms','客室別の写真','按房型查看','按房型查看');
+  const bath = phrase('전용 욕실','Private bathroom','専用バスルーム','独立浴室','私人衛浴');
+  const allSpaces = phrase('공간별 사진','All spaces','スペース別の写真','按空间查看','按空間查看');
+  const heading = $('.gallery-head h2');
+  heading.textContent = galleryRoom ? phrase(...galleryRoom.title) : pageLabel('gallery');
+  $('#stayStory').hidden = !!galleryRoom;
+  if (galleryRoom) {
+    const back = phrase('객실 목록으로','All rooms','客室一覧へ','返回房型列表','返回房型列表');
+    directory.innerHTML = screenLink('gallery',menuIcon('chevron_left','')+esc(back),'room-back',' data-section="roomDirectory"') +
+      `<p class="room-amenities">${galleryRoom.area} m² · ${esc(bath)} · Wi-Fi</p>`;
+    return;
+  }
+  const cards = roomTypes.map(room => {
+    const url = guideUrl('gallery');
+    url.searchParams.set('room',room.id);
+    return `<a class="room-choice" data-go="gallery" data-room="${room.id}" href="${esc(url.href)}">
+      <img src="${esc(galleryPhotos.get(room.photos[0])[0])}" alt="" loading="lazy">
+      <span><strong>${esc(phrase(...room.title))}</strong><small>${room.area} m² · ${esc(bath)}</small></span>
+      ${menuIcon('chevron_right','')}</a>`;
+  }).join('');
+  directory.innerHTML = `<h3>${esc(title)}</h3>${cards}<h3 class="space-title">${esc(allSpaces)}</h3>`;
+}
+
+function renderGallery() {
+  renderRoomDirectory();
+  const albums = galleryAlbums();
+  const categories = [{id:'all', label:phrase('전체','All','すべて','全部','全部')}, ...albums];
+  if (!categories.some(c => c.id === galleryCategory)) galleryCategory = 'all';
+  const tabs = $('#galleryCategoryTabs'), magazine = $('#galleryMagazine');
   tabs.setAttribute('aria-label', pageLabel('gallery'));
+  tabs.classList.toggle('room-filters', !!galleryRoom);
+  tabs.innerHTML = categories.map(category => {
+    const selected = category.id === galleryCategory;
+    return `<button class="gallery-category${selected ? ' active' : ''}" type="button" aria-pressed="${selected}" data-gallery-category="${category.id}">${esc(t(category.label))}</button>`;
+  }).join('');
   magazine.dataset.category = galleryCategory;
-  const zoom = {ko:'크게 보기',en:'Enlarge',ja:'拡大',zh:'放大', 'zh-TW':'放大'}[lang];
-  if(tabs)tabs.innerHTML=categories.map(category=>'<button class="gallery-category '+(category.id===galleryCategory?'active':'')+'" type="button" aria-pressed="'+(category.id===galleryCategory?'true':'false')+'" data-gallery-category="'+category.id+'">'+esc(t(category.label))+'</button>').join('');if(magazine)magazine.innerHTML=items.map((item,index)=>'<button class="gallery-magazine-card" type="button" data-gallery-lightbox-index="'+index+'" data-fullscreen-image="'+esc(item[0])+'" data-fullscreen-title="'+esc(t(item[1]))+'" aria-label="'+esc(t(item[1]))+' '+zoom+' '+(index+1)+'"><img src="'+esc(item[0])+'" alt="'+esc(t(item[1]))+'" loading="lazy"><span>'+String(index+1).padStart(2,'0')+'</span></button>').join('');}
+  magazine.classList.toggle('room-albums', !!galleryRoom);
+  const zoom = phrase('크게 보기','Enlarge','拡大','放大','放大');
+  let index = 0;
+  function photo([src, label]) {
+    const order = index++;
+    const number = String(order+1).padStart(2,'0');
+    const alt = esc(t(label));
+    return `<button class="${galleryRoom ? 'room-photo' : 'gallery-magazine-card'}" type="button"
+      data-gallery-lightbox-index="${order}" data-fullscreen-image="${esc(src)}" data-fullscreen-title="${alt}"
+      aria-label="${alt} ${zoom} ${order+1}"><img src="${esc(src)}" alt="${alt}" loading="lazy" decoding="async">${galleryRoom ? '' : '<span>'+number+'</span>'}</button>`;
+  }
+  magazine.innerHTML = galleryRoom
+    ? albums.filter(group => galleryCategory === 'all' || galleryCategory === group.id)
+      .map(group => `<section class="room-album"><h3>${esc(group.heading || t(group.label))}</h3>
+        <div class="room-images${galleryRoom.id === 'triple' && group.id === 'rooms' ? ' room-images-full' : ''}">${group.items.map(photo).join('')}</div></section>`).join('')
+    : currentGalleryItems(albums).map(photo).join('');
+}
 function clampLightbox(value,min,max){return Math.max(min,Math.min(max,value));}
 function applyLightboxTransform(){const image=$('#imageLightboxImg'),lightbox=$('#imageLightbox'),stage=$('#imageLightboxStage');if(!image||!lightbox||!stage||!lightboxBaseWidth||!lightboxBaseHeight)return;const width=lightboxBaseWidth*lightboxScale,height=lightboxBaseHeight*lightboxScale,maxX=Math.max(0,(width-stage.clientWidth)/2),maxY=Math.max(0,(height-stage.clientHeight)/2);lightboxOffsetX=clampLightbox(lightboxOffsetX,-maxX,maxX);lightboxOffsetY=clampLightbox(lightboxOffsetY,-maxY,maxY);image.style.setProperty('--lightbox-width',width.toFixed(1)+'px');image.style.setProperty('--lightbox-height',height.toFixed(1)+'px');image.style.setProperty('--lightbox-x',lightboxOffsetX.toFixed(1)+'px');image.style.setProperty('--lightbox-y',lightboxOffsetY.toFixed(1)+'px');lightbox.classList.toggle('is-zoomed',lightboxScale>1.01);}
 function measureLightboxImage(){const image=$('#imageLightboxImg'),lightbox=$('#imageLightbox'),stage=$('#imageLightboxStage');if(!image?.naturalWidth||!image.naturalHeight||!stage?.clientWidth||!stage.clientHeight)return;const fit=Math.min(stage.clientWidth/image.naturalWidth,stage.clientHeight/image.naturalHeight);lightboxBaseWidth=image.naturalWidth*fit;lightboxBaseHeight=image.naturalHeight*fit;applyLightboxTransform();lightbox.classList.add('is-image-ready');}
@@ -1005,7 +1086,7 @@ function positionLauncher() {
     // Clear map actions and other controls that share the bottom right corner.
     const left = launcher.getBoundingClientRect().left;
     const bottom = $('.bottom').getBoundingClientRect().top - 12;
-    const actions = $$('.screen.active :is(.restaurant-actions,.leg-links,.trip-close,.trip-walk,.driver-destination button,.trip-choice,.arrival-taxi,.arrival-steps .image-zoom,.getting-actions,.transport-actions,.ota-link-list,.place-details a)');
+    const actions = $$('.screen.active :is(.restaurant-actions,.leg-links,.trip-close,.trip-walk,.driver-destination button,.trip-choice,.arrival-taxi,.arrival-steps .image-zoom,#galleryCategoryTabs,.room-choice,.getting-actions,.transport-actions,.ota-link-list,.place-details a)');
     const rects = actions.map(el => el.getBoundingClientRect())
       .filter(rect => rect.right > left && rect.top < bottom && rect.bottom > bottom - 180)
       .sort((a, b) => b.bottom - a.bottom);
@@ -1132,12 +1213,18 @@ function renderGuestHelp() {
 }
 
 function renderAll(){renderChatLauncher();renderChatLabels();document.documentElement.lang=lang;$('#homeLangText').textContent=langCode[lang];renderMenu();renderHome();$('#conciergeGreeting').textContent=c().greeting;renderStayStory();renderCheckin();renderRulesPage();renderBookingLinks();renderTransport();renderRestaurants();tours.render();renderWifi();renderGuides();renderGallery();renderGuidebook();renderGuestHelp();$('.chat-log .msg.bot').textContent=c().hello;$('.chat-note').textContent=c().note;$('#chatInput').placeholder=c().question;}
-function show(name, push = true, placeId = '', sectionId = '') {
+function show(name, push = true, placeId = '', sectionId = '', roomId = '') {
   if (push) rememberVisit();
   const visit = push ? null : visits.get(currentEntry);
   if (!screens.has(name)) name = 'home';
   if ($('#taxiDialog').open) $('#taxiDialog').close();
   const previous = $('.screen.active')?.dataset.screen || '';
+  if (name === 'gallery') {
+    const id = push ? roomId : new URL(location.href).searchParams.get('room');
+    galleryRoom = roomTypes.find(room => room.id === id) || null;
+    galleryCategory = visit?.gallery || 'all';
+    renderGallery();
+  }
   restoreVisit(name, visit);
   if (push && (name === 'airport' || name === 'airport-departure')) {
     $$('details.trip-method[open]', screens.get(name)).forEach(card => card.open = false);
@@ -1219,7 +1306,7 @@ document.addEventListener('click',e=>{const go=e.target.closest('[data-go]');if(
     if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
   }
-  show(go.dataset.go, true, go.dataset.place, go.dataset.section);
+  show(go.dataset.go, true, go.dataset.place, go.dataset.section, go.dataset.room);
   return;
 }const categoryButton=e.target.closest('[data-gallery-category]');if(categoryButton){galleryCategory=categoryButton.dataset.galleryCategory;renderGallery();$('#galleryCategoryTabs .active').focus({preventScroll:true});observeMotionTargets($('.screen[data-screen="gallery"]'));return}const cp=e.target.closest('[data-copy]');if(cp){
   const notifyCopy = message => {
