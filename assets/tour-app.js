@@ -174,7 +174,7 @@
       </div>
       <ol class="course-stops">${stops}</ol>
       <button class="course-enlarge" type="button" data-fullscreen-image="${esc(placesById.get(course.cover).image)}" data-fullscreen-title="${esc(t(course.name))}">
-        <span class="mi" aria-hidden="true">image</span>${enlarge}</button>`;
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="1"/><path d="m3 16 6-6 5 5 3-3 4 4"/><circle cx="16" cy="8" r="1"/></svg>${enlarge}</button>`;
     $('.course-close', detail).onclick = () => chooseCourse(root, null);
   }
 
