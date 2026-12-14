@@ -100,7 +100,7 @@ const menuCopy = {
       ['관광지 · 추천 코스', '서울 명소 21곳과 추천 코스']
     ],
     travel: ['이동 방향을 선택해 주세요.', '숙소로 오기', '인천·김포공항 → 익스테이 동대문', '공항으로 가기', '익스테이 동대문 → 인천·김포공항', '공항에서 숙소로', '공항 교통편으로 돌아가기'],
-    facilities: {room: '객실 · 욕실', waste: '쓰레기 배출', laundry: '세탁', title: '객실 이용', details: '객실마다 전용 욕실이 있습니다. 사용한 수건은 객실의 타월 수거함에 넣어 주세요.'}
+    facilities: {room: '객실 내 욕실', waste: '쓰레기 배출', laundry: '세탁', title: '객실 이용', details: '객실마다 전용 욕실이 있습니다. 사용한 수건은 객실의 타월 수거함에 넣어 주세요.'}
   },
   en: {
     menu: ['All pages', 'Close menu'], booking: 'Book your stay',
