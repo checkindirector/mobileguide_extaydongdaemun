@@ -17,9 +17,9 @@
   const wifiHelp = L('비밀번호는 숙소 안내 또는 예약 플랫폼 메시지로 확인해 주세요.', 'Check the on-site instructions or message us through your booking platform for the password.', 'パスワードは館内案内で確認するか、ご予約先のメッセージからお問い合わせください。', '密码请查看店内说明，或通过预订平台联系住宿。', '密碼請查看館內說明，或透過訂房平台聯繫住宿。');
   const editorial = {
     title: L('흥인지문 곁에서 머무는 하루', 'A stay by Heunginjimun Gate', '興仁之門のそばに泊まる', '在兴仁之门旁住一晚', '在興仁之門旁住一晚'),
-    intro: L('동대문역 6번 출구 바로 앞에서 서울을 둘러보세요. 흥인지문과 동대문 시장이 숙소 가까이에 있습니다.', 'Step out from Exit 6 and discover Seoul. Heunginjimun Gate and Dongdaemun’s markets are close by.', '東大門駅6番出口のすぐ前からソウル散策へ。興仁之門や東大門の市場が近くにあります。', '从东大门站6号出口出发探索首尔。兴仁之门和东大门市场都离住宿很近。', '從東大門站6號出口出發探索首爾。興仁之門與東大門市場都離住宿很近。'),
-    roomTitle: L('둘러앉아 쉬어 가는 객실', 'A room to unwind in', 'くつろげる客室', '可以放松的客房', '可以放鬆的客房'),
-    room: L('상·하단이 모두 더블 사이즈인 벙커 침대와 객실마다 갖춘 전용 욕실. 바깥을 둘러보고 돌아와 편히 쉬어 가세요.', 'Double mattresses on both levels of the bunk bed and a private bathroom in every room give you room to unwind after exploring.', '上下段ともダブルサイズの二段ベッドと専用バスルームをご用意しています。観光のあともゆっくりお過ごしください。', '双层床的上下铺均为双人尺寸，每间客房都有独立浴室。游览后可自在休息。', '上下舖皆為雙人尺寸，每間客房都有獨立衛浴。遊覽後可自在休息。'),
+    headline: L('흥인지문 곁에서\n머무는 하루', 'A stay by\nHeunginjimun\nGate', '興仁之門の\nそばに泊まる', '在兴仁之门旁\n住一晚', '在興仁之門旁\n住一晚'),
+    intro: L('동대문역 6번 출구를 나서면 바로 앞이 익스테이 동대문입니다. 흥인지문을 지나 동대문시장 골목을 걸어 보세요.', 'Extay Dongdaemun is just outside Exit 6 of Dongdaemun Station. Walk past Heunginjimun Gate and explore the lanes of Dongdaemun Market.', '東大門駅6番出口の目の前にあるエクステイ東大門。興仁之門を眺めながら、東大門市場の路地を散策してみてください。', '走出东大门站6号出口，就能看到 Extay 东大门。漫步兴仁之门旁，逛逛东大门市场的小巷。', '走出東大門站6號出口，就能看到 Extay 東大門。漫步興仁之門旁，逛逛東大門市場的小巷。'),
+    room: L('객실마다 전용 욕실이 있고, 이층 침대는 위아래 모두 더블 사이즈입니다.', 'Each room has a private bathroom and a bunk bed with a double mattress on each level.', '全室に専用バスルームがあり、二段ベッドは上下段ともにダブルサイズです。', '每间客房均配有独立浴室，双层床的上下铺都是双人尺寸。', '每間客房均有獨立衛浴，雙層床的上下舖皆為雙人尺寸。'),
     facts: [
       ['EXIT 6', L('동대문역', 'Dongdaemun Station', '東大門駅', '东大门站', '東大門站')],
       ['4F', L('선일빌딩', 'Sunil Building', 'ソニルビル', 'Sunil 大厦', 'Sunil 大樓')],
@@ -62,7 +62,7 @@
       ],
     },
     {
-      id: 'facilities', label: L('편의시설', 'Facilities', '館内設備', '设施', '設施'),
+      id: 'facilities', label: L('편의 시설', 'Facilities', '館内設備', '设施', '設施'),
       items: [
         [image('kiosk.webp'), L('체크인 키오스크', 'Check-in kiosk', 'チェックイン機', '入住自助机', '入住自助機')],
         [image('laundry.webp'), L('공용 세탁시설', 'Laundry facilities', '共用ランドリー', '洗衣设施', '洗衣設施')],
@@ -242,7 +242,7 @@
     ],
     luggage: { label: L('짐 보관', 'Luggage storage', '荷物預かり', '行李寄存', '行李寄放'), value: luggage },
     parking: {
-      kicker: 'PARKING', title: L('주차 안내', 'Parking', '駐車場', '停车', '停車'),
+      kicker: 'PARKING', title: L('주차 정보', 'Parking', '駐車場情報', '停车信息', '停車資訊'),
       onSite: L('건물 내 주차 불가', 'No on-site parking', '建物内に駐車場なし', '大厦不提供停车位', '大樓無停車位'),
       intro: L('인근 유료 주차장을 이용해 주세요.', 'Use a nearby paid car park.', '近隣の有料駐車場をご利用ください。', '请使用附近的收费停车场。', '請使用附近的收費停車場。'),
       places: [{ name: L('동대문 관광호텔 민영주차장', 'Dongdaemun Tourist Hotel car park', '東大門観光ホテル民営駐車場', '东大门观光酒店民营停车场', '東大門觀光飯店民營停車場'),
