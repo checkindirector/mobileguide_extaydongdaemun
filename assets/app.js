@@ -175,13 +175,14 @@ const servicePages = ['laundry', 'trash'];
 const phrase = (ko, en, ja, zh, tw) => t({ko, en, ja, zh, 'zh-TW': tw});
 const pageLabel = name => menuText().entries[menuEntries.findIndex(([id]) => id === name)]?.[0];
 
-const rulesIconMarkup='<span class="rules-check-icon" aria-hidden="true"><i></i><i></i><i></i></span>';
-
-function rulesEditorialMarkup(r) {
-  const rules = r.sections.flatMap(section => t(section.steps));
-  return '<div class="rules-editorial"><ul class="rules-unordered">' +
-    rules.map(rule => '<li>' + esc(rule) + '</li>').join('') + '</ul></div>';
+function guideDrawing(name, isRule = false) {
+  const type = isRule ? 'rule-drawing' : 'facility-drawing';
+  const viewBox = isRule ? '0 0 64 64' : '0 0 112 76';
+  return `<svg class="${type}" viewBox="${viewBox}" aria-hidden="true" focusable="false">
+    <use href="/assets/images/facility-drawings.svg?v=3#${name}"></use>
+  </svg>`;
 }
+
 function screenLink(name, content, className = '', attributes = '') {
   return '<a class="' + className + '" href="' + esc(guideUrl(name).href) + '" data-go="' + name + '"' + attributes + '>' + content + '</a>';
 }
@@ -481,14 +482,21 @@ function updateGuideUrl(name, replace = false, sectionId = '') {
 function renderStayStory(){const a=D.about;if(!a)return;const kicker=$('#stayStoryKicker'),title=$('#stayStoryTitle'),body=$('#stayStoryBody'),facts=$('#stayStoryFacts'),labels=['ROOMS','SHOWER','LOCATION'];if(kicker)kicker.textContent=a.kicker;if(title)title.textContent=a.title;if(body)body.textContent=t(a.body);if(facts)facts.innerHTML=(a.facts||[]).map((fact,i)=>'<div class="stay-story-fact"><small>'+labels[i]+'</small><span>'+esc(t(fact))+'</span></div>').join('')}
 function renderHouseRules() {
   const rules = D.pages.rules;
+  const icons = ['rule-smoke', 'rule-quiet', 'rule-cooking', 'rule-camera'];
+  const items = rules.sections.flatMap(section => t(section.steps));
   $('#rulesContent').innerHTML = `
-    <div class="checkin-card-header">
-      <span class="checkin-card-icon">${rulesIconMarkup}</span>
-      <span class="airport-copy"><small>HOUSE RULES</small><b id="rulesTitle" role="heading" aria-level="3">${esc(t(rules.title))}</b></span>
-    </div>
-    <div class="checkin-card-body">
-      <p class="rules-editorial-intro">${esc(t(rules.summary))}</p>
-      ${rulesEditorialMarkup(rules)}
+    <header class="rules-heading">
+      ${guideDrawing('rule-list', true)}
+      <div>
+        ${lang === 'en' ? '' : '<small lang="en">HOUSE RULES</small>'}
+        <h3 id="rulesTitle">${esc(t(rules.title))}</h3>
+      </div>
+    </header>
+    <div class="rules-body">
+      <p>${esc(t(rules.summary))}</p>
+      <ul class="rules-unordered">${items.map((rule, i) =>
+        `<li>${guideDrawing(icons[i] || 'rule-list', true)}<span>${esc(rule)}</span></li>`
+      ).join('')}</ul>
     </div>`;
 }
 
@@ -910,10 +918,8 @@ function renderGuides() {
   const [climate, lounge] = p.devices;
   const devices = {climate, tv: p.tv, lounge};
   const {room, laundry, waste} = menuText().facilities;
-  const card = (name, label) => screenLink(name,
-    '<svg class="facility-drawing" viewBox="0 0 112 76" aria-hidden="true" focusable="false">' +
-    '<use href="/assets/images/facility-drawings.svg?v=2#' + name + '"></use></svg>' +
-    '<span>' + esc(label) + menuIcon('chevron_right', '') + '</span>', 'device-action');
+  const card = (name, label) => screenLink(name, guideDrawing(name) +
+    '<span>' + esc(label) + '</span>' + menuIcon('chevron_right', 'facility-arrow'), 'device-action');
   const heading = pageLabel('appliances');
   $('.screen[data-screen="appliances"] .page-title').textContent = heading;
   $('#appliancesContent').innerHTML = applianceNoticeMarkup() +
@@ -1120,7 +1126,7 @@ function positionLauncher() {
     // Clear map actions and other controls that share the bottom right corner.
     const left = launcher.getBoundingClientRect().left;
     const bottom = $('.bottom').getBoundingClientRect().top - 12;
-    const actions = $$('.screen.active :is(.restaurant-actions,.leg-links,.trip-close,.trip-walk,.driver-destination button,.trip-choice,.arrival-taxi,.arrival-steps .image-zoom,#galleryCategoryTabs,.room-choice,.device-action > span,.getting-actions,.transport-actions,.ota-link-list,.place-details a)');
+    const actions = $$('.screen.active :is(.restaurant-actions,.leg-links,.trip-close,.trip-walk,.driver-destination button,.trip-choice,.arrival-taxi,.arrival-steps .image-zoom,#galleryCategoryTabs,.room-choice,.device-action > span:not(.mi),.rules-body,.getting-actions,.transport-actions,.ota-link-list,.place-details a)');
     const rects = actions.map(el => el.getBoundingClientRect())
       .filter(rect => rect.right > left && rect.top < bottom && rect.bottom > bottom - 180)
       .sort((a, b) => b.bottom - a.bottom);

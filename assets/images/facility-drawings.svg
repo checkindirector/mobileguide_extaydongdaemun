@@ -81,4 +81,41 @@
     <rect x="79" y="24" width="11" height="5" rx="1.5" fill="#F1E9DC"/>
     <path d="M75 46h19v11H75Z" fill="#F1E9DC"/>
   </symbol>
+
+  <!-- House rules use the same walnut contours, gold accents and cream fills. -->
+  <symbol id="rule-list" viewBox="0 0 64 64">
+    <rect x="12" y="9" width="40" height="49" rx="5"/>
+    <path d="M24 8h3a5 5 0 0 1 10 0h3a2 2 0 0 1 2 2v5H22v-5a2 2 0 0 1 2-2Z" fill="#F1E9DC"/>
+    <path d="M32 25h12M32 36h12M32 47h12"/>
+    <path d="M19 24l3 3 5-6M19 35l3 3 5-6M19 46l3 3 5-6" stroke="#B28C5A" stroke-width="3"/>
+  </symbol>
+
+  <symbol id="rule-smoke" viewBox="0 0 64 64">
+    <circle cx="32" cy="32" r="26"/>
+    <path d="M14 33h32v7H14Zm8 0v7M50 33v7"/>
+    <path d="M42 27c0-5-6-4-6-10m13 10c0-8-7-5-7-12"/>
+    <path d="M14 14l36 36" stroke="white" stroke-width="7"/>
+    <path d="M14 14l36 36" stroke="#B28C5A" stroke-width="3.5"/>
+  </symbol>
+
+  <symbol id="rule-quiet" viewBox="0 0 64 64">
+    <path d="M29 8a24 24 0 1 0 27 32A24 24 0 0 1 29 8Z" fill="#F1E9DC"/>
+    <path d="M44 8c0 7-3 10-9 10 6 0 9 3 9 10 0-7 3-10 9-10-6 0-9-3-9-10ZM56 26v7m-3.5-3.5h7" stroke="#B28C5A"/>
+  </symbol>
+
+  <symbol id="rule-cooking" viewBox="0 0 64 64">
+    <path d="M12 31h40v16a7 7 0 0 1-7 7H19a7 7 0 0 1-7-7Zm0 5H5v5h7m40-5h7v5h-7"/>
+    <path d="M9 31c2-9 44-9 46 0ZM27 24a5 4 0 0 1 10 0Z" fill="#F1E9DC"/>
+    <path d="M26 14c4-5-4-6 0-10m11 10c4-5-4-6 0-10" stroke="#B28C5A"/>
+    <path d="M9 11l46 46" stroke="white" stroke-width="7"/>
+    <path d="M9 11l46 46" stroke="#B28C5A" stroke-width="3.5"/>
+  </symbol>
+
+  <symbol id="rule-camera" viewBox="0 0 64 64">
+    <path d="M10 18h10l4-7h14l4 7h9a5 5 0 0 1 5 5v21a5 5 0 0 1-5 5H10a5 5 0 0 1-5-5V23a5 5 0 0 1 5-5Z"/>
+    <circle cx="30" cy="33" r="10.5" fill="#F1E9DC"/>
+    <path d="M24 33a6 6 0 0 1 6-6M46 24h4"/>
+    <circle cx="49" cy="47" r="11.5" fill="white" stroke="#B28C5A"/>
+    <path d="M43 47l4 4 8-9" stroke="#B28C5A" stroke-width="3"/>
+  </symbol>
 </svg>
