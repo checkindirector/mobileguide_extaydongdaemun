@@ -26,7 +26,7 @@
   <link rel="preload" href="/assets/font/oxanium-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/font/material-symbols-outlined.woff2" as="font" type="font/woff2" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/styles.css?v=20261214-hero1">
+  <link rel="stylesheet" href="/assets/styles.css?v=20261214-rules1">
   <script type="application/ld+json">
     {"@context":"https://schema.org","@type":"Hostel","name":"익스테이 동대문","alternateName":"Extay Dongdaemun","url":"https://extaydongdaemun-guide.vercel.app/","checkinTime":"15:00","checkoutTime":"11:00","image":"https://extaydongdaemun-guide.vercel.app/assets/images/extay-dongdaemun-og.jpg","address":{"@type":"PostalAddress","streetAddress":"종로 294 선일빌딩 4층","addressLocality":"종로구","addressRegion":"서울특별시","addressCountry":"KR"}}
   </script>
@@ -135,7 +135,9 @@
 <section class="screen restaurants-screen tours-screen" data-screen="tours"><article class="restaurants-hero tours-hero"><p class="section-kicker">NEARBY TOURS</p><h2>추천 근교 투어</h2><p class="tour-hero-summary">숙소에서 시작해 서울의 성곽, 시장, 궁궐과 디자인 명소를 만나는 21개의 로컬 코스입니다.</p></article><nav class="local-tabs"></nav><div class="restaurants-content" id="toursContent"></div></section><section class="screen guidebook-screen" data-screen="guidebook"><article class="guidebook-hero"><p class="section-kicker">STAY GUIDEBOOK</p><h2>게스트 가이드북</h2><p>체크인부터 체크아웃까지 필요한 안내를 한 번에 확인하세요.</p></article><div class="guidebook-viewer" id="guidebookContent"></div></section>
 <section class="screen gallery-screen" data-screen="gallery"><div class="gallery-head"><p class="section-kicker">SPACE GALLERY</p><h2>공간 둘러보기</h2></div><section class="hotel-section stay-story" id="stayStory"><div class="stay-story-head"><p class="stay-story-kicker" id="stayStoryKicker">STAY STORY</p><span class="stay-story-index">EXTAY DONGDAEMUN · SEOUL</span></div><h2 class="stay-story-title" id="stayStoryTitle"></h2><div class="stay-story-layout"><p class="stay-story-body" id="stayStoryBody"></p><div class="stay-story-facts" id="stayStoryFacts"></div></div></section><section id="roomDirectory" tabindex="-1"></section><div class="gallery-category-tabs" id="galleryCategoryTabs" role="group" aria-label="객실 카테고리"></div><div class="gallery-magazine" id="galleryMagazine" aria-live="polite"></div></section>
 <section class="screen wifi-screen" data-screen="wifi"><article class="wifi-hero"><p class="section-kicker">IN-HOUSE WI-FI</p><h2 class="page-title">와이파이</h2></article><div class="wifi-stack" id="wifiContent"></div></section>
-<section class="screen guide-detail-screen" data-screen="appliances"><article class="guide-detail-hero appliances-hero"><p class="section-kicker">ROOMS &amp; FACILITIES</p><h2 class="page-title">객실 · 시설 안내</h2></article><div class="device-card-stack" id="appliancesContent"></div></section>
+<section class="screen guide-detail-screen" data-screen="appliances"><article class="guide-detail-hero appliances-hero"><p class="section-kicker">ROOMS &amp; FACILITIES</p><h2 class="page-title">객실 · 시설 안내</h2></article><div class="device-card-stack" id="appliancesContent"></div>
+  <article id="rulesContent" class="checkin-guide-card" aria-labelledby="rulesTitle" tabindex="-1"></article>
+</section>
 <section class="screen guide-detail-screen" data-screen="facilities" aria-labelledby="facilitiesTitle">
   <article class="guide-detail-hero appliances-hero facilities-hero">
     <p class="section-kicker">ROOM &amp; BATH</p>
@@ -143,7 +145,6 @@
   </article>
   <div class="device-card-stack" id="facilitiesContent"></div>
 </section>
-<section class="screen guide-detail-screen rules-screen" data-screen="rules"><article class="guide-detail-hero rules-hero"><p class="section-kicker">HOUSE RULES</p><h2 class="page-title">숙소 이용 안내</h2></article><div class="checkin-stack" id="rulesContent"></div></section>
 <section class="screen guide-detail-screen" data-screen="laundry"><article class="guide-detail-hero laundry-hero"><p class="section-kicker">LAUNDRY GUIDE</p><h2 class="page-title">세탁 안내</h2></article><nav class="facility-tabs"></nav><div class="device-card-stack" id="laundryContent"></div></section>
 <section class="screen guide-detail-screen" data-screen="trash"><article class="guide-detail-hero trash-hero"><p class="section-kicker">TRASH GUIDE</p><h2 class="page-title">쓰레기 배출</h2></article><nav class="facility-tabs"></nav><div class="device-card-stack" id="trashContent"></div></section>
   <section class="screen booking-screen" data-screen="booking" aria-labelledby="bookingTitle">
@@ -181,6 +182,6 @@
 <script src="/assets/tour-data.js"></script>
 <script src="/assets/area-data.js?v=20261214-guide"></script>
 <script src="/assets/tour-app.js?v=20261214-guide"></script>
-<script src="/assets/app.js?v=20261214-hero1"></script>
+<script src="/assets/app.js?v=20261214-rules1"></script>
 </body>
 </html>

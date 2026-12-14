@@ -38,7 +38,13 @@ function savedLanguage() {
 
 function screenFromLocation() {
   const name = new URL(location.href).searchParams.get('guide');
-  return screens.has(name) ? name : 'home';
+  return name === 'rules' ? 'appliances' : screens.has(name) ? name : 'home';
+}
+
+// Older bookmarks opened the stand-alone rules page.
+function opensHouseRules() {
+  const url = new URL(location.href);
+  return url.searchParams.get('guide') === 'rules' || url.hash === '#rulesContent';
 }
 
 function languageFromLocation(state) {
@@ -60,7 +66,7 @@ retireLegacySiteCache();
 let revealObserver=null,motionMutationObserver=null,pageTransitionTimer=0,parallaxTick=false,heroAutoTimer=0,heroSlideIndex=0,heroAutoComplete=false,heroSwipeStartX=null;
 const heroAutoDelay=2400;
 const heroSlideCount = $$('.hero-slide-bar').length;
-const motionSelector='.hotel-section,.stay-story,.previous-gallery-preview,.concierge-hub,.quick-tile,.getting-card,.airport-access-card,.nearby-card,.stay-info-link,.checkin-hero,.checkin-text-section,.checkin-accordion,.checkin-guide-card,.rules-screen,.transport-hero,.transport-card,.station-walk-step,.wifi-hero,.wifi-card,.guidebook-hero,.gallery-head,.gallery-magazine-card,.restaurants-hero,.tours-hero,.restaurants-controls,.restaurant-host-pick,.restaurant-summary,.restaurant-card,.tour-card,.guide-detail-hero,.device,.contact-card';
+const motionSelector='.hotel-section,.stay-story,.previous-gallery-preview,.concierge-hub,.quick-tile,.getting-card,.airport-access-card,.nearby-card,.stay-info-link,.checkin-hero,.checkin-text-section,.checkin-accordion,.checkin-guide-card,.transport-hero,.transport-card,.station-walk-step,.wifi-hero,.wifi-card,.guidebook-hero,.gallery-head,.gallery-magazine-card,.restaurants-hero,.tours-hero,.restaurants-controls,.restaurant-host-pick,.restaurant-summary,.restaurant-card,.tour-card,.guide-detail-hero,.device,.contact-card';
 const mediaSelector='.previous-gallery-mosaic button,.station-walk-step .image-zoom,.figure .image-zoom,.device-guide-visual,.gallery-magazine-card';
 const carouselSelector='.device-guide-carousel';
 const staggerGroups=['.quick-access-grid','.previous-gallery-mosaic','.nearby-list','.checkin-stack','.transport-stack','.wifi-stack','.restaurants-list','.device-card-stack','.guidebook-index','.station-walk-guide','.menu-panel'];
@@ -74,10 +80,10 @@ zh:{ask:'需要什么帮助？',greeting:'立即为您找到所需信息。',pla
 const menuEntries = [
   ['home', 'home'], ['gallery', 'gallery'], ['airport-transfers', 'transport'],
   ['transport', 'transport'], ['checkin', 'checkin'], ['wifi', 'wifi'],
-  ['appliances', 'appliances'], ['rules', 'rules'],
+  ['appliances', 'appliances'],
   ['restaurants', 'nearby'], ['tours', 'tours']
 ];
-const navPaths={home:'<path d="m3 10 9-7 9 7v10H3Z"/><path d="M9 20v-7h6v7"/>',gallery:'<rect x="3" y="3" width="18" height="18" rx="1"/><path d="m3 16 6-6 5 5 3-3 4 4"/><circle cx="16" cy="8" r="1"/>',guide:'<path d="M3 4h7l2 2 2-2h7v16h-7l-2 2-2-2H3Z"/><path d="M12 6v16M6 8h3M15 8h3M6 12h3M15 12h3"/>',nearby:'<path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',book:'<rect x="3" y="5" width="18" height="16" rx="1"/><path d="M3 10h18M8 2v6M16 2v6M8 14h3M13 17h3"/>',checkin:'<path d="M13 3h8v18h-8M3 12h13m-4-4 4 4-4 4"/>',wifi:'<path d="M2 8a16 16 0 0 1 20 0M5 12a11 11 0 0 1 14 0M8 16a6 6 0 0 1 8 0"/><circle cx="12" cy="20" r="1"/>',transport:'<rect x="5" y="2" width="14" height="17" rx="4"/><path d="M5 10h14M9 19l-3 3M15 19l3 3"/><path d="M8 15h1M15 15h1"/>',appliances:'<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/>',rules:'<path d="M12 2 3 6v6c0 5 9 10 9 10s9-5 9-10V6Z"/><path d="m8 12 3 3 5-6"/>',tours:'<path d="m3 4 6-2 6 3 6-2v17l-6 2-6-3-6 2Z"/><path d="M9 2v17M15 5v17"/>'};
+const navPaths={home:'<path d="m3 10 9-7 9 7v10H3Z"/><path d="M9 20v-7h6v7"/>',gallery:'<rect x="3" y="3" width="18" height="18" rx="1"/><path d="m3 16 6-6 5 5 3-3 4 4"/><circle cx="16" cy="8" r="1"/>',guide:'<path d="M3 4h7l2 2 2-2h7v16h-7l-2 2-2-2H3Z"/><path d="M12 6v16M6 8h3M15 8h3M6 12h3M15 12h3"/>',nearby:'<path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',book:'<rect x="3" y="5" width="18" height="16" rx="1"/><path d="M3 10h18M8 2v6M16 2v6M8 14h3M13 17h3"/>',checkin:'<path d="M13 3h8v18h-8M3 12h13m-4-4 4 4-4 4"/>',wifi:'<path d="M2 8a16 16 0 0 1 20 0M5 12a11 11 0 0 1 14 0M8 16a6 6 0 0 1 8 0"/><circle cx="12" cy="20" r="1"/>',transport:'<rect x="5" y="2" width="14" height="17" rx="4"/><path d="M5 10h14M9 19l-3 3M15 19l3 3"/><path d="M8 15h1M15 15h1"/>',appliances:'<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/>',tours:'<path d="m3 4 6-2 6 3 6-2v17l-6 2-6-3-6 2Z"/><path d="M9 2v17M15 5v17"/>'};
 const navIcon = key => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${navPaths[key]}</svg>`;
 const menuCopy = {
   ko: {
@@ -90,7 +96,6 @@ const menuCopy = {
       ['체크인·체크아웃·짐보관', '입실·퇴실 방법과 짐 보관'],
       ['와이파이', '네트워크 연결과 비밀번호 안내'],
       ['객실 · 시설 안내', '냉난방 · TV · 라운지 · 세탁 · 쓰레기 배출'],
-      ['숙소 이용 안내', '편안한 투숙을 위한 이용 규칙'],
       ['맛집 · 카페', '동대문·광장시장·경동시장'],
       ['관광지 · 추천 코스', '서울 명소 21곳과 추천 코스']
     ],
@@ -107,7 +112,6 @@ const menuCopy = {
       ['Check-in, checkout & luggage', 'Arrival, departure and luggage storage'],
       ['Wi-Fi', 'Network connection and password help'],
       ['Rooms & facilities', 'Heating & cooling, TV, lounge, laundry and waste'],
-      ['House rules', 'House rules for a comfortable stay'],
       ['Food & cafés', 'Dongdaemun, Gwangjang and Gyeongdong markets'],
       ['Sights & itineraries', '21 Seoul sights and suggested routes']
     ],
@@ -124,7 +128,6 @@ const menuCopy = {
       ['チェックイン・チェックアウト・荷物預かり', '入退室方法と荷物のお預かり'],
       ['Wi-Fi', '接続方法とパスワードのご案内'],
       ['客室・設備案内', '冷暖房・テレビ・ラウンジ・洗濯・ごみの分別'],
-      ['ハウスルール', '快適な滞在のためのルール'],
       ['グルメ・カフェ', '東大門・広蔵市場・京東市場'],
       ['観光・モデルコース', 'ソウルの名所21選とおすすめコース']
     ],
@@ -141,7 +144,6 @@ const menuCopy = {
       ['入住、退房与行李寄存', '入住、退房与行李寄存'],
       ['无线网络', '网络连接与密码说明'],
       ['客房与设施', '空调、电视、休息区、洗衣及垃圾分类'],
-      ['住宿须知', '舒适住宿的使用规则'],
       ['美食·咖啡馆', '东大门、广藏市场与京东市场'],
       ['景点·推荐路线', '首尔21处景点与推荐路线']
     ],
@@ -158,7 +160,6 @@ const menuCopy = {
       ['入住、退房與行李寄存', '入住、退房與行李寄存'],
       ['無線網路', '網路連線與密碼說明'],
       ['客房與設施', '冷暖氣、電視、休息區、洗衣與垃圾分類'],
-      ['住宿須知', '舒適住宿的使用規則'],
       ['美食・咖啡館', '東大門、廣藏市場與京東市場'],
       ['景點・推薦路線', '首爾21處景點與推薦路線']
     ],
@@ -410,6 +411,7 @@ function otaLinksMarkup() {
 function guideUrl(name) {
   const url = new URL(location.href);
   url.searchParams.delete('room');
+  if (url.hash === '#rulesContent') url.hash = '';
   if (name === 'home') url.searchParams.delete('guide');
   else {
     url.searchParams.set('guide', name);
@@ -463,8 +465,11 @@ function restoreVisit(name, state) {
   $$('details', screens.get(name)).forEach((item, i) => { item.open = !!state.open[i]; });
 }
 
-function updateGuideUrl(name, replace = false) {
+function updateGuideUrl(name, replace = false, sectionId = '') {
   const url = guideUrl(name);
+  if (name === 'appliances' && (sectionId === 'rulesContent' || (replace && opensHouseRules()))) {
+    url.hash = 'rulesContent';
+  }
   if (name === 'gallery' && galleryRoom) url.searchParams.set('room',galleryRoom.id);
   if (!replace && url.href === location.href) return;
   if (!replace) currentEntry = ++lastEntry;
@@ -474,7 +479,19 @@ function updateGuideUrl(name, replace = false) {
 }
 
 function renderStayStory(){const a=D.about;if(!a)return;const kicker=$('#stayStoryKicker'),title=$('#stayStoryTitle'),body=$('#stayStoryBody'),facts=$('#stayStoryFacts'),labels=['ROOMS','SHOWER','LOCATION'];if(kicker)kicker.textContent=a.kicker;if(title)title.textContent=a.title;if(body)body.textContent=t(a.body);if(facts)facts.innerHTML=(a.facts||[]).map((fact,i)=>'<div class="stay-story-fact"><small>'+labels[i]+'</small><span>'+esc(t(fact))+'</span></div>').join('')}
-function renderRulesPage(){const r=D.pages.rules,content=$('#rulesContent');if(!r||!content)return;$('.rules-hero .page-title').textContent=pageLabel('rules');content.innerHTML='<article class="checkin-guide-card"><div class="checkin-card-header"><span class="checkin-card-icon">'+rulesIconMarkup+'</span><span class="airport-copy"><small>HOUSE RULES</small><b>'+esc(t(r.title))+'</b></span></div><div class="checkin-card-body"><p class="rules-editorial-intro">'+esc(t(r.summary))+'</p>'+rulesEditorialMarkup(r)+'</div></article>';}
+function renderHouseRules() {
+  const rules = D.pages.rules;
+  $('#rulesContent').innerHTML = `
+    <div class="checkin-card-header">
+      <span class="checkin-card-icon">${rulesIconMarkup}</span>
+      <span class="airport-copy"><small>HOUSE RULES</small><b id="rulesTitle" role="heading" aria-level="3">${esc(t(rules.title))}</b></span>
+    </div>
+    <div class="checkin-card-body">
+      <p class="rules-editorial-intro">${esc(t(rules.summary))}</p>
+      ${rulesEditorialMarkup(rules)}
+    </div>`;
+}
+
 function parkingGuideMarkup(){const p=D.parking;if(!p)return '';const places=(p.places||[]).map(place=>'<div class="parking-place-row"><span class="parking-place-icon"><span class="mi">local_parking</span></span><div><strong>'+esc(t(place.name))+'</strong><small>'+esc(t(place.address))+'</small><p>'+esc(t(place.note))+'</p></div></div>').join('');return '<details class="checkin-accordion checkin-compact-accordion checkin-parking-card"><summary class="airport-summary"><span class="airport-icon"><span class="mi">local_parking</span></span><span class="airport-copy"><small>'+esc(p.kicker)+'</small><b>'+esc(t(p.title))+'</b></span><span class="mi airport-chevron">expand_more</span></summary><div class="airport-card-body"><p class="parking-guide-intro"><strong>'+esc(t(p.onSite))+'</strong>'+esc(t(p.intro))+'</p><div class="parking-place-list">'+places+'</div></div></details>'}
 function renderBookingLinks() {
   const labels = bookingCopy[lang];
@@ -907,6 +924,9 @@ function renderGuides() {
     card('lounge', t(lounge.name)) +
     card('laundry', laundry) +
     card('trash', waste) + '</nav>';
+  const rulesUrl = guideUrl('appliances');
+  rulesUrl.hash = 'rulesContent';
+  const rulesLink = `<a href="${esc(rulesUrl.href)}" data-go="appliances" data-section="rulesContent" class="travel-back">${esc(t(D.pages.rules.title))}${menuIcon('chevron_right', '')}</a>`;
   for (const name of devicePages) {
     const device = devices[name];
     const icon = name === 'climate' ? deviceIcon('climate') : menuIcon(name === 'tv' ? 'tv' : 'room_service', '');
@@ -914,10 +934,10 @@ function renderGuides() {
       '<article class="device"><div class="device-header"><span class="circle">' + icon +
       '</span><h2>' + esc(t(device.name)) + '</h2></div><div class="device-body">' +
       imageFigure(device.image, t(device.name)) + steps(device.steps) + '</div></article>' +
-      screenLink(name === 'lounge' ? 'facilities' : 'rules', esc(name === 'lounge' ? room : pageLabel('rules')) +
-        menuIcon('chevron_right', ''), 'travel-back');
+      (name === 'lounge' ? screenLink('facilities', esc(room) + menuIcon('chevron_right', ''), 'travel-back') : rulesLink);
   }
   renderFacilities();
+  renderHouseRules();
   $('.screen[data-screen="laundry"] .page-title').textContent = t(l.title);
   $('#laundryContent').innerHTML = deviceCard(washer, 'washer') + facilitiesBackLink();
   const w = D.pages.trash;
@@ -1211,25 +1231,13 @@ zh:{scope:'为您解答 Extay Dongdaemun 住宿相关问题。',suggestions:['�
 }[lang];
 $('.chat-head p').textContent=ui.scope;$$('.suggestion').forEach((button,index)=>button.textContent=ui.suggestions[index]);$('#toast').textContent=ui.copied;$('#menuTop').setAttribute('aria-label',ui.menu);$('#menuPanel').setAttribute('aria-label',ui.menu);$('#closeMenu').setAttribute('aria-label',ui.close);$('#homeLangToggle').setAttribute('aria-label',ui.language);
 }
-function renderGuestHelp() {
-  const heading = phrase('안내가 더 필요하신가요?', 'Need a little help?', 'お困りですか？', '需要更多帮助吗？', '需要更多協助嗎？');
-  for (const name of ['wifi', 'facilities', ...servicePages, 'rules', 'guidebook']) {
-    const screen = screens.get(name);
-    let help = $('.guide-help', screen);
-    if (!help) {
-      help = document.createElement('aside');
-      help.className = 'guide-help';
-      screen.append(help);
-    }
-    help.innerHTML = `<h3>${esc(heading)}</h3><p>${esc(t(D.contact))}</p>${contactGuide()}`;
-  }
-}
-
-function renderAll(){renderChatLauncher();renderChatLabels();document.documentElement.lang=lang;$('#homeLangText').textContent=langCode[lang];renderMenu();renderHome();$('#conciergeGreeting').textContent=c().greeting;renderStayStory();renderCheckin();renderRulesPage();renderBookingLinks();renderTransport();renderRestaurants();tours.render();renderWifi();renderGuides();renderGallery();renderGuidebook();renderGuestHelp();$('.chat-log .msg.bot').textContent=c().hello;$('.chat-note').textContent=c().note;$('#chatInput').placeholder=c().question;}
+function renderAll(){renderChatLauncher();renderChatLabels();document.documentElement.lang=lang;$('#homeLangText').textContent=langCode[lang];renderMenu();renderHome();$('#conciergeGreeting').textContent=c().greeting;renderStayStory();renderCheckin();renderBookingLinks();renderTransport();renderRestaurants();tours.render();renderWifi();renderGuides();renderGallery();renderGuidebook();$('.chat-log .msg.bot').textContent=c().hello;$('.chat-note').textContent=c().note;$('#chatInput').placeholder=c().question;}
 function show(name, push = true, placeId = '', sectionId = '', roomId = '') {
   if (push) rememberVisit();
   const visit = push ? null : visits.get(currentEntry);
   if (!screens.has(name)) name = 'home';
+  const rulesBookmark = !push && !visit && name === 'appliances' && opensHouseRules();
+  if (rulesBookmark) sectionId = 'rulesContent';
   if ($('#taxiDialog').open) $('#taxiDialog').close();
   const previous = $('.screen.active')?.dataset.screen || '';
   if (name === 'gallery') {
@@ -1250,7 +1258,8 @@ function show(name, push = true, placeId = '', sectionId = '', roomId = '') {
   if (placeId && name === 'tours') {
     tours.restore({selectedCourse: 0, category: 'all', query: ''});
   }
-  markScreenExiting(previous, name);
+  // Avoid measuring the much taller home screen when opening a rules bookmark.
+  if (!rulesBookmark) markScreenExiting(previous, name);
   screens.forEach((screen, id) => screen.classList.toggle('active', id === name));
 
   renderActiveNavigation(name);
@@ -1282,7 +1291,7 @@ function show(name, push = true, placeId = '', sectionId = '', roomId = '') {
   if (name === 'home') scheduleHeroAuto();
   else clearTimeout(heroAutoTimer);
   if (push) {
-    updateGuideUrl(name);
+    updateGuideUrl(name, false, sectionId);
     if (!card) focusScreen(name);
   }
 }
@@ -1501,5 +1510,16 @@ show(initialScreen, false);
 playBrandIntro();
 initChatGreeting();
 updateGuideUrl(initialScreen, true);
+if (initialScreen === 'appliances' && opensHouseRules()) {
+  const entry = currentEntry;
+  document.fonts.ready.then(() => {
+    if (currentEntry !== entry || !opensHouseRules()) return;
+    const rules = $('#rulesContent');
+    const y = rules.getBoundingClientRect().top;
+    if (y < $('.top').offsetHeight || y > window.innerHeight / 2) {
+      rules.scrollIntoView({block: 'start', behavior: 'instant'});
+    }
+  });
+}
 
 })();

@@ -506,7 +506,6 @@ body.guidebook-fullscreen-open{overflow:hidden;touch-action:none}
 .guide-detail-hero .page-title{margin:0;font-family:var(--font-main);font-size:40px;line-height:1.12;font-weight:600;color:#fff;letter-spacing:0;text-shadow:0 2px 24px rgba(0,0,0,.28)}
 .guide-detail-hero .page-sub{margin:14px 0 0;font-size:14px;line-height:1.62;color:rgba(255,255,255,.9);word-break:keep-all;text-shadow:0 2px 18px rgba(0,0,0,.28)}
 .appliances-hero{--guide-hero:url('/assets/images/rooms/008.webp')}
-.rules-hero{--guide-hero:url('/assets/images/rooms/046.webp')}
 .laundry-hero{--guide-hero:url('/assets/images/menu-heroes/laundry-hero.webp')}
 .trash-hero{--guide-hero:url('/assets/images/menu-heroes/trash-hero.png')}
 .guide-detail-screen>.device,.guide-detail-screen>.card{background:#FFFFFF;border:1px solid rgba(228,225,220,.72);border-radius:22px;box-shadow:0 12px 32px rgba(58,43,30,.08);margin-top:14px;overflow:hidden}
@@ -1387,8 +1386,8 @@ body.is-home:not(.hero-scrolled) .header-branch-name {
 .rules-check-icon i{display:grid;grid-template-columns:6px minmax(0,1fr);gap:3px;align-items:center;font-style:normal}
 .rules-check-icon i::before{content:"✓";font-family:Arial,sans-serif;font-size:8px;font-weight:800;line-height:1}
 .rules-check-icon i::after{content:"";height:1.5px;border-radius:999px;background:currentColor;opacity:.92}
-.rules-screen .checkin-guide-card{overflow:hidden}
-.rules-screen .checkin-card-body{padding:0;background:#FFFFFF}
+#rulesContent { margin-top: 22px; scroll-margin-top: calc(84px + var(--safe-top, 0px)); }
+#rulesContent .checkin-card-body { padding: 0; }
 .rules-editorial-intro{margin:0;padding:20px 18px 18px;color:#5b4b40;font-size:16px;font-weight:600;line-height:1.72;word-break:keep-all}
 .rules-editorial{display:grid;gap:10px;padding:0 12px 14px}
 .rule-editorial-block{position:relative;overflow:hidden;border:1px solid rgba(48,48,46,.18);border-radius:12px;padding:19px 18px}
@@ -1420,6 +1419,7 @@ body.is-home:not(.hero-scrolled) .header-branch-name {
 .rule-support h4{margin-bottom:8px;font-size:20px;font-weight:800}
 .rule-support p{color:rgba(255,255,255,.9)}
 .rules-unordered{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.rules-unordered li:lang(ko) { word-break: keep-all; text-wrap: pretty; }
 .rules-unordered li{padding:14px;border:1px solid rgba(48,48,46,.17);border-radius:9px;background:#FFFFFF;color:#54453b;font-size:15px;font-weight:600;line-height:1.68}
 @media(max-width:380px){.rule-editorial-block{padding:18px 15px}.rule-kitchen-note{padding:13px 10px}.rule-kitchen-note p{font-size:14px}.rule-support{grid-template-columns:78px minmax(0,1fr);gap:12px}.rule-support-mark{font-size:18px}}
 .menu-copy{min-width:0}
@@ -2410,7 +2410,6 @@ body.is-transport .app { overflow: clip; }
   .trip-heading .trip-toggle { font-size:12px; }
   .trip-facts b { letter-spacing:-.035em; }
 }
-.guide-help h3 { margin:0 0 12px; color:var(--signature); font-size:18px; line-height:1.4; font-weight:800; }
 #facilitiesContent .device-summary { margin-bottom: 18px; }
 #appliancesContent .device-actions { margin: 0; gap: 12px; }
 .device-action {
@@ -2424,10 +2423,13 @@ body.is-transport .app { overflow: clip; }
   background: var(--card);
 }
 .facility-drawing {
+  --drawing-scale: 0.7;
+  --drawing-height: clamp(66px, 21vw, 94px);
+  --drawing-inset: 5px;
   display: block;
-  width: 100%;
-  height: clamp(66px, 21vw, 94px);
-  padding-top: 5px;
+  width: calc(100% * var(--drawing-scale));
+  height: calc(var(--drawing-height) * var(--drawing-scale));
+  padding-top: calc(var(--drawing-inset) * var(--drawing-scale));
   fill: none;
   stroke: currentColor;
   stroke-width: 2.2;
@@ -2453,7 +2455,7 @@ body.is-transport .app { overflow: clip; }
 .device-action .mi { flex: none; font-size: 18px; color: var(--accent); }
 .device-action:focus-visible { outline: 2px solid var(--signature); outline-offset: 2px; }
 @media (max-height: 780px) {
-  .facility-drawing { height: clamp(60px, 18vw, 78px); padding-top: 3px; }
+  .facility-drawing { --drawing-height: clamp(60px, 18vw, 78px); --drawing-inset: 3px; }
 }
 @media (hover:hover) {
   .device-action:hover { background: #F8F5EF; }
@@ -2462,11 +2464,6 @@ body.is-transport .app { overflow: clip; }
   #appliancesContent .device-actions { gap: 8px; }
   .device-action > span { width: calc(100% - 16px); font-size: 14px; }
 }
-.guide-help { padding:18px; border-radius:10px; background:#F8F5EF; margin:24px 0 8px; }
-.guide-help p { font-size:15px; line-height:1.6; margin:0 0 14px; }
-.guide-help .contact-guide { background:white; }
-.guide-help .contact-guide summary { overflow-wrap:anywhere; }
-.guide-help .contact-guide li { overflow-wrap:anywhere; }
 @media (max-width: 350px) {
   .menu-panel { padding-inline:16px; }
   .menu-nav .menu-link { grid-template-columns:24px minmax(0,1fr) 14px; gap:7px; }
