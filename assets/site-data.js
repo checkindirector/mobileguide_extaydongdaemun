@@ -91,12 +91,12 @@
   const checkoutSummary = L('11:00까지 키오스크에서 체크아웃을 선택하고 객실 카드키를 키오스크 하단에 반납하세요.', 'By 11:00, select Check-out on the kiosk and return the key card in the slot below.', '11:00までにキオスクでチェックアウトを選び、下部の返却口にカードキーをお返しください。', '请在11:00前在自助机选择退房，并将房卡归还至下方回收口。', '請在11:00前於自助機選擇退房，並將房卡投入下方回收口。');
   const luggage = L('입·퇴실 당일 무료. 104호 앞 짐 보관소를 이용해 주세요.', 'Free on arrival and departure days. Use the luggage area in front of Room 104.', '到着日・出発日のみ無料。104号室前の荷物置き場をご利用ください。', '入住及退房当天免费。请使用104号房门前的行李寄存处。', '入住及退房當天免費。請使用104號房門前的行李寄放區。');
   const laundryInstructions = L('사용 방법과 세제 위치는 예약 메시지에서 확인해 주세요.', 'Check your booking message for instructions and the location of the detergent.', '使い方と洗剤の場所は予約メッセージでご確認ください。', '请在预订消息中查看使用方法和洗衣液的位置。', '請在訂房訊息中查看使用方式和洗衣精的位置。');
-  const laundrySummary = L('세탁기는 공용 라운지에 있습니다. ' + laundryInstructions.ko, 'The washing machine is in the shared lounge. ' + laundryInstructions.en, '洗濯機は共用ラウンジにあります。' + laundryInstructions.ja, '洗衣机位于公共休息区。' + laundryInstructions.zh, '洗衣機位於公共休息區。' + laundryInstructions['zh-TW']);
+  const laundrySummary = L('공용 라운지 창가에 아래쪽 세탁기와 위쪽 건조기가 있습니다. ' + laundryInstructions.ko, 'The washer is below the dryer by the lounge window. ' + laundryInstructions.en, '共用ラウンジの窓際に洗濯機（下段）と乾燥機（上段）があります。' + laundryInstructions.ja, '公共休息区窗边下层是洗衣机，上层是烘干机。' + laundryInstructions.zh, '公共休息區窗邊下層是洗衣機，上層是烘乾機。' + laundryInstructions['zh-TW']);
   const towelGuide = L('사용한 수건은 객실의 타월 수거함에 넣어 주세요. 새 수건을 받는 방법은 예약 메시지에서 확인해 주세요.', 'Put used towels in the hamper in your room. Check your booking message for how to get fresh towels.', '使用済みのタオルは客室の回収かごに入れてください。新しいタオルの受け取り方は予約メッセージでご確認ください。', '请将用过的毛巾放入客房的回收篮，在预订消息中查看新毛巾的领取方式。', '請將用過的毛巾放入客房的回收籃，並在訂房訊息中查看新毛巾的領取方式。');
   const climateSummary = L('객실 냉난방은 에어컨 리모컨으로 조절할 수 있습니다.', 'Use the air conditioner remote to control your room temperature.', '室温は客室のエアコンのリモコンで調整できます。', '请使用空调遥控器调节客房温度。', '請使用冷氣遙控器調整客房溫度。');
   const trashSummary = L('객실 쓰레기통 또는 공용 라운지 세탁기 맞은편의 분리수거함을 이용해 주세요.', 'Use the room bin or the labelled sorting bins opposite the washing machine in the shared lounge.', '客室のごみ箱、または共用ラウンジの洗濯機向かいの分別用ごみ箱をご利用ください。', '请使用客房垃圾桶或公共休息区洗衣机对面的分类垃圾桶。', '請使用客房垃圾桶，或公共休息區洗衣機對面的分類垃圾桶。');
   const helpTitle = L('도움이 필요할 때', 'Need help?', 'お困りのとき', '需要帮助时', '需要協助時');
-  const roomsCount = L('호스텔 · 11객실', 'Hostel · 11 rooms', 'ホステル・全11室', '旅舍・11间客房', '旅館・11間客房');
+  const roomsCount = L('11객실 · 최대 44명', '11 rooms · 44 guests max.', '全11室・最大44名', '11间客房，最多44人', '11間客房，最多44人');
   const pages = {
     checkin: {
       title: checkin, summary: checkinSummary, kioskImage: image('kiosk.webp'),
@@ -121,7 +121,7 @@
       networkLabel: L('네트워크 이름', 'Network name', 'ネットワーク名', '网络名称', '網路名稱'),
       accessLabel: L('비밀번호 확인', 'How to find the password', 'パスワードの確認', '查询密码', '查詢密碼'),
       tipLabel: L('연결이 안 될 때', 'Trouble connecting?', '接続できないとき', '连接失败时', '連線失敗時'),
-      tip: L('기기의 Wi-Fi를 껐다가 다시 켜고 네트워크 이름을 확인해 주세요.', 'Turn Wi-Fi off and back on, then check the network name.', '端末のWi-Fiを一度オフにしてからオンにし、ネットワーク名をご確認ください。', '请关闭并重新开启 Wi-Fi，再确认网络名称。', '請關閉並重新開啟 Wi-Fi，再確認網路名稱。'),
+      tip: L('Wi-Fi를 껐다 켠 뒤 네트워크 이름을 확인하세요. 공유기는 직원 전용 공간에 있으니 직접 조작하지 마세요.', 'Turn Wi-Fi off and back on and check the network name. The router is in a staff-only area. Please leave it to staff.', 'Wi-Fiを入れ直してネットワーク名をご確認ください。ルーターはスタッフ専用エリアにあり、操作はスタッフが行います。', '请重新开关Wi-Fi并确认网络名称。路由器在员工专用区，请勿自行操作。', '請重新開關Wi-Fi並確認網路名稱。路由器在員工專用區，請勿自行操作。'),
     },
     appliances: {
       title: L('객실·시설 이용', 'Rooms & facilities', '客室・設備案内', '客房与设施', '客房與設施'),
@@ -131,43 +131,44 @@
           name: L('냉방·난방', 'Heating & cooling', '冷暖房', '冷暖空调', '冷暖空調'),
           image: image('rooms/012.webp'),
           steps: list(
-            L('에어컨 리모컨으로 전원을 켜세요.', 'Turn on the air conditioner with the remote.', 'リモコンでエアコンの電源を入れます。', '用遥控器打开空调。', '用遙控器打開冷氣。'),
-            L('냉방 또는 난방을 선택하고 원하는 온도를 맞추세요.', 'Select cooling or heating, then set the temperature.', '冷房または暖房を選び、温度を調節します。', '选择制冷或制热，设置温度。', '選擇冷氣或暖氣，設定溫度。'),
-            L('퇴실할 때는 전원을 꺼 주세요.', 'Switch it off before check-out.', '退室時は電源を切ってください。', '退房前请关闭电源。', '退房前請關閉電源。')
+            L('리모컨이 작동하지 않으면 게스트 박스에서 건전지를 확인해 주세요.', 'If the remote does not work, check the guest box for batteries.', 'リモコンが動かない場合はゲストボックスの電池をご確認ください。', '遥控器没有反应时，可到旅客用品箱查看是否有电池。', '遙控器沒有反應時，可到旅客用品箱查看是否有電池。'),
+            L('작동이 계속 안 되면 키오스크 옆 전화기를 이용하세요. 퇴실할 때는 전원을 꺼 주세요.', 'If the unit still will not work, use the phone by the kiosk. Switch the unit off at checkout.', '解決しない場合はキオスク横の電話をご利用ください。チェックアウト時に電源をお切りください。', '仍无法运行时，请使用自助机旁的电话。退房时请关机。', '仍無法運作時，請使用自助機旁的電話。退房時請關機。')
           ),
         },
         {
           name: L('공용 라운지', 'Shared lounge', '共用ラウンジ', '公共休息区', '公共休息區'),
           image: image('lounge.webp'),
           steps: list(
-            L('라운지 안쪽 선반 오른편에 전자레인지와 정수기가 있습니다.', 'The microwave and water dispenser are on the right of the back counter.', '奥のカウンター右側に電子レンジと浄水器があります。', '休息区内侧台面右边有微波炉和饮水机。', '休息區內側檯面右邊有微波爐和飲水機。'),
-            L('사용한 물품은 제자리에 두어 주세요. 취사는 불가합니다.', 'Return shared items when finished. Cooking is not permitted.', '備品は使ったあと元に戻してください。調理はできません。', '用完请将物品放回原处。不可烹饪。', '用完請將物品歸位。不可烹煮。')
+            L('라운지에서는 준비해 온 음식만 데워 드세요. 취사와 기름을 쓰는 조리는 불가합니다.', 'Use the microwave only to reheat prepared food. No cooking or frying.', 'ラウンジでは調理済みの食品の温めのみ可能です。調理や揚げ物は禁止です。', '仅可加热熟食，不可烹饪或油炸。', '僅可加熱熟食，禁止烹飪或油炸。'),
+            L('사용한 식기는 깨끗이 씻어 제자리에 놓아 주세요.', 'Wash the dishes you use and put them back.', '食器は洗って元の場所にお戻しください。', '餐具用后请洗净放回原处。', '餐具用後請洗淨放回原處。')
           ),
         },
       ],
+      bathroom: list(
+        L('객실당 수건 8장을 제공합니다. 사용한 수건은 객실 내 타월 수거함에 넣어 주세요.', 'Each room has eight towels. Put used towels in your room’s towel hamper.', '各室にタオルを8枚ご用意しています。使用済みタオルは客室内の回収かごに入れてください。', '每间客房提供8条毛巾。用过的毛巾请放入房间里的回收篮。', '每間客房提供8條毛巾。用過的毛巾請放入客房內的回收籃。'),
+        L('추가 수건은 예약 메시지를 확인해 주세요. 고데기와 여분의 충전 케이블은 104호 앞 게스트 박스에서 확인할 수 있어요.', 'Check your booking message for extra towels. Look in the guest box outside room 104 for a hair iron and spare charging cables.', '追加タオルは予約メッセージをご確認ください。ヘアアイロンや予備の充電ケーブルは104号室前のゲストボックスをご確認ください。', '额外毛巾请查看预订消息。可在104室前的旅客用品箱查看是否有直发夹和备用充电线。', '額外毛巾請查看訂房訊息。可在104室前的旅客用品箱查看是否有離子夾和備用充電線。')
+      ),
       tv: {
         name: L('객실 TV', 'Room TV', '客室のテレビ', '客房电视', '客房電視'),
         image: image('rooms/011.webp'),
         steps: list(
-          L('벽걸이 TV는 리모컨의 전원 버튼으로 켜고 끌 수 있습니다.', 'Use the power button on the remote to turn the wall-mounted TV on or off.', 'リモコンの電源ボタンで壁掛けテレビをオン・オフにします。', '使用遥控器电源键开关壁挂电视。', '使用遙控器電源鍵開關壁掛電視。'),
-          L('화면이 나오지 않으면 TV 화면을 촬영해 예약 플랫폼 메시지로 보내 주세요.', 'If the picture does not appear, send us a photo of the screen via your booking platform.', '映らない場合は画面の写真を予約サイトのメッセージでお送りください。', '若没有画面，请通过预订平台发送屏幕照片。', '若沒有畫面，請透過訂房平台傳送螢幕照片。')
+          L('화면이 계속 나오지 않으면 키오스크 옆 전화기로 알려 주세요.', 'If the screen stays blank, use the phone by the kiosk for help.', '画面が映らない場合は、キオスク横の電話でお知らせください。', '若仍无画面，请使用自助机旁的电话求助。', '若仍無畫面，請使用自助機旁的電話求助。')
         ),
       },
     },
     laundry: {
-      title: L('세탁 안내', 'Laundry', 'ランドリー', '洗衣指南', '洗衣指南'),
+      title: L('세탁·건조', 'Washer & dryer', '洗濯・乾燥', '洗衣与烘干', '洗衣與烘乾'),
       summary: laundrySummary,
       photo: image('laundry.webp'),
       sections: [{ steps: list(
-        L('공용 라운지 창가에서 세탁기를 찾으세요.', 'Find the washer by the window in the shared lounge.', '共用ラウンジの窓際に洗濯機があります。', '洗衣机在公共休息区窗边。', '洗衣機在公共休息區窗邊。'),
-        laundryInstructions
+        L('세탁통에 물이 고이거나 기기가 멈추면 사용을 중단하고 키오스크 옆 전화기로 알려 주세요.', 'If water pools in the drum or the machine stalls, stop using it and call from the phone by the kiosk.', '槽に水がたまったり動作が止まったりした場合は使用を中止し、キオスク横の電話でお知らせください。', '如果滚筒积水或机器停转，请停止使用并用自助机旁的电话求助。', '如果滾筒積水或機器停止運轉，請停止使用並以自助機旁的電話求助。')
       ) }],
     },
     trash: {
       title: L('쓰레기 분리배출', 'Waste & recycling', 'ごみの分別', '垃圾分类', '垃圾分類'), summary: trashSummary,
       sections: [{ title: L('배출 장소와 시간', 'Where and when', '場所と時間', '投放地点和时间', '投放地點與時間'), steps: list(
         L('일반 쓰레기와 재활용은 공용 라운지 세탁기 맞은편에서 표시대로 분리해 주세요.', 'Separate general rubbish and recycling using the labelled bins opposite the washing machine.', '洗濯機向かいの表示に従い、一般ごみと資源ごみを分別してください。', '请按洗衣机对面的标识分开投放普通垃圾和回收物。', '請依洗衣機對面的標示分開投放一般垃圾和回收物。'),
-        L('장기 투숙 시 11:00~15:00 사이 세탁기 맞은편 테이블 위에 분리해 놓아 주세요.', 'For longer stays, leave sorted waste on the table opposite the washer between 11:00 and 15:00.', '長期滞在の方は11:00〜15:00に洗濯機向かいのテーブルへ分別して置いてください。', '长住客人请在11:00至15:00将分类好的垃圾放在洗衣机对面的桌上。', '長住旅客請於11:00至15:00將分類後的垃圾放在洗衣機對面的桌上。'),
+        L('장기 투숙 시 청소 직원이 있는 11:00~15:00에 세탁기 맞은편 테이블 위에 종류별로 나눠 놓아 주세요.', 'For longer stays, leave sorted waste on the table opposite the washer between 11:00 and 15:00, when housekeeping is on site.', '長期滞在の場合は、清掃スタッフのいる11:00～15:00に洗濯機の向かいのテーブルに分別して置いてください。', '长期入住请在清洁人员在岗的11:00至15:00，将垃圾分类放在洗衣机对面的桌上。', '長期住宿請於清潔人員在場的11:00至15:00，將垃圾分類放在洗衣機對面的桌上。'),
         L('별도 음식물통은 없습니다. 종량제 봉투가 필요하면 예약 플랫폼으로 요청해 주세요.', 'There is no separate food waste bin. Request an official rubbish bag through your booking platform if needed.', '生ごみ専用容器はありません。指定ごみ袋が必要な場合はご予約先のメッセージからご連絡ください。', '没有专用厨余桶。如需要专用垃圾袋，请通过预订平台联系。', '沒有專用廚餘桶。如需專用垃圾袋，請透過訂房平台聯繫。')) }],
     },
     rules: {
@@ -176,7 +177,7 @@
       sections: [{ steps: list(
         L('실내 금연. 반려동물, 예약 인원 외 방문객 및 파티는 허용되지 않습니다.', 'No indoor smoking, pets, unregistered visitors or parties.', '館内禁煙。ペット、未登録の来訪者、パーティーは禁止です。', '室内禁烟，禁止宠物、未登记访客及聚会。', '室內禁菸，禁止寵物、未登記訪客及派對。'),
         L('22:00 이후에는 소음을 줄여 주세요.', 'Keep noise down after 22:00.', '22:00以降はお静かにお過ごしください。', '22:00后请保持安静。', '22:00 後請保持安靜。'),
-        L('취사 및 냄새가 강한 음식은 삼가 주세요.', 'Cooking and strong-smelling food are prohibited.', '調理やにおいの強い食品はご遠慮ください。', '禁止烹饪及食用气味浓烈的食物。', '請勿烹煮或食用氣味濃烈的食物。'),
+        L('취사와 기름을 이용한 조리는 불가합니다. 냄새가 강한 음식도 삼가 주세요.', 'No cooking or frying. Please avoid strong-smelling food.', '自炊や油を使う調理は禁止です。においの強い食品はお控えください。', '禁止烹饪及油炸，请勿食用气味浓烈的食物。', '禁止烹飪及油炸，請勿食用氣味濃烈的食物。'),
         L('상업 촬영은 사전 승인이 필요합니다. 기물 파손 시 숙소에 알려 주세요.', 'Commercial filming needs advance approval. Please report any damage to the hostel.', '商業撮影には事前承認が必要です。備品を破損した場合は宿へご連絡ください。', '商业拍摄需提前获得许可。如有物品损坏，请通知住宿方。', '商業拍攝需事先取得許可。如有物品損壞，請通知住宿方。')) }],
     },
   };
@@ -256,7 +257,7 @@
       intro: L('인근 유료 주차장을 이용해 주세요.', 'Use a nearby paid car park.', '近隣の有料駐車場をご利用ください。', '请使用附近的收费停车场。', '請使用附近的收費停車場。'),
       places: [{ name: L('동대문 관광호텔 민영주차장', 'Dongdaemun Tourist Hotel car park', '東大門観光ホテル民営駐車場', '东大门观光酒店民营停车场', '東大門觀光飯店民營停車場'),
         address: L('서울 종로구 창신동 444-1', '444-1 Changsin-dong, Jongno-gu, Seoul', 'ソウル 鍾路区 昌信洞444-1', '首尔钟路区昌信洞444-1', '首爾鐘路區昌信洞444-1'),
-        note: L('요금은 현장 안내를 확인해 주세요.', 'Check the rates posted at the car park.', '料金は現地でご確認ください。', '收费以现场公示为准。', '費用以現場公告為準。') }],
+        note: L('1시간 4,000원 · 1일 최대 20,000원. 실제 요금은 현장 안내를 확인해 주세요.', '₩4,000 per hour, up to ₩20,000 per day. Check the posted rates on arrival.', '1時間4,000ウォン、1日最大20,000ウォン。現地の料金表示もご確認ください。', '每小时4,000韩元，每日上限20,000韩元。请以现场标价为准。', '每小時4,000韓元，每日上限20,000韓元。請以現場標價為準。') }],
     },
     ota: {
       hint: L('예약 플랫폼', 'Booking platforms', '予約サイト', '预订平台', '訂房平台'),

@@ -98,12 +98,12 @@ const menuCopy = {
       ['숙소 찾아오기', '주소·대중교통·입구 사진'],
       ['체크인·체크아웃·짐보관', '입실·퇴실 방법과 짐 보관'],
       ['와이파이', '네트워크 연결과 비밀번호 안내'],
-      ['객실 · 시설 안내', '냉난방 · TV · 라운지 · 세탁 · 쓰레기 배출'],
+      ['객실 · 시설 안내', '냉난방 · TV · 욕실 · 라운지 · 세탁·건조 · 쓰레기 배출'],
       ['맛집 · 카페', '동대문·광장시장·경동시장'],
       ['관광지 · 추천 코스', '서울 명소 21곳과 추천 코스']
     ],
     travel: ['이동 방향을 선택해 주세요.', '숙소로 오기', '인천·김포공항 → 익스테이 동대문', '공항으로 가기', '익스테이 동대문 → 인천·김포공항', '공항에서 숙소로', '공항 교통편으로 돌아가기'],
-    facilities: {room: '객실 내 욕실', waste: '쓰레기 배출', laundry: '세탁', details: ['객실마다 전용 욕실이 있습니다.', '사용한 수건은 객실의 타월 수거함에 넣어 주세요.']}
+    facilities: {room: '객실 내 욕실', waste: '쓰레기 배출'}
   },
   en: {
     menu: ['All pages', 'Close menu'], booking: 'Book your stay',
@@ -119,7 +119,7 @@ const menuCopy = {
       ['Sights & itineraries', '21 Seoul sights and suggested routes']
     ],
     travel: ['Choose your direction.', 'To the property', 'Incheon or Gimpo Airport → EXTAY Dongdaemun', 'To the airport', 'EXTAY Dongdaemun → Incheon or Gimpo Airport', 'From the airport', 'Back to airport transfers'],
-    facilities: {room: 'Room & bath', waste: 'Waste & recycling', laundry: 'Laundry', details: ['Each room has a private bathroom.', 'Please put used towels in the room’s towel hamper.']}
+    facilities: {room: 'Room & bath', waste: 'Waste & recycling'}
   },
   ja: {
     menu: ['全メニュー', 'メニューを閉じる'], booking: '予約する',
@@ -135,7 +135,7 @@ const menuCopy = {
       ['観光・モデルコース', 'ソウルの名所21選とおすすめコース']
     ],
     travel: ['移動する方向をお選びください。', '宿へ行く', '仁川・金浦空港 → EXTAY 東大門', '空港へ行く', 'EXTAY 東大門 → 仁川・金浦空港', '空港から宿へ', '空港アクセスに戻る'],
-    facilities: {room: '客室・浴室', waste: 'ごみの分別', laundry: '洗濯', details: ['各客室に専用バスルームがあります。', '使用済みタオルは客室の回収かごへ入れてください。']}
+    facilities: {room: '客室・浴室', waste: 'ごみの分別'}
   },
   zh: {
     menu: ['全部菜单', '关闭菜单'], booking: '预订住宿',
@@ -151,7 +151,7 @@ const menuCopy = {
       ['景点·推荐路线', '首尔21处景点与推荐路线']
     ],
     travel: ['请选择出行方向。', '前往住宿', '仁川或金浦机场 → EXTAY 东大门', '前往机场', 'EXTAY 东大门 → 仁川或金浦机场', '从机场前往住宿', '返回机场交通'],
-    facilities: {room: '客房与浴室', waste: '垃圾分类', laundry: '洗衣', details: ['每间客房均有独立浴室。', '请将用过的毛巾放入客房内的毛巾回收篮。']}
+    facilities: {room: '客房与浴室', waste: '垃圾分类'}
   },
   'zh-TW': {
     menu: ['全部選單', '關閉選單'], booking: '預訂住宿',
@@ -167,7 +167,7 @@ const menuCopy = {
       ['景點・推薦路線', '首爾21處景點與推薦路線']
     ],
     travel: ['請選擇移動方向。', '前往住宿', '仁川或金浦機場 → EXTAY 東大門', '前往機場', 'EXTAY 東大門 → 仁川或金浦機場', '從機場前往住宿', '返回機場交通'],
-    facilities: {room: '客房與浴室', waste: '垃圾分類', laundry: '洗衣', details: ['每間客房均有獨立浴室。', '請將用過的毛巾放入客房內的毛巾回收籃。']}
+    facilities: {room: '客房與浴室', waste: '垃圾分類'}
   }
 };
 const menuText = () => menuCopy[lang];
@@ -974,15 +974,79 @@ function facilityItems() {
   const {appliances, laundry, trash} = D.pages;
   const [climate, lounge] = appliances.devices;
   const labels = menuText().facilities;
-  const device = d => ({title: t(d.name), image: d.image, steps: t(d.steps)});
+  const device = d => ({title: t(d.name), steps: t(d.steps)});
   return {
     climate: device(climate),
     tv: device(appliances.tv),
-    facilities: {title: labels.room, image: '/assets/images/spaces/bathroom.webp', steps: labels.details},
+    facilities: {title: labels.room, steps: t(appliances.bathroom)},
     lounge: device(lounge),
-    laundry: {title: labels.laundry, image: laundry.photo, steps: t(laundry.sections[0].steps)},
+    laundry: {title: t(laundry.title), steps: t(laundry.sections[0].steps)},
     trash: {title: labels.waste, steps: [t(trash.summary), ...t(trash.sections[0].steps)]}
   };
+}
+
+function equipmentCarousel(slides, title) {
+  const swipe = phrase('좌우로 밀어 보기', 'Swipe left or right', '左右にスワイプ', '左右滑动查看', '左右滑動查看');
+  const zoom = phrase('누르면 확대', 'Tap to enlarge', 'タップで拡大', '点击放大', '點按放大');
+  const example = phrase('LG전자 공식 도해 예시', 'LG diagram example', 'LG公式図の例', 'LG 官方示意图', 'LG 官方示意圖');
+  const previous = phrase('이전 안내', 'Previous slide', '前の案内', '上一张', '上一張');
+  const next = phrase('다음 안내', 'Next slide', '次の案内', '下一张', '下一張');
+  const photoLabel = phrase('숙소 사진', 'On site', '館内写真', '实景照片', '實景照片');
+  return `<section class="equipment" aria-label="${esc(title)}">
+    <div class="equipment-tools">
+      <span>${swipe}</span>
+      <button type="button" data-shift="-1" aria-label="${previous}">${menuIcon('chevron_left','')}</button>
+      <output aria-live="polite" aria-atomic="true">01 / 0${slides.length}</output>
+      <button type="button" data-shift="1" aria-label="${next}">${menuIcon('chevron_right','')}</button>
+    </div>
+    <div class="equipment-track" tabindex="0" aria-label="${swipe}" role="group">
+      ${slides.map((slide,i) => {
+        const label = esc(t(slide.label));
+        return `<figure class="equipment-slide" aria-label="${i+1} / ${slides.length}">
+          <button class="equipment-picture${slide.source ? '' : ' on-site'}" type="button" data-equipment-index="${i}" aria-label="${label} · ${zoom}">
+            <img src="${esc(slide.image)}" alt="${label}" draggable="false" decoding="async">
+            <span><span class="mi" aria-hidden="true">zoom_in</span>${zoom}</span>
+          </button>
+          <figcaption>
+            <h4>${label}</h4><p>${esc(t(slide.copy))}</p>
+            ${slide.source ? `<a href="${esc(slide.source)}" target="_blank" rel="noopener noreferrer">${example} <span aria-hidden="true">↗</span></a>` : `<small>${photoLabel}</small>`}
+          </figcaption>
+        </figure>`;
+      }).join('')}
+    </div>
+    <div class="equipment-indicator" aria-hidden="true">${slides.map((_,i)=>`<i class="${i ? '' : 'active'}"></i>`).join('')}</div>
+    ${slides.some(s => s.source) ? `<p class="equipment-note">${phrase('기종에 따라 버튼 위치와 표시가 다를 수 있어요.', 'Buttons and displays may vary by model.', '機種によりボタンの位置や表示が異なります。', '按钮位置和显示内容可能因机型而异。','按鍵位置和顯示內容可能因機型而異。')}</p>` : ''}
+  </section>`;
+}
+
+function bindEquipment(panel, slides) {
+  const track = $('.equipment-track', panel);
+  const count = $('output', panel);
+  const marks = $$('.equipment-indicator i', panel);
+  const sync = () => {
+    if (!track.clientWidth) return;
+    const index = Math.max(0, Math.min(slides.length - 1, Math.round(track.scrollLeft / track.clientWidth)));
+    if (index === Number(track.dataset.index)) return;
+    track.dataset.index = index;
+    count.textContent = String(index + 1).padStart(2,'0') + ' / ' + String(slides.length).padStart(2,'0');
+    marks.forEach((mark,i) => mark.classList.toggle('active',i === index));
+  };
+  const move = delta => {
+    const index = (Number(track.dataset.index || 0) + delta + slides.length) % slides.length;
+    track.scrollTo({left: track.clientWidth * index, behavior: reduceMotion ? 'instant' : 'smooth'});
+  };
+  track.addEventListener('scroll', sync, {passive:true});
+  track.addEventListener('keydown', e => {
+    if ($('#imageLightbox').classList.contains('open') || !['ArrowLeft','ArrowRight'].includes(e.key)) return;
+    e.preventDefault();
+    if (document.activeElement !== track) track.focus({preventScroll:true});
+    move(e.key === 'ArrowRight' ? 1 : -1);
+  });
+  $$('[data-shift]',panel).forEach(button => button.onclick = () => move(Number(button.dataset.shift)));
+  const items = slides.map(slide => [slide.image, t(slide.label)]);
+  $$('[data-equipment-index]',panel).forEach((button,i) => {
+    button.onclick = () => openImageLightbox(...items[i],items,i);
+  });
 }
 
 function renderFacilityPanel(items = facilityItems()) {
@@ -994,6 +1058,7 @@ function renderFacilityPanel(items = facilityItems()) {
     return;
   }
   const item = items[currentFacility];
+  const slides = D.equipment[currentFacility];
   const index = facilityKeys.indexOf(currentFacility);
   const count = facilityKeys.length;
   const neighbor = (delta, icon) => {
@@ -1010,9 +1075,10 @@ function renderFacilityPanel(items = facilityItems()) {
     </nav>
     <article class="facility-sheet" aria-labelledby="facilityTitle">
       <header>${guideDrawing(currentFacility)}<h3 id="facilityTitle">${esc(item.title)}</h3></header>
+      ${slides ? equipmentCarousel(slides, item.title) : ''}
       ${steps(item.steps)}
-      ${imageFigure(item.image, item.title)}
     </article>`;
+  if (slides) bindEquipment(panel, slides);
 }
 
 function renderGuides() {
@@ -1418,9 +1484,11 @@ function closeMenu() {
 }
 function openChat(){dismissChatGreeting();const panel=$('#chatPanel');if(!panel.classList.contains('open'))chatReturnFocus=document.activeElement;panel.inert=false;panel.classList.add('open');$('#chatBackdrop').classList.add('open');$('#openChatFab').setAttribute('aria-expanded','true');setTimeout(()=>{if(panel.classList.contains('open'))$('#chatInput').focus()},80)}function closeChat(){const panel=$('#chatPanel');if(!panel.classList.contains('open'))return;panel.classList.remove('open');panel.inert=true;$('#chatBackdrop').classList.remove('open');$('#openChatFab').setAttribute('aria-expanded','false');if(chatReturnFocus?.isConnected)chatReturnFocus.focus();chatReturnFocus=null;}
 function answer(q){const s=q.toLowerCase();
+const tip = D.equipmentAnswer(s,lang);
+if(tip) return tip;
 if(/수건|타월|towel|タオル|毛巾/.test(s))return t(D.towelGuide);
 if(/짐|luggage|bag storage|荷物|行李/.test(s))return t(D.luggage.value);
-if(/주차|parking|駐車|停车|停車/.test(s))return t(D.parking.onSite)+' '+t(D.parking.intro);
+if(/주차|parking|駐車|停车|停車/.test(s))return [D.parking.onSite, D.parking.places[0].name, D.parking.places[0].note].map(t).join(' ');
 if(/규칙|rule|quiet|ルール|规则|規則/.test(s))return t(D.pages.rules.sections[0].steps).join(' ');
 if(/wifi|wi-fi|와이파이|ネット|网络|網路|網絡/.test(s))return t(D.pages.wifi.summary);if(/체크인|check.?in|入住|チェックイン/.test(s))return t(D.pages.checkin.summary);if(/체크아웃|check.?out|退房|チェックアウト/.test(s))return t(D.pages.checkout.summary);if(/주소|위치|교통|동대문|airport|station|交通|アクセス|地址|機場|机场|車站|车站|東大門|东大门/.test(s))return t(D.pages.transport.summary)+' '+t(D.address);if(/세탁|laundry|washer|洗濯|洗衣/.test(s))return t(D.pages.laundry.summary);if(/쓰레기|trash|waste|ごみ|垃圾/.test(s))return t(D.pages.trash.summary);if(/냉방|난방|전자레인지|쿡탑|정수기|냉장고|게스트박스|appliance|refrigerator|guest box|设备|設備|冷氣|暖氣|冷暖氣|空調|空调|微波爐|微波炉|冰箱|飲水機|饮水机/.test(s))return t(D.pages.appliances.summary);return t(D.ui.noAnswer)}
 document.addEventListener('click',e=>{const go=e.target.closest('[data-go]');if(go){

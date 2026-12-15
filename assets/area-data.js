@@ -1231,7 +1231,7 @@ Object.assign(window.EXTAY_DONGDAEMUN_DATA.pages, {
     label: L('6002번 공식 노선·시간표', 'Official 6002 route & schedule', '6002番の公式ルート・時刻表', '6002路官方线路及班次', '6002 路官方路線及班次'),
   };
   const street = L('6번 출구 바로 앞', 'Just outside Exit 6', '6番出口の正面', '6号出口正对面', '6號出口正對面');
-  const firstStep = L('6번 출구 정면에서 교촌치킨 간판이 보이는 선일빌딩 입구로 들어오세요.', 'Use the Sunil Building entrance with the Kyochon Chicken sign, directly outside Exit 6.', '6番出口の正面、キョチョンチキンの看板があるソニルビル入口にお入りください。', '从6号出口正对面、带有桥村炸鸡招牌的 Sunil 大厦入口进入。', '從6號出口正對面、掛有橋村炸雞招牌的 Sunil 大樓入口進入。');
+  const firstStep = L('택시는 동대문역 6번 출구 앞에서 내려 주세요. 짐이 많으면 역에서 6번 출구 쪽 엘리베이터를 이용하세요. 교촌치킨과 EXTAY 간판이 보이는 선일빌딩으로 들어오세요.', 'Ask the taxi to drop you at Dongdaemun Station Exit 6. With luggage, use the station lift near Exit 6. Enter Sunil Building under the Kyochon Chicken and EXTAY signs.', 'タクシーは東大門駅6番出口前で降りてください。大きな荷物があれば駅の6番出口側のエレベーターが便利です。キョチョンチキンとEXTAYの看板があるソニルビルにお入りください。', '乘出租车请在东大门站6号出口前下车。行李较多时可使用车站6号出口附近的电梯。请进入挂有桥村炸鸡和EXTAY招牌的Sunil大厦。', '搭計程車請在東大門站6號出口前下車。行李較多時可使用車站6號出口附近的電梯。請進入掛有橋村炸雞及EXTAY招牌的Sunil大樓。');
   const transport = D.pages.transport;
   transport.summary = L('동대문역 6번 출구 바로 앞 선일빌딩 4층입니다.', 'We are on the fourth floor of Sunil Building, directly outside Dongdaemun Station Exit 6.', '東大門駅6番出口の正面、ソニルビル4階です。', '住宿位于东大门站6号出口正对面的 Sunil 大厦4楼。', '住宿位於東大門站6號出口正對面的 Sunil 大樓4樓。');
   transport.destination = {

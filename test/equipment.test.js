@@ -1,0 +1,48 @@
+'use strict';
+
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const test = require('node:test');
+const vm = require('node:vm');
+const { fallback, knowledge, languages } = require('../api/_lib/concierge');
+const root = path.resolve(__dirname, '..');
+
+test('the browser loads the facility deck before the UI and all pictures are local', () => {
+  const html = fs.readFileSync(path.join(root,'index.html'),'utf8');
+  const scripts = [...html.matchAll(/src="\/(assets\/[\w-]+\.js)\?v=/g)].map(m => m[1]);
+  const scope = vm.createContext({window:{}});
+  for (const script of scripts) {
+    const code = fs.readFileSync(path.join(root,script),'utf8');
+    new vm.Script(code, {filename:script});
+    if (script.endsWith('-data.js')) vm.runInContext(code, scope);
+    if (script==='assets/app.js') assert.ok(scope.window.EXTAY_DONGDAEMUN_DATA.equipment);
+  }
+  const decks = scope.window.EXTAY_DONGDAEMUN_DATA.equipment;
+  const slides = Object.values(decks).flat();
+  assert.equal(slides.length,17);
+  assert.equal(slides.filter(s=>s.source).length,10);
+  assert.equal(new Set(slides.map(s=>s.image)).size,17);
+  for (const slide of slides) {
+    assert.ok(fs.statSync(path.join(root,slide.image)).size > 2000);
+    if (slide.source) assert.match(slide.source,/^https:\/\/www\.lge\.co\.kr\/support\/solutions-\d+$/);
+    for (const language of Object.keys(languages)) {
+      assert.ok(slide.label[language].trim());
+      assert.ok(slide.copy[language].trim());
+      assert.ok(knowledge(language).includes(slide.copy[language]));
+    }
+  }
+});
+test('facility answers use the right appliance and exclude example product codes', () => {
+  for (const language of Object.keys(languages)) {
+    assert.doesNotMatch(knowledge(language),/SQ07GA3WBS|undefined|\[object Object\]/);
+    assert.match(knowledge(language),/20,000/);
+  }
+  assert.match(fallback('건조기 어떻게 써요?', 'ko'),/필터/);
+  assert.match(fallback('전자레인지 있어요?', 'ko'),/포일/);
+  assert.match(fallback('주차 요금', 'ko'),/20,000/);
+  assert.match(fallback('Where is the microwave?', 'en'),/microwave-safe/);
+  assert.match(fallback('テレビが映らない', 'ja'),/電源/);
+  assert.match(fallback('如何使用烘干机', 'zh'),/滤网/);
+  assert.match(fallback('飲水機', 'zh-TW'),/出水口/);
+});
