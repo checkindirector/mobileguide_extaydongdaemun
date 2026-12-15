@@ -2728,7 +2728,12 @@ body.is-transport .app { overflow: clip; }
 }
 
 #facilityDetail .image-zoom { display:block; width:100%; padding:0; border:0; background:none; cursor:zoom-in; }
-.concierge-widget.covers-album:not(:focus-within) { visibility:hidden; pointer-events:none; }
+.concierge-widget.covers-album:not(:focus-within),
+.concierge-widget.covers-album:not(:focus-within) .concierge-launcher {
+  visibility:hidden;
+  opacity:0;
+  pointer-events:none;
+}
 .trip-facts b { text-wrap:balance; }
 .trip-facts b:lang(ko) { font-size:clamp(13px,3.7vw,15px); }
 .trip-panel .airport-route-endpoints span:lang(ja), .rail-stations:lang(ja), .rail-stations:lang(zh) { word-break:normal; }
