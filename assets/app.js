@@ -1333,16 +1333,34 @@ function updateLightbox(){
   renderPanelKey($('#imageLightboxKey'), item[2]);
   resetLightboxZoom();
   const image=$('#imageLightboxImg'),caption=$('#imageLightboxCaption'),count=$('#imageLightboxCount'),lightbox=$('#imageLightbox');image.onload=()=>requestAnimationFrame(measureLightboxImage);image.src=item[0];image.alt=t(item[1])||'';caption.textContent=t(item[1])||'';count.textContent=lightboxItems.length>1?(lightboxIndex+1)+' / '+lightboxItems.length:'';lightbox.classList.toggle('has-gallery',lightboxItems.length>1);if(image.complete&&image.naturalWidth)requestAnimationFrame(measureLightboxImage);}
+let imageReturnFocus = null;
 function openImageLightbox(src,title,items=[],index=0,onClose=null){
   onLightboxClose = onClose;
-  lightboxItems=items.length?items:[[src,title||'']];lightboxIndex=Math.max(0,Math.min(Number(index)||0,lightboxItems.length-1));updateLightbox();$('#imageLightbox').classList.add('open');$('#imageLightboxBackdrop').classList.add('open');document.body.classList.add('image-lightbox-open');requestAnimationFrame(measureLightboxImage);}
+  lightboxItems = items.length ? items : [[src,title||'']];
+  lightboxIndex = Math.max(0, Math.min(Number(index)||0, lightboxItems.length-1));
+  imageReturnFocus = document.activeElement;
+  const dialog = $('#imageLightbox');
+  // Leave the entire control panel visible, including the numbers at its edges.
+  const controls = Array.isArray(lightboxItems[0][2]) ? $('.image-viewer-tools',dialog) : $('#imageLightboxStage');
+  controls.prepend($('#lightboxPrev'), $('#lightboxNext'));
+  updateLightbox();
+  dialog.inert = false;
+  dialog.classList.add('open');
+  $('#imageLightboxBackdrop').classList.add('open');
+  document.body.classList.add('image-lightbox-open');
+  $('#closeImageLightbox').focus({preventScroll:true});
+  requestAnimationFrame(measureLightboxImage);
+}
 function closeImageLightbox() {
   const restore = onLightboxClose;
   onLightboxClose = null;
   $('#imageLightbox').classList.remove('open');
+  $('#imageLightbox').inert = true;
   $('#imageLightboxBackdrop').classList.remove('open');
   document.body.classList.remove('image-lightbox-open');
   resetLightboxZoom();
+  if (!restore && imageReturnFocus?.isConnected) imageReturnFocus.focus({preventScroll:true});
+  imageReturnFocus = null;
   restore?.(lightboxIndex);
 }
 function moveLightbox(delta) {
