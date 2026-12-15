@@ -14,7 +14,7 @@
   };
   const contact = L('예약하신 플랫폼의 메시지로 익스테이 매니저에게 문의해 주세요.', 'Message the EXTAY manager through the platform you booked with.', 'ご予約サイトのメッセージからEXTAYのマネージャーにお問い合わせください。', '请通过预订平台的消息功能联系 EXTAY 经理。', '請透過訂房平台的訊息功能聯絡 EXTAY 經理。');
   const network = '[EXTAY]_WIFI';
-  const wifiHelp = L('Wi-Fi 비밀번호는 예약 메시지에서 확인해 주세요.', 'Check your booking message for the Wi-Fi password.', 'Wi-Fiのパスワードは予約メッセージでご確認ください。', '请在预订消息中查看 Wi-Fi 密码。', '請在訂房訊息中查看 Wi-Fi 密碼。');
+  const wifiHelp = L('홈 화면의 와이파이 메뉴에서 비밀번호를 확인하고 복사할 수 있습니다.', 'Open Wi-Fi on the home screen to view and copy the password.', 'ホーム画面のWi-Fiメニューでパスワードを確認・コピーできます。', '打开首页的 Wi-Fi 菜单即可查看并复制密码。', '開啟首頁的 Wi-Fi 選單即可查看並複製密碼。');
   const editorial = {
     title: L('흥인지문 곁에서 머무는 하루', 'A stay by Heunginjimun Gate', '興仁之門のそばに泊まる', '在兴仁之门旁住一晚', '在興仁之門旁住一晚'),
     headline: L(
@@ -126,11 +126,15 @@
     wifi: {
       title: 'Wi-Fi',
       summary: L(`Wi-Fi 이름은 ${network}입니다. ${wifiHelp.ko}`, `Connect to ${network}. ${wifiHelp.en}`, `${network}に接続してください。${wifiHelp.ja}`, `请连接 ${network}。${wifiHelp.zh}`, `請連線至 ${network}。${wifiHelp['zh-TW']}`),
-      network, access: wifiHelp,
+      network,
+      unavailable: L('비밀번호를 불러오지 못했습니다.', 'Could not load the password.', 'パスワードを取得できませんでした。', '无法加载密码。', '無法載入密碼。'),
+      retry: L('다시 시도', 'Retry', '再試行', '重试', '重試'),
       networkLabel: L('네트워크 이름', 'Network name', 'ネットワーク名', '网络名称', '網路名稱'),
-      accessLabel: L('비밀번호 확인', 'How to find the password', 'パスワードの確認', '查询密码', '查詢密碼'),
+      accessLabel: L('비밀번호', 'Password', 'パスワード', '密码', '密碼'),
+      routerLabel: L('공유기 위치', 'Router location', 'ルーターの場所', '路由器位置', '路由器位置'),
+      routerLocation: L('공용 화장실 옆 직원 전용실(Staff Only)에 있습니다. 공유기 조작은 직원에게 맡겨 주세요.', 'The router is in the Staff Only room next to the shared restroom. Only staff may enter.', '共用トイレの隣のスタッフ専用室（Staff Only）にあります。お客様は入室できません。', '位于公共卫生间旁的员工专用室（Staff Only），仅限员工进入。', '位於公共洗手間旁的員工專用室（Staff Only），僅限員工進入。'),
       tipLabel: L('연결이 안 될 때', 'Trouble connecting?', '接続できないとき', '连接失败时', '連線失敗時'),
-      tip: L('Wi-Fi를 껐다 켠 뒤 네트워크 이름을 확인하세요. 공유기는 직원 전용 공간에 있으니 직접 조작하지 마세요.', 'Turn Wi-Fi off and back on and check the network name. The router is in a staff-only area. Please leave it to staff.', 'Wi-Fiを入れ直してネットワーク名をご確認ください。ルーターはスタッフ専用エリアにあり、操作はスタッフが行います。', '请重新开关Wi-Fi并确认网络名称。路由器在员工专用区，请勿自行操作。', '請重新開關Wi-Fi並確認網路名稱。路由器在員工專用區，請勿自行操作。'),
+      tip: L('기기에서 Wi-Fi를 껐다 켠 뒤 위의 네트워크 이름을 다시 선택해 주세요.', 'Turn Wi-Fi off and back on, then select the network shown above.', '端末のWi-Fiを入れ直し、上記のネットワークをもう一度選択してください。', '请关闭设备的 Wi-Fi 后重新开启，再选择上方的网络。', '請將裝置的 Wi-Fi 關閉後再開啟，重新選擇上方的網路。'),
     },
     appliances: {
       title: L('객실·시설 이용', 'Rooms & facilities', '客室・設備案内', '客房与设施', '客房與設施'),

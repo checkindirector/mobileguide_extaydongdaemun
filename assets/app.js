@@ -75,10 +75,10 @@ const mediaSelector='.previous-gallery-mosaic button,.station-walk-step .image-z
 const carouselSelector='.device-guide-carousel';
 const staggerGroups=['.quick-access-grid','.previous-gallery-mosaic','.nearby-list','.checkin-stack','.transport-stack','.wifi-stack','.restaurants-list','.device-card-stack','.guidebook-index','.station-walk-guide','.menu-panel'];
 const copy={
-ko:{ask:'무엇을 도와드릴까요?',greeting:'필요한 정보를 바로 찾아드릴게요.',placeholder:'체크인, 교통, Wi-Fi를 물어보세요.',quickTitle:'자주 찾는 안내',quick:['찾아오는 길', '체크인', '짐 보관', 'Wi-Fi', '체크아웃', '공항 교통편'],naverMap:'네이버 지도',googleMap:'Google Maps',gallery:'객실 둘러보기',all:'전체보기 →',location:'위치와 교통',airport:'공항에서 익스테이 동대문까지',nearby:'주변 맛집',nearbyAll:'주변 맛집 전체 보기',use:'객실 · 시설 이용 안내',laundry:'세탁 안내',trash:'쓰레기 분리배출 안내',tabs:['홈','와이파이','사용법','세탁','쓰레기'],hello:'안녕하세요. 체크인, 교통, Wi-Fi, 기기 사용법을 물어보세요.',note:'비밀번호와 출입 코드는 예약 메시지에서 확인해 주세요.',question:'질문을 입력하세요'},
-en:{ask:'How can we help?',greeting:'Find the information you need right away.',placeholder:'Ask about check-in, transport or Wi-Fi.',quickTitle:'Quick guides',quick:['Directions', 'Check-in', 'Luggage', 'Wi-Fi', 'Check-out', 'Airport'],naverMap:'Naver Maps',googleMap:'Google Maps',gallery:'Room Gallery',all:'View all →',location:'Location & Transport',airport:'From the airport to Extay Dongdaemun',nearby:'Nearby Restaurants',nearbyAll:'View nearby restaurants',use:'Rooms & facilities',laundry:'Laundry guide',trash:'Waste & recycling guide',tabs:['Home','Wi-Fi','Guide','Laundry','Waste'],hello:'Hello. Ask about check-in, transport, Wi-Fi, or appliances.',note:'Check passwords and access codes in your booking message.',question:'Type a question'},
-ja:{ask:'何をお手伝いしましょうか？',greeting:'必要な情報をすぐに見つけます。',placeholder:'チェックイン・交通・Wi-Fiについて聞く',quickTitle:'よく使うガイド',quick:['アクセス', 'チェックイン', '荷物預かり', 'Wi-Fi', 'チェックアウト', '空港交通'],naverMap:'Naver Maps',googleMap:'Google Maps',gallery:'客室を見る',all:'すべて見る →',location:'場所と交通',airport:'空港からExtay Dongdaemunまで',nearby:'周辺グルメ',nearbyAll:'周辺グルメを見る',use:'客室・設備案内',laundry:'洗濯案内',trash:'ごみ分別案内',tabs:['ホーム','Wi-Fi','設備','洗濯','ごみ'],hello:'チェックイン、交通、Wi-Fi、設備についてお尋ねください。',note:'パスワードと入館コードは予約メッセージでご確認ください。',question:'質問を入力'},
-zh:{ask:'需要什么帮助？',greeting:'立即为您找到所需信息。',placeholder:'询问入住、交通或 Wi-Fi。',quickTitle:'常用指南',quick:['交通路线', '入住', '行李寄存', 'Wi-Fi', '退房', '机场交通'],naverMap:'Naver Maps',googleMap:'Google Maps',gallery:'客房浏览',all:'查看全部 →',location:'位置与交通',airport:'从机场前往Extay Dongdaemun',nearby:'周边美食',nearbyAll:'查看周边美食',use:'客房与设施指南',laundry:'洗衣指南',trash:'垃圾分类指南',tabs:['首页','Wi-Fi','设备','洗衣','垃圾'],hello:'可询问入住、交通、Wi-Fi或设备使用。',note:'密码和门禁码请查看预订消息。',question:'输入问题'}, "zh-TW":{ask:"需要什麼幫助？",greeting:"立即為您找到所需資訊。",placeholder:"詢問入住、交通或 Wi-Fi。",quickTitle:'常用指南',quick:['交通路線', '入住', '行李寄放', 'Wi-Fi', '退房', '機場交通'],naverMap:"Naver Maps",googleMap:"Google Maps",gallery:"客房瀏覽",all:"檢視全部 →",location:"位置與交通",airport:"從機場前往Extay Dongdaemun",nearby:"周邊美食",nearbyAll:"查看周邊美食",use:"客房與設施指南",laundry:"洗衣指南",trash:"垃圾分類指南",tabs:["首頁","Wi-Fi","裝置","洗衣","垃圾"],hello:"可詢問入住、交通、Wi-Fi或裝置使用。",note:"密碼和門禁碼請檢視預訂平台訊息。",question:"輸入問題"}
+ko:{ask:'무엇을 도와드릴까요?',greeting:'필요한 정보를 바로 찾아드릴게요.',placeholder:'체크인, 교통, Wi-Fi를 물어보세요.',quickTitle:'자주 찾는 안내',quick:['찾아오는 길', '체크인', '짐 보관', 'Wi-Fi', '체크아웃', '공항 교통편'],naverMap:'네이버 지도',googleMap:'Google Maps',gallery:'객실 둘러보기',all:'전체보기 →',location:'위치와 교통',airport:'공항에서 익스테이 동대문까지',nearby:'주변 맛집',nearbyAll:'주변 맛집 전체 보기',use:'객실 · 시설 이용 안내',laundry:'세탁 안내',trash:'쓰레기 분리배출 안내',tabs:['홈','와이파이','사용법','세탁','쓰레기'],hello:'안녕하세요. 체크인, 교통, Wi-Fi, 기기 사용법을 물어보세요.',note:'Wi-Fi 비밀번호는 와이파이 메뉴에서, 출입번호는 예약 메시지에서 확인해 주세요.',question:'질문을 입력하세요'},
+en:{ask:'How can we help?',greeting:'Find the information you need right away.',placeholder:'Ask about check-in, transport or Wi-Fi.',quickTitle:'Quick guides',quick:['Directions', 'Check-in', 'Luggage', 'Wi-Fi', 'Check-out', 'Airport'],naverMap:'Naver Maps',googleMap:'Google Maps',gallery:'Room Gallery',all:'View all →',location:'Location & Transport',airport:'From the airport to Extay Dongdaemun',nearby:'Nearby Restaurants',nearbyAll:'View nearby restaurants',use:'Rooms & facilities',laundry:'Laundry guide',trash:'Waste & recycling guide',tabs:['Home','Wi-Fi','Guide','Laundry','Waste'],hello:'Hello. Ask about check-in, transport, Wi-Fi, or appliances.',note:'Find the Wi-Fi password in the Wi-Fi menu and entry codes in your booking message.',question:'Type a question'},
+ja:{ask:'何をお手伝いしましょうか？',greeting:'必要な情報をすぐに見つけます。',placeholder:'チェックイン・交通・Wi-Fiについて聞く',quickTitle:'よく使うガイド',quick:['アクセス', 'チェックイン', '荷物預かり', 'Wi-Fi', 'チェックアウト', '空港交通'],naverMap:'Naver Maps',googleMap:'Google Maps',gallery:'客室を見る',all:'すべて見る →',location:'場所と交通',airport:'空港からExtay Dongdaemunまで',nearby:'周辺グルメ',nearbyAll:'周辺グルメを見る',use:'客室・設備案内',laundry:'洗濯案内',trash:'ごみ分別案内',tabs:['ホーム','Wi-Fi','設備','洗濯','ごみ'],hello:'チェックイン、交通、Wi-Fi、設備についてお尋ねください。',note:'Wi-FiのパスワードはWi-Fiメニューで、入館コードは予約メッセージでご確認ください。',question:'質問を入力'},
+zh:{ask:'需要什么帮助？',greeting:'立即为您找到所需信息。',placeholder:'询问入住、交通或 Wi-Fi。',quickTitle:'常用指南',quick:['交通路线', '入住', '行李寄存', 'Wi-Fi', '退房', '机场交通'],naverMap:'Naver Maps',googleMap:'Google Maps',gallery:'客房浏览',all:'查看全部 →',location:'位置与交通',airport:'从机场前往Extay Dongdaemun',nearby:'周边美食',nearbyAll:'查看周边美食',use:'客房与设施指南',laundry:'洗衣指南',trash:'垃圾分类指南',tabs:['首页','Wi-Fi','设备','洗衣','垃圾'],hello:'可询问入住、交通、Wi-Fi或设备使用。',note:'请在 Wi-Fi 菜单中查看密码，在预订消息中查看门禁码。',question:'输入问题'}, "zh-TW":{ask:"需要什麼幫助？",greeting:"立即為您找到所需資訊。",placeholder:"詢問入住、交通或 Wi-Fi。",quickTitle:'常用指南',quick:['交通路線', '入住', '行李寄放', 'Wi-Fi', '退房', '機場交通'],naverMap:"Naver Maps",googleMap:"Google Maps",gallery:"客房瀏覽",all:"檢視全部 →",location:"位置與交通",airport:"從機場前往Extay Dongdaemun",nearby:"周邊美食",nearbyAll:"查看周邊美食",use:"客房與設施指南",laundry:"洗衣指南",trash:"垃圾分類指南",tabs:["首頁","Wi-Fi","裝置","洗衣","垃圾"],hello:"可詢問入住、交通、Wi-Fi或裝置使用。",note:"請在 Wi-Fi 選單中查看密碼，在訂房訊息中查看門禁碼。",question:"輸入問題"}
 };
 // Keep the same destinations in the drawer, stay index and home guide.
 const menuEntries = [
@@ -960,17 +960,58 @@ function renderRestaurants() {
   filterBy(restaurantCategory);
 }
 
-function renderWifi() {
+async function renderWifi() {
   const wifi = D.pages.wifi;
+  const root = $('#wifiContent');
   $('#wifiTitle').textContent = pageLabel('wifi');
-  $('#wifiContent').innerHTML = '<article class="wifi-card wifi-network-section">' +
-    '<div class="wifi-network-graphic"><div class="wifi-network-card"><span class="mi">router</span><div><span>' +
-    esc(t(wifi.networkLabel)) + '</span><strong>' + esc(wifi.network) + '</strong></div><button class="mini-btn" data-copy="' +
-    esc(wifi.network) + '">' + esc(t(D.ui.copy)) + '</button></div><div class="wifi-network-card featured"><span class="mi">vpn_key</span>' +
-    '<div class="wifi-access-label"><span>' + esc(t(wifi.accessLabel)) + '</span><p>' + esc(t(wifi.access)) +
-    '</p></div></div><div class="wifi-visual-grid wifi-network-tips"><div class="wifi-visual-card"><span class="mi">wifi</span><div><strong>' +
-    esc(t(wifi.tipLabel)) + '</strong><span>' + esc(t(wifi.tip)) + '</span></div></div></div></div></article>';
+  if (!root.closest('.screen').classList.contains('active')) {
+    root.replaceChildren();
+    return;
+  }
+
+  const card = (id, icon, label, value) => `
+    <div class="wifi-network-card${value ? '' : ' featured'}">
+      <span class="mi" aria-hidden="true">${icon}</span>
+      <div><span>${esc(t(label))}</span></div>
+      <strong id="${id}" dir="ltr" aria-live="polite">${esc(value || '…')}</strong>
+      <button class="mini-btn" type="button" aria-label="${esc(t(label)+' · '+t(D.ui.copy))}"
+        ${value ? 'data-copy="'+esc(value)+'"' : 'disabled'}>${esc(t(D.ui.copy))}</button>
+    </div>`;
+  root.innerHTML = `<article class="wifi-card wifi-network-section">
+    <div class="wifi-network-graphic">
+      ${card('wifiName','router',wifi.networkLabel,wifi.network)}
+      ${card('wifiPassword','vpn_key',wifi.accessLabel)}
+      <div class="wifi-visual-grid wifi-network-tips"><div class="wifi-visual-card">
+        <span class="mi" aria-hidden="true">location_on</span>
+        <div><strong>${esc(t(wifi.routerLabel))}</strong><span>${esc(t(wifi.routerLocation))}</span></div>
+      </div><div class="wifi-visual-card">
+        <span class="mi" aria-hidden="true">wifi</span>
+        <div><strong>${esc(t(wifi.tipLabel))}</strong><span>${esc(t(wifi.tip))}</span></div>
+      </div></div>
+    </div>
+  </article>`;
+  const field = $('#wifiPassword', root);
+  const button = field.nextElementSibling;
+  try {
+    const response = await fetch('/api/wifi', {method:'POST', cache:'no-store', signal:window.AbortSignal?.timeout?.(7000)});
+    if (!response.ok) throw new Error('Unavailable');
+    const {password} = await response.json();
+    if (!field.isConnected) return;
+    if (typeof password !== 'string' || !password) throw new Error('Unavailable');
+    field.textContent = password;
+    button.dataset.copy = password;
+    button.disabled = false;
+  } catch {
+    if (!field.isConnected) return;
+    field.textContent = t(wifi.unavailable);
+    field.classList.add('wifi-unavailable');
+    button.textContent = t(wifi.retry);
+    button.removeAttribute('aria-label');
+    button.disabled = false;
+    button.onclick = renderWifi;
+  }
 }
+
 function facilityItems() {
   const {appliances, laundry, trash} = D.pages;
   const [climate, lounge] = appliances.devices;
@@ -1490,6 +1531,7 @@ function show(name, push = true, placeId = '', sectionId = '', roomId = '') {
   // Avoid measuring the much taller home screen when opening a rules bookmark.
   if (!rulesBookmark) markScreenExiting(previous, name);
   screens.forEach((screen, id) => screen.classList.toggle('active', id === name));
+  if (name === 'wifi' || previous === 'wifi') renderWifi();
 
   renderActiveNavigation(name);
   const ready = document.body.classList.contains('motion-ready');
