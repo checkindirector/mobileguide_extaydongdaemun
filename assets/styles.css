@@ -2860,3 +2860,15 @@ html:not([lang="ko"]) .driver-destination p > [lang="ko"] { margin-top:4px; font
   #imageLightboxKey { max-height:21vh; }
   #imageLightbox .image-lightbox-meta { row-gap:3px; }
 }
+
+/* English panel translations and a small offline companion. */
+.diagram-choice { display:flex; gap:4px; padding:4px; margin-top:10px; border-radius:10px; background:#eee8df; }
+.diagram-choice[hidden] { display:none; }
+.diagram-choice button { flex:1; min-height:44px; padding:5px; font-size:14px; line-height:1.3; font-weight:700; color:var(--signature); border:0; background:transparent; border-radius:7px; }
+.diagram-choice [aria-pressed="true"] { background:var(--quick-gold,#f3da97); }
+.guest-manual { display:flex; align-items:center; gap:12px; margin:16px 0; padding:13px 14px; border-radius:10px; background:var(--signature); color:#fff; text-decoration:none; font-size:15px; font-weight:750; line-height:1.4; }
+.guest-manual svg, .guest-manual .mi { flex:none; }
+.guest-manual > span:not(.mi) { min-width:0; text-wrap:balance; }
+.guest-manual .mi:last-child { margin-left:auto; font-size:18px; }
+.guest-manual small { display:block; font-size:13px; font-weight:500; color:#f2e6cf; margin-top:2px; }
+.guest-manual:focus-visible { outline:3px solid var(--quick-gold); outline-offset:2px; }

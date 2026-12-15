@@ -1051,6 +1051,19 @@ function renderPanelKey(root, keys) {
   root.scrollTop = 0;
 }
 
+function englishManualLink(device) {
+  if (lang !== 'en') return '';
+  const {file, pages} = D.englishManual;
+  const page = pages[device];
+  const url = page ? file+'#page='+page : file;
+  return `<a class="guest-manual" target="_blank" rel="noopener noreferrer" href="${esc(url)}">
+    <svg width="22" height="24" viewBox="0 0 22 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+      <path d="M4 2h9l5 5v15H4z M13 2v6h5 M7.5 12h7 M7.5 16h5"/>
+    </svg><span>English appliance guide<small>${page ? 'Open PDF · Page '+page+' of 8' : 'PDF · 8 appliances · 0.5 MB'}</small></span>
+    ${menuIcon('open_in_new','')}
+  </a>`;
+}
+
 function renderDeviceGuide(root, guides, sharedSteps, selection) {
   const previous = phrase('이전 사진','Previous image','前の画像','上一张','上一張');
   const next = phrase('다음 사진','Next image','次の画像','下一张','下一張');
@@ -1079,17 +1092,20 @@ function renderDeviceGuide(root, guides, sharedSteps, selection) {
     const {id, slides} = device;
     const diagramLabel = phrase('공식 도해','diagram','公式図','官方图示','官方圖示');
     for (const b of nav.children) b.setAttribute('aria-pressed', String(b.dataset.manual === id));
-    const photos = slides.map(s=>[s.image,t(s.label),s.keys]);
+    const illustrated = lang === 'en' && slides.some(s=>s.englishDiagram);
+    let original = false;
+    const sourceFor = s => illustrated && !original && s.englishDiagram ? s.englishDiagram : s.image;
+    const photos = slides.map(s=>[sourceFor(s),t(s.label),s.keys]);
     const name = t(device.name);
     const count = slides.length;
     const arrows = (n,label,icon) => `<button type="button" data-turn="${n}" aria-label="${esc(label)}">${menuIcon(icon,'')}</button>`;
     content.innerHTML = `
       <div class="manual-gallery" data-device="${esc(id)}" role="group" aria-label="${esc(name)}">
         <div class="manual-track">
-          ${slides.map(({image,label,source},i)=>`
+          ${slides.map(({label,source},i)=>`
             <button type="button" class="manual-image ${source?'manual-diagram':''} manual-${id}" data-slide="${i}"
               aria-label="${esc(t(label))} · ${esc(enlarge)}" tabindex="${i ? -1:0}">
-              <img src="${esc(image)}" alt="${esc(t(label))}" draggable="false" decoding="async">
+              <img src="${esc(photos[i][0])}" alt="${esc(t(label))}" draggable="false" decoding="async">
               <span class="manual-zoom" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg></span>
             </button>`).join('')}
         </div>
@@ -1099,22 +1115,44 @@ function renderDeviceGuide(root, guides, sharedSteps, selection) {
           ${arrows(1,next,'chevron_right')}
         </div>
       </div>
+      ${illustrated ? `<div class="diagram-choice" role="group" aria-label="Diagram language" hidden>
+        <button type="button" data-art="english" aria-pressed="true">English diagram</button>
+        <button type="button" data-art="original" aria-pressed="false">Original (KR)</button>
+      </div>` : ''}
       <div class="panel-key" hidden></div>
       <p class="manual-hint">${esc(hint)}</p>
       ${steps([...slides.map(s=>t(s.copy)), ...sharedSteps])}
+      ${englishManualLink(id)}
       <div class="manual-source"><span>${esc(example)}</span><a target="_blank" rel="noopener noreferrer">${esc(manual)} ↗</a></div>`;
     const track = content.querySelector('.manual-track');
     const credit = content.querySelector('.manual-source');
+    const choice = content.querySelector('.diagram-choice');
+    if (choice) choice.onclick = e => {
+      const option = e.target.closest('[data-art]');
+      if (!option || option.getAttribute('aria-pressed') === 'true') return;
+      original = option.dataset.art === 'original';
+      for (const item of choice.children) item.setAttribute('aria-pressed',String(item === option));
+      slides.forEach((slide, i) => {
+        if (!slide.englishDiagram) return;
+        photos[i][0] = sourceFor(slide);
+        $('img',track.children[i]).src = photos[i][0];
+      });
+      update(index, true);
+    };
     const position = content.querySelector('.manual-switch div span');
     const caption = content.querySelector('.manual-switch strong');
     let index = -1;
-    function update(i) {
-      if (index === i) return;
+    function update(i, force = false) {
+      if (index === i && !force) return;
       index = i;
       const {source} = slides[i];
       const brand = source ? new URL(source).hostname : '';
       const provider = {'downloadcenter.samsung.com':'Samsung', 'www.lge.co.kr':'LG'}[brand] || '';
-      const mark = source ? (provider + ' ' + diagramLabel).trim() : phrase('숙소 사진','On site','現地写真','实拍','實拍');
+      if (choice) choice.hidden = !slides[i].englishDiagram;
+      const translated = illustrated && !original && slides[i].englishDiagram;
+      if (illustrated) $('span',credit).textContent = translated
+        ? 'EXTAY quick guide based on '+provider+' examples. Your controls may differ.' : example;
+      const mark = translated ? 'EXTAY · English' : source ? (provider + ' ' + diagramLabel).trim() : phrase('숙소 사진','On site','現地写真','实拍','實拍');
       position.textContent = mark+' · '+(i+1)+' / '+count;
       caption.textContent = photos[i][1];
       renderPanelKey($('.panel-key',content), slides[i].keys);
@@ -1127,7 +1165,9 @@ function renderDeviceGuide(root, guides, sharedSteps, selection) {
     const move = (delta,focus) => {
       const i = (index+delta+count)%count;
       if (focus) track.children[i].focus({preventScroll:true});
-      track.scrollTo({left:track.clientWidth*i,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+      const instant = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      track.scrollTo({left:track.clientWidth*i,behavior:instant?'instant':'smooth'});
+      if (instant) update(i);
     };
     update(initial);
     if (initial) track.scrollTo({left:track.clientWidth * initial,behavior:'instant'});
@@ -1216,7 +1256,7 @@ function renderGuides() {
   const cards = facilityKeys.map(key => screenLink(key, guideDrawing(key) +
     '<span>' + esc(items[key].title) + '</span>' + menuIcon('chevron_right', 'facility-arrow'), 'device-action'));
   $('#appliancesContent').innerHTML = applianceNoticeMarkup() +
-    '<nav class="device-actions" aria-label="' + esc(heading) + '">' + cards.join('') + '</nav>';
+    '<nav class="device-actions" aria-label="' + esc(heading) + '">' + cards.join('') + '</nav>' + englishManualLink();
   renderHouseRules();
   renderFacilityPanel(items);
 }
@@ -1438,13 +1478,13 @@ function positionLauncher() {
     // Clear map actions and other controls that share the bottom right corner.
     const left = launcher.getBoundingClientRect().left;
     const bottom = $('.bottom').getBoundingClientRect().top - 12;
-    const actions = $$('.screen.active :is(.restaurant-actions,.place-map-links,.place-details summary,#tourMore,[data-sight-photo] span,.filter-tabs button,.course-access a,.course-stops a,.course-enlarge,.trip-close,.driver-destination button,.trip-choice,.arrival-steps .image-zoom,.room-photo span,.room-choice,.device-action > span:not(.mi),.rules-body,.facility-controls a,.facility-sheet li,.getting-actions,.transport-actions,.ota-link-list,.place-details a)');
+    const actions = $$('.screen.active :is(.restaurant-actions,.place-map-links,.place-details summary,#tourMore,[data-sight-photo] span,.filter-tabs button,.course-access a,.course-stops a,.course-enlarge,.trip-close,.driver-destination button,.trip-choice,.arrival-steps .image-zoom,.room-photo span,.room-choice,.device-action > span:not(.mi),.guest-manual,.rules-body,.facility-controls a,.facility-sheet li,.getting-actions,.transport-actions,.ota-link-list,.place-details a)');
     const rects = actions.map(el => el.getBoundingClientRect())
       .filter(rect => rect.right > left && rect.top < bottom && rect.bottom > bottom - 180)
       .sort((a, b) => b.bottom - a.bottom);
     // The floating chat button must leave room for the key and carousel arrows.
     const manual = $('.screen.active .manual-content');
-    if (manual && $$('.panel-key:not([hidden]), .manual-switch, .manual-zoom', manual).some(el => {
+    if (manual && $$('.panel-key:not([hidden]), .manual-switch, .manual-zoom, .diagram-choice:not([hidden]), .guest-manual', manual).some(el => {
       const r = el.getBoundingClientRect();
       return r.right > left && r.top < bottom && r.bottom > bottom - 90;
     })) {

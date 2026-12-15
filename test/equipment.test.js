@@ -149,3 +149,28 @@ test('localized guides match the physical controls, names and street numbers', (
     for (const lang of foreign) assert.deepEqual(digits(place.localAddress[lang]), digits(place.address), place.address);
   }
 });
+
+test('English guest diagrams keep original slides and point to a complete PDF', () => {
+  const context = vm.createContext({window:{}});
+  for (const name of ['site','equipment']) {
+    vm.runInContext(fs.readFileSync(path.join(root,'assets',name+'-data.js'),'utf8'), context);
+  }
+  const {englishManual, equipment} = context.window.EXTAY_DONGDAEMUN_DATA;
+  const doc = fs.readFileSync(path.join(root, englishManual.file));
+  assert.equal(doc.toString('ascii',0,5), '%PDF-');
+  assert.equal((doc.toString('latin1').match(/\/Type\s*\/Page\b/g)||[]).length, 8);
+  assert.deepEqual(Object.keys(englishManual.pages).sort(), Object.keys(equipment).sort());
+  assert.deepEqual(Object.values(englishManual.pages).sort(), [1,2,3,4,5,6,7,8]);
+  const slides = Object.values(equipment).flat();
+  const drawings = slides.filter(s=>s.englishDiagram);
+  assert.equal(new Set(drawings.map(s=>s.englishDiagram)).size, 8);
+  for (const slide of slides) {
+    assert.equal(Boolean(slide.englishDiagram), Boolean(slide.source));
+    if (slide.englishDiagram) {
+      assert.notEqual(slide.image, slide.englishDiagram);
+      assert.ok(fs.statSync(path.join(root,slide.englishDiagram)).size > 4000);
+    }
+  }
+  assert.match(fallback('How do I use the microwave?', 'en'), /twice to cancel/);
+  assert.match(fallback('How do I use the dryer?', 'en'), /filter/);
+});
