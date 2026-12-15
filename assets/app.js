@@ -1030,16 +1030,7 @@ function renderGuides() {
 // Room IDs and photo assignments checked against the property's four Booking.com
 // albums. The same two bathroom views appear in all four room types.
 // The two city-view bedroom photos are property images 653674061 and 653674063.
-const roomTypes = [
-  { id:'twin', photos:['006','008'], vanity:[],
-    title:['스탠다드 트윈룸','Standard Twin Room','スタンダード ツインルーム','标准双床间','標準雙床房'] },
-  { id:'queen', photos:['001','011','016','002','010'], vanity:['003','020'],
-    title:['스탠다드 퀸룸','Standard Queen Room','スタンダード クイーンルーム','标准大号床间','標準加大雙人床房'] },
-  { id:'deluxe', photos:['017','036','046','018','019'], vanity:['037','039','040'],
-    title:['디럭스 퀸룸','Deluxe Queen Room','デラックス クイーンルーム','豪华大号床间','豪華加大雙人床房'] },
-  { id:'triple', photos:['triple-room','triple-sofa'], vanity:['009'],
-    title:['트리플룸','Triple Room','トリプルルーム','三人间','三人房'] }
-];
+const roomTypes = D.roomTypes;
 const galleryGroups = D.galleryCategories.map(group => {
   if (group.id !== 'rooms') return group;
   return {...group, items:[...group.items,
