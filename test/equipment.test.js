@@ -106,3 +106,46 @@ test('facility answers use the right appliance and exclude example product codes
   assert.match(fallback('如何使用烘干机', 'zh'),/滤网/);
   assert.match(fallback('飲水機', 'zh-TW'),/出水口/);
 });
+
+test('localized guides match the physical controls, names and street numbers', () => {
+  const context = vm.createContext({window:{}});
+  for (const name of ['site','tour','area','guide','equipment']) {
+    vm.runInContext(fs.readFileSync(path.join(root,'assets',name+'-data.js'),'utf8'), context);
+  }
+  const {EXTAY_DONGDAEMUN_DATA: data, EXTAY_DONGDAEMUN_TOURS: tours} = context.window;
+  const locales = Object.keys(languages);
+  const foreign = locales.filter(l => l !== 'ko');
+  const translated = record => {
+    for (const lang of locales) {
+      assert.ok(record[lang]?.trim(), lang+' missing for '+record.ko);
+      if (lang !== 'ko') assert.doesNotMatch(record[lang], /[가-힣]/);
+    }
+  };
+  const visit = value => {
+    if (!value || typeof value !== 'object') return;
+    if (Object.hasOwn(value, 'ko')) {
+      for (const lang of foreign) {
+        assert.ok(value[lang] && String(value[lang]).trim(), lang+' missing for '+value.ko);
+        if (Array.isArray(value.ko)) assert.equal(value[lang].length, value.ko.length);
+      }
+    } else Object.values(value).forEach(visit);
+  };
+  visit([data,tours]);
+  for (const room of data.roomTypes) assert.equal(room.title.filter(Boolean).length, locales.length);
+  for (const slide of Object.values(data.equipment).flat()) {
+    translated(slide.label);
+    translated(slide.copy);
+    slide.keys.forEach(translated);
+    if (slide.source && !slide.image.endsWith('/washer-door.jpg')) assert.ok(slide.keys.length, slide.image);
+  }
+  const panel = data.equipment.microwave.find(s => s.image.endsWith('/samsung-panel.png'));
+  assert.deepEqual(Array.from(panel.keys, key => key.number).sort((a,b)=>a-b), Array.from({length:13},(_,i)=>i+1));
+  const addresses = [...Object.values(data.pages.nearby.info), ...tours.places];
+  assert.equal(addresses.length, 41);
+  for (const place of addresses) {
+    assert.equal(place.localAddress.ko, place.address);
+    translated(place.localAddress);
+    const digits = s => (s.match(/\d+/g) || []).sort();
+    for (const lang of foreign) assert.deepEqual(digits(place.localAddress[lang]), digits(place.address), place.address);
+  }
+});

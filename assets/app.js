@@ -250,7 +250,7 @@ function renderActiveNavigation(name) {
   }[name];
   document.title = name !== 'home' && title
     ? title + ' | ' + (lang === 'ko' ? '익스테이 동대문' : 'EXTAY Dongdaemun')
-    : homeTitle;
+    : phrase(homeTitle, 'EXTAY Dongdaemun | Guest Guide', 'EXTAY 東大門 | ご宿泊ガイド', 'EXTAY 东大门 | 入住指南', 'EXTAY 東大門 | 住宿指南');
   const menuDestination = airportPages.includes(name) ? airportPages[0] : name;
   const tab = name === 'tours' ? 'restaurants' :
     quickTabs.some(([id]) => id === name) ? name : 'guidebook';
@@ -605,10 +605,10 @@ function renderTransport() {
   const brand = lang === 'ko' ? '익스테이 동대문' : 'EXTAY Dongdaemun';
   const place = (icon,label,value) => `${menuIcon(icon,'')}<div><small>${label}</small><b>${esc(value)}</b></div>`;
   const destination = `<article id="arrivalMap" tabindex="-1" class="transport-card transport-destination-card"><div class="destination-graphic">
-    <div class="destination-pin">${place('location_on','DESTINATION',brand)}</div>
+    <div class="destination-pin">${place('location_on',phrase('목적지','Destination','目的地','目的地','目的地'),brand)}</div>
     <div class="destination-grid">
-      <div class="destination-chip">${place('pin_drop','ADDRESS',t(D.address))}</div>
-      <div class="destination-chip">${place('subway','SUBWAY',t(D.station))}</div>
+      <div class="destination-chip">${place('pin_drop',phrase('주소','Address','住所','地址','地址'),t(D.address))}</div>
+      <div class="destination-chip">${place('subway',phrase('지하철','Subway','地下鉄','地铁','地鐵'),t(D.station))}</div>
     </div>
     <div class="transport-actions">${travelLink(D.maps.naver,c().naverMap,'location_on',true)}${travelLink(D.maps.google,c().googleMap)}</div>
   </div></article>`;
@@ -705,9 +705,14 @@ function taxiGuide(icn, departing, u) {
   const terminals = icn ? [['T1','인천국제공항 제1여객터미널'],['T2','인천국제공항 제2여객터미널']] :
     [[u.domestic,'김포국제공항 국내선청사'],[u.international,'김포국제공항 국제선청사']];
   const address = D.address.ko;
+  const airport = t(D.pages.departure.groups[icn ? 0 : 1].title);
+  const departures = phrase('출발층','Departures','出発階','出发层','出境大廳');
+  const destination = (local, korean) =>
+    `<p>${lang === 'ko' ? '' : esc(local)}<span lang="ko">${esc(korean)}</span></p>`;
   const driver = departing ? terminals.map(([label,point]) =>
-    `<p lang="ko">${point}</p>${copyButton(point + ' 출발층',label+' · '+t(D.ui.copy))}`).join('') :
-    `<p lang="ko">${esc(address)}</p>${copyButton(address,t(D.taxi.copy))}`;
+    destination(airport+' · '+label+' · '+departures, point+' 출발층') +
+    copyButton(point+' 출발층',label+' · '+t(D.ui.copy))).join('') :
+    destination(t(D.address),address) + copyButton(address,t(D.taxi.copy));
   const actions = terminals.map(([label,point]) => {
     const url = directionsUrl(departing ? address : point, departing ? point : address, 'driving');
     return travelLink(url,label+' · '+u.drive);
@@ -899,7 +904,7 @@ function restaurantDetails(place) {
     <details class="place-details">
       <summary>${esc(t(nearby.details))}</summary>
       <dl class="place-facts">
-        <div><dt>${esc(address)}</dt><dd lang="ko">${esc(info.address)}</dd></div>
+        <div><dt>${esc(address)}</dt><dd>${lang !== 'ko' && info.localAddress ? esc(t(info.localAddress)) : ''}<span lang="ko">${esc(info.address)}</span></dd></div>
         <div><dt>${esc(hours)}</dt><dd>${info.hours ? esc(t(info.hours)) : ''}<small>${esc(t(nearby.hoursNote))}</small></dd></div>
       </dl>
       ${link(place.google,c().googleMap)}${link(info.source,source)}
@@ -912,10 +917,10 @@ function renderRestaurantCards() {
   const q = restaurantQuery.trim().toLocaleLowerCase(lang);
   const places = p.places.filter(s => {
     const category = isDiningCategory(s, restaurantCategory);
-    const hay = [...Object.values(s.name), t(s.category), t(s.text), t(s.walk), p.info[s.id].address, ...t(s.tags)].join(' ').toLocaleLowerCase(lang);
+    const hay = [...Object.values(s.name), t(s.category), t(s.text), t(s.walk), p.info[s.id].address, t(p.info[s.id].localAddress), ...t(s.tags)].join(' ').toLocaleLowerCase(lang);
     return category && (!q || hay.includes(q));
   });
-  $('#restaurantCount').textContent = String(places.length).padStart(2,'0') + ' / ' + p.places.length + ' FOOD & CAFÉS';
+  $('#restaurantCount').textContent = String(places.length).padStart(2,'0') + ' / ' + p.places.length + ' ' + pageLabel('restaurants');
   $('#restaurantCards').innerHTML = places.map(restaurantDetails).join('');
   $('#restaurantsEmpty').hidden = !!places.length;
 }
@@ -927,7 +932,7 @@ function renderRestaurants() {
   const empty = phrase('검색 결과가 없습니다. 다른 키워드를 입력해 보세요.','No matches. Try another search.','検索結果がありません。別のキーワードをお試しください。','没有搜索结果，请尝试其他关键词。','沒有搜尋結果，請嘗試其他關鍵字。');
   $('#restaurantsContent').innerHTML = `<section class="discovery-list">
     <h2 class="discovery-list-title">${esc(phrase('무엇을 드시겠어요?', 'What are you in the mood for?', '何を食べたいですか？', '想吃点什么？', '想吃點什麼？'))}</h2>
-    <label class="search-field">${menuIcon('search','')}<input id="restaurantSearch" type="search" value="${esc(restaurantQuery)}" placeholder="${esc(t(p.searchPlaceholder))}"></label>
+    <label class="search-field">${menuIcon('search','')}<input id="restaurantSearch" aria-label="${esc(t(p.searchPlaceholder))}" type="search" value="${esc(restaurantQuery)}" placeholder="${esc(t(p.searchPlaceholder))}"></label>
     <div class="filter-tabs" role="group" aria-label="${esc(pageLabel('restaurants'))}">
       ${p.categories.map(diningTab).join('')}
     </div>
@@ -1027,16 +1032,35 @@ function facilityItems() {
   };
 }
 
-function renderDeviceGuide(root, guides, sharedSteps) {
+// Numbered labels match the original diagram. Keep the Korean lettering visible
+// alongside its translation so guests can match it to the actual controls.
+function renderPanelKey(root, keys) {
+  root.replaceChildren();
+  root.hidden = lang === 'ko' || !keys?.length;
+  if (root.hidden) return;
+  const rows = entries => '<dl>' + entries.map(key =>
+    `<div><dt lang="ko">${key.number ? '<b>'+key.number+'</b>' : ''}${esc(key.ko)}</dt><dd>${esc(t(key))}</dd></div>`
+  ).join('') + '</dl>';
+  const more = phrase('나머지 버튼 보기','More controls','その他のボタン','其他按键','其他按鍵');
+  root.innerHTML = keys.length <= 4 ? rows(keys) : rows(keys.slice(0,2)) +
+    `<details><summary>${esc(more)}</summary>${rows(keys.slice(2).sort((a,b)=>a.number-b.number))}</details>`;
+  const details = $('details',root);
+  if (details && root.closest('#imageLightbox')) {
+    details.ontoggle = () => requestAnimationFrame(measureLightboxImage);
+  }
+  root.scrollTop = 0;
+}
+
+function renderDeviceGuide(root, guides, sharedSteps, selection) {
   const previous = phrase('이전 사진','Previous image','前の画像','上一张','上一張');
   const next = phrase('다음 사진','Next image','次の画像','下一张','下一張');
   const enlarge = phrase('크게 보기','Enlarge','拡大','放大','放大');
-  const manual = phrase('제조사 도해 보기','Manufacturer’s guide','メーカーの資料','厂商说明','廠商說明');
+  const manual = phrase('제조사 도해 보기','Manufacturer’s guide (Korean)','メーカーの資料（韓国語）','厂商说明（韩语）','廠商說明（韓文）');
   const example = phrase('제조사 예시로, 실제 버튼 위치는 다를 수 있어요.',
     'Manufacturer example. Button positions may vary.',
     'メーカーの例です。実際のボタンの位置は異なる場合があります。',
     '厂商示意图，实际按键位置可能不同。','廠商示意圖，實際按鍵位置可能不同。');
-  const hint = phrase('좌우로 넘기거나 눌러서 확대하세요.','Swipe or tap to enlarge.',
+  const hint = phrase('좌우로 넘기거나 눌러서 확대하세요.','Swipe to browse. Tap an image to enlarge it.',
     '左右にスワイプ、タップで拡大。','左右滑动，点击放大。','左右滑動，點選放大。');
   const nav = document.createElement('div');
   nav.className = 'manual-picks';
@@ -1051,16 +1075,16 @@ function renderDeviceGuide(root, guides, sharedSteps) {
     };
   }
   root.append(content);
-  function show(device) {
+  function show(device, initial = 0) {
     const {id, slides} = device;
-    const diagramLabel = phrase('공식 도해','guide','公式図','官方图示','官方圖示');
+    const diagramLabel = phrase('공식 도해','diagram','公式図','官方图示','官方圖示');
     for (const b of nav.children) b.setAttribute('aria-pressed', String(b.dataset.manual === id));
-    const photos = slides.map(s=>[s.image,t(s.label)]);
+    const photos = slides.map(s=>[s.image,t(s.label),s.keys]);
     const name = t(device.name);
     const count = slides.length;
     const arrows = (n,label,icon) => `<button type="button" data-turn="${n}" aria-label="${esc(label)}">${menuIcon(icon,'')}</button>`;
     content.innerHTML = `
-      <div class="manual-gallery" role="group" aria-label="${esc(name)}">
+      <div class="manual-gallery" data-device="${esc(id)}" role="group" aria-label="${esc(name)}">
         <div class="manual-track">
           ${slides.map(({image,label,source},i)=>`
             <button type="button" class="manual-image ${source?'manual-diagram':''} manual-${id}" data-slide="${i}"
@@ -1075,6 +1099,7 @@ function renderDeviceGuide(root, guides, sharedSteps) {
           ${arrows(1,next,'chevron_right')}
         </div>
       </div>
+      <div class="panel-key" hidden></div>
       <p class="manual-hint">${esc(hint)}</p>
       ${steps([...slides.map(s=>t(s.copy)), ...sharedSteps])}
       <div class="manual-source"><span>${esc(example)}</span><a target="_blank" rel="noopener noreferrer">${esc(manual)} ↗</a></div>`;
@@ -1092,6 +1117,7 @@ function renderDeviceGuide(root, guides, sharedSteps) {
       const mark = source ? (provider + ' ' + diagramLabel).trim() : phrase('숙소 사진','On site','現地写真','实拍','實拍');
       position.textContent = mark+' · '+(i+1)+' / '+count;
       caption.textContent = photos[i][1];
+      renderPanelKey($('.panel-key',content), slides[i].keys);
       credit.hidden = !slides[i].source;
       if (slides[i].source) credit.querySelector('a').href = slides[i].source;
       else credit.querySelector('a').removeAttribute('href');
@@ -1102,7 +1128,8 @@ function renderDeviceGuide(root, guides, sharedSteps) {
       if (focus) track.children[i].focus({preventScroll:true});
       track.scrollTo({left:track.clientWidth*i,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
     };
-    update(0);
+    update(initial);
+    if (initial) track.scrollTo({left:track.clientWidth * initial,behavior:'instant'});
     track.onscroll = () => {
       if (track.clientWidth) update(Math.max(0, Math.min(count-1,Math.round(track.scrollLeft/track.clientWidth))));
     };
@@ -1118,7 +1145,7 @@ function renderDeviceGuide(root, guides, sharedSteps) {
       const slide = e.target.closest('[data-slide]');
       if (slide) {
         const i = Number(slide.dataset.slide);
-        openImageLightbox(...photos[i], photos, i, next => {
+        openImageLightbox(photos[i][0], photos[i][1], photos, i, next => {
           // Unlocking body scroll can change the snap width, so restore after layout.
           if (!track.isConnected || !track.clientWidth) return;
           update(next);
@@ -1135,11 +1162,18 @@ function renderDeviceGuide(root, guides, sharedSteps) {
       }
     };
   }
-  show(guides[0]);
+  const previousDevice = guides.find(guide => guide.id === selection.id);
+  if (previousDevice) show(previousDevice, Math.min(selection.slide, previousDevice.slides.length-1));
+  else show(guides[0]);
 }
 
 function renderFacilityPanel(items = facilityItems()) {
   const panel = $('#facilityDetail');
+  // A language change rebuilds the panel. Keep the same device and slide.
+  const selection = {
+    id: $('.manual-gallery',panel)?.dataset.device,
+    slide: Number($('.manual-image[tabindex="0"]',panel)?.dataset.slide || 0)
+  };
   $('#facilityIndex').hidden = !!currentFacility;
   panel.hidden = !currentFacility;
   if (!currentFacility) {
@@ -1170,7 +1204,7 @@ function renderFacilityPanel(items = facilityItems()) {
     const guides = devices.map(id => ({
       id, name: D.equipmentNames[id] || item.title, slides: D.equipment[id]
     }));
-    renderDeviceGuide($('.facility-sheet', panel), guides, item.steps);
+    renderDeviceGuide($('.facility-sheet', panel), guides, item.steps, selection);
   }
 }
 
@@ -1294,7 +1328,11 @@ function resetLightboxZoom(){lightboxScale=1;lightboxOffsetX=0;lightboxOffsetY=0
 function updateLightbox(){
   $('#swipeHint').textContent = phrase('좌우로 밀기','Swipe left or right','左右にスワイプ','左右滑动','左右滑動');
   $('.image-lightbox-zoom-hint span:last-child').textContent = phrase('두 손가락으로 확대','Pinch to zoom','ピンチで拡大','双指缩放','雙指縮放');
-  const item=lightboxItems[lightboxIndex];if(!item)return;resetLightboxZoom();const image=$('#imageLightboxImg'),caption=$('#imageLightboxCaption'),count=$('#imageLightboxCount'),lightbox=$('#imageLightbox');image.onload=()=>requestAnimationFrame(measureLightboxImage);image.src=item[0];image.alt=t(item[1])||'';caption.textContent=t(item[1])||'';count.textContent=lightboxItems.length>1?(lightboxIndex+1)+' / '+lightboxItems.length:'';lightbox.classList.toggle('has-gallery',lightboxItems.length>1);if(image.complete&&image.naturalWidth)requestAnimationFrame(measureLightboxImage);}
+  const item=lightboxItems[lightboxIndex];
+  if (!item) return;
+  renderPanelKey($('#imageLightboxKey'), item[2]);
+  resetLightboxZoom();
+  const image=$('#imageLightboxImg'),caption=$('#imageLightboxCaption'),count=$('#imageLightboxCount'),lightbox=$('#imageLightbox');image.onload=()=>requestAnimationFrame(measureLightboxImage);image.src=item[0];image.alt=t(item[1])||'';caption.textContent=t(item[1])||'';count.textContent=lightboxItems.length>1?(lightboxIndex+1)+' / '+lightboxItems.length:'';lightbox.classList.toggle('has-gallery',lightboxItems.length>1);if(image.complete&&image.naturalWidth)requestAnimationFrame(measureLightboxImage);}
 function openImageLightbox(src,title,items=[],index=0,onClose=null){
   onLightboxClose = onClose;
   lightboxItems=items.length?items:[[src,title||'']];lightboxIndex=Math.max(0,Math.min(Number(index)||0,lightboxItems.length-1));updateLightbox();$('#imageLightbox').classList.add('open');$('#imageLightboxBackdrop').classList.add('open');document.body.classList.add('image-lightbox-open');requestAnimationFrame(measureLightboxImage);}
@@ -1497,7 +1535,28 @@ zh:{scope:'为您解答 Extay Dongdaemun 住宿相关问题。',suggestions:['�
 }[lang];
 $('.chat-head p').textContent=ui.scope;$$('.suggestion').forEach((button,index)=>button.textContent=ui.suggestions[index]);$('#toast').textContent=ui.copied;$('#menuTop').setAttribute('aria-label',ui.menu);$('#menuPanel').setAttribute('aria-label',ui.menu);$('#closeMenu').setAttribute('aria-label',ui.close);$('#homeLangToggle').setAttribute('aria-label',ui.language);
 }
-function renderAll(){renderChatLauncher();renderChatLabels();document.documentElement.lang=lang;$('#homeLangText').textContent=langCode[lang];renderMenu();renderHome();$('#conciergeGreeting').textContent=c().greeting;renderStayStory();renderCheckin();renderBookingLinks();renderTransport();renderRestaurants();tours.render();renderWifi();renderGuides();renderGallery();renderGuidebook();$('.chat-log .msg.bot').textContent=c().hello;$('.chat-note').textContent=c().note;$('#chatInput').placeholder=c().question;}
+function renderPhotoLabels() {
+  const label = (selector, value) => $$(selector).forEach(el => el.setAttribute('aria-label', value));
+  label('.brand-home', phrase('홈으로 이동','Go to home','ホームに戻る','返回首页','回到首頁'));
+  label('.hero-swipe-controls', phrase('메인 사진 선택','Browse main photos','メイン写真を選択','选择首页照片','選擇首頁照片'));
+  label('#heroSwipePrev, #lightboxPrev', phrase('이전 사진','Previous photo','前の写真','上一张照片','上一張照片'));
+  label('#heroSwipeNext, #lightboxNext', phrase('다음 사진','Next photo','次の写真','下一张照片','下一張照片'));
+  const photos = $$('[data-hero-slide]');
+  const n = photos.length;
+  label('.hero-slide-bars', phrase(`메인 사진 ${n}장`,`${n} main photos`,`メイン写真全${n}枚`,`首页照片，共${n}张`,`首頁照片，共${n}張`));
+  photos.forEach((el, i) => {
+    const num = i + 1;
+    el.setAttribute('aria-label', phrase(`${num}번째 사진`, `Photo ${num} of ${n}`, `写真${num}枚目`, `第${num}张照片`, `第${num}張照片`));
+  });
+  label('.scroll-cue', phrase('자주 찾는 안내로 이동','Go to quick guides','よく使う案内へ','前往常用指南','前往常用指南'));
+  label('#conciergeAskInput', phrase('숙소 안내 검색','Ask about your stay','宿泊について質問する','咨询住宿信息','詢問住宿資訊'));
+  label('#conciergeAskForm button, .send-btn', phrase('질문 보내기','Send question','質問を送信','发送问题','傳送問題'));
+  label('#chatInput', c().question);
+  label('#imageLightbox', phrase('사진 크게 보기','Enlarged photo','写真を拡大','放大照片','放大照片'));
+  label('#closeImageLightbox', t(D.taxi.close));
+}
+
+function renderAll(){renderPhotoLabels();renderChatLauncher();renderChatLabels();document.documentElement.lang=lang;$('#homeLangText').textContent=langCode[lang];renderMenu();renderHome();$('#conciergeGreeting').textContent=c().greeting;renderStayStory();renderCheckin();renderBookingLinks();renderTransport();renderRestaurants();tours.render();renderWifi();renderGuides();renderGallery();renderGuidebook();$('.chat-log .msg.bot').textContent=c().hello;$('.chat-note').textContent=c().note;$('#chatInput').placeholder=c().question;}
 function show(name, push = true, placeId = '', sectionId = '', roomId = '') {
   if (push) rememberVisit();
   if (name !== 'home' && !$('#chatGreeting').hidden) dismissChatGreeting();

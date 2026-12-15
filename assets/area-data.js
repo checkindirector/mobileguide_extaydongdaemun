@@ -1577,5 +1577,53 @@ Object.assign(window.EXTAY_DONGDAEMUN_DATA.pages, {
     gate.naver = 'https://naver.me/52ci9ChA';
     gate.official = 'https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1121100010000&pageNo=1_1_2_0';
   }
+  // Use the original Korean address for directions and for showing a driver.
+  // Keep the translated reading separate so map destinations never change.
+  const addressReadings = {
+    "서울 종로구 종로 294, 2층": ["2F, 294 Jong-ro, Jongno-gu, Seoul", "ソウル市 鍾路区 鍾路294 2階", "首尔钟路区钟路294号2层", "首爾鐘路區鐘路294號2樓"],
+    "서울 종로구 종로40가길 18": ["18 Jong-ro 40ga-gil, Jongno-gu, Seoul", "ソウル市 鍾路区 鍾路40ガキル18", "首尔钟路区钟路40ga街18号", "首爾鐘路區鐘路40ga街18號"],
+    "서울 종로구 종로 200-12": ["200-12 Jong-ro, Jongno-gu, Seoul", "ソウル市 鍾路区 鍾路200-12", "首尔钟路区钟路200-12号", "首爾鐘路區鐘路200-12號"],
+    "서울 동대문구 고산자로36길 3, 경동시장 본관 3·4층": ["3F–4F, Gyeongdong Market Main Building, 3 Gosanja-ro 36-gil, Dongdaemun-gu, Seoul", "ソウル市 東大門区 古山子路36キル3 京東市場本館3・4階", "首尔东大门区古山子路36街3号 京东市场主楼3、4层", "首爾東大門區古山子路36街3號 京東市場本館3、4樓"],
+    "서울 종로구 종로51가길 2-1": ["2-1 Jong-ro 51ga-gil, Jongno-gu, Seoul", "ソウル市 鍾路区 鍾路51ガキル2-1", "首尔钟路区钟路51ga街2-1号", "首爾鐘路區鐘路51ga街2-1號"],
+    "서울 종로구 종로51길 23": ["23 Jong-ro 51-gil, Jongno-gu, Seoul", "ソウル市 鍾路区 鍾路51キル23", "首尔钟路区钟路51街23号", "首爾鐘路區鐘路51街23號"],
+    "서울 종로구 종로40가길 5": ["5 Jong-ro 40ga-gil, Jongno-gu, Seoul", "ソウル市 鍾路区 鍾路40ガキル5", "首尔钟路区钟路40ga街5号", "首爾鐘路區鐘路40ga街5號"],
+    "서울 종로구 종로32길 5": ["5 Jong-ro 32-gil, Jongno-gu, Seoul", "ソウル市 鍾路区 鍾路32キル5", "首尔钟路区钟路32街5号", "首爾鐘路區鐘路32街5號"],
+    "서울 종로구 청계천로 279": ["279 Cheonggyecheon-ro, Jongno-gu, Seoul", "ソウル市 鍾路区 清渓川路279", "首尔钟路区清溪川路279号", "首爾鐘路區清溪川路279號"],
+    "서울 종로구 동숭길 86": ["86 Dongsung-gil, Jongno-gu, Seoul", "ソウル市 鍾路区 東崇キル86", "首尔钟路区东崇街86号", "首爾鐘路區東崇街86號"],
+    "서울 중구 삼일대로12길 16-6": ["16-6 Samil-daero 12-gil, Jung-gu, Seoul", "ソウル市 中区 三一大路12キル16-6", "首尔中区三一大路12街16-6号", "首爾中區三一大路12街16-6號"],
+    "서울 중구 동호로24길 7": ["7 Dongho-ro 24-gil, Jung-gu, Seoul", "ソウル市 中区 東湖路24キル7", "首尔中区东湖路24街7号", "首爾中區東湖路24街7號"],
+    "서울 종로구 수표로28길 30-3": ["30-3 Supyo-ro 28-gil, Jongno-gu, Seoul", "ソウル市 鍾路区 水標路28キル30-3", "首尔钟路区水标路28街30-3号", "首爾鐘路區水標路28街30-3號"],
+    "서울 종로구 계동길 5": ["5 Gyedong-gil, Jongno-gu, Seoul", "ソウル市 鍾路区 桂洞キル5", "首尔钟路区桂洞街5号", "首爾鐘路區桂洞街5號"],
+    "서울 종로구 율곡로 83": ["83 Yulgok-ro, Jongno-gu, Seoul", "ソウル市 鍾路区 栗谷路83", "首尔钟路区栗谷路83号", "首爾鐘路區栗谷路83號"],
+    "서울 종로구 돈화문로11나길 31-9": ["31-9 Donhwamun-ro 11na-gil, Jongno-gu, Seoul", "ソウル市 鍾路区 敦化門路11ナキル31-9", "首尔钟路区敦化门路11na街31-9号", "首爾鐘路區敦化門路11na街31-9號"],
+    "서울 종로구 창신12길 40": ["40 Changsin 12-gil, Jongno-gu, Seoul", "ソウル市 鍾路区 昌信12キル40", "首尔钟路区昌信12街40号", "首爾鐘路區昌信12街40號"],
+    "서울 종로구 북촌로4길 20": ["20 Bukchon-ro 4-gil, Jongno-gu, Seoul", "ソウル市 鍾路区 北村路4キル20", "首尔钟路区北村路4街20号", "首爾鐘路區北村路4街20號"],
+    "서울 중구 장충단로 249-20": ["249-20 Jangchungdan-ro, Jung-gu, Seoul", "ソウル市 中区 奨忠壇路249-20", "首尔中区奖忠坛路249-20号", "首爾中區獎忠壇路249-20號"],
+    "서울 종로구 종로 288": ["288 Jong-ro, Jongno-gu, Seoul", "ソウル市 鍾路区 鍾路288", "首尔钟路区钟路288号", "首爾鐘路區鐘路288號"],
+    "서울 중구 을지로 281": ["281 Eulji-ro, Jung-gu, Seoul", "ソウル市 中区 乙支路281", "首尔中区乙支路281号", "首爾中區乙支路281號"],
+    "서울 종로구 낙산길 41": ["41 Naksan-gil, Jongno-gu, Seoul", "ソウル市 鍾路区 駱山キル41", "首尔钟路区骆山街41号", "首爾鐘路區駱山街41號"],
+    "서울 종로구 이화장길 70-11 일대": ["Near 70-11 Ihwajang-gil, Jongno-gu, Seoul", "ソウル市 鍾路区 梨花荘キル70-11周辺", "首尔钟路区梨花庄街70-11号一带", "首爾鐘路區梨花莊街70-11號一帶"],
+    "서울 종로구 낙산5길 51": ["51 Naksan 5-gil, Jongno-gu, Seoul", "ソウル市 鍾路区 駱山5キル51", "首尔钟路区骆山5街51号", "首爾鐘路區駱山5街51號"],
+    "서울 종로구 창경궁로 88": ["88 Changgyeonggung-ro, Jongno-gu, Seoul", "ソウル市 鍾路区 昌慶宮路88", "首尔钟路区昌庆宫路88号", "首爾鐘路區昌慶宮路88號"],
+    "서울 종로구 종로6가 오간수교": ["Ogansugyo Bridge, Jongno 6-ga, Jongno-gu, Seoul", "ソウル市 鍾路区 鍾路6街 五間水橋", "首尔钟路区钟路6街 五间水桥", "首爾鐘路區鐘路6街 五間水橋"],
+    "서울 종로구 율곡로 283": ["283 Yulgok-ro, Jongno-gu, Seoul", "ソウル市 鍾路区 栗谷路283", "首尔钟路区栗谷路283号", "首爾鐘路區栗谷路283號"],
+    "서울 종로구 종로 266": ["266 Jong-ro, Jongno-gu, Seoul", "ソウル市 鍾路区 鍾路266", "首尔钟路区钟路266号", "首爾鐘路區鐘路266號"],
+    "서울 중구 장충단로 275": ["275 Jangchungdan-ro, Jung-gu, Seoul", "ソウル市 中区 奨忠壇路275", "首尔中区奖忠坛路275号", "首爾中區獎忠壇路275號"],
+    "서울 종로구 숭인동 동묘앞역 일대": ["Around Dongmyo Station, Sungin-dong, Jongno-gu, Seoul", "ソウル市 鍾路区 崇仁洞 東廟前駅周辺", "首尔钟路区崇仁洞 东庙前站一带", "首爾鐘路區崇仁洞 東廟前站一帶"],
+    "서울 종로구 종로52길 21-1 일대": ["Near 21-1 Jong-ro 52-gil, Jongno-gu, Seoul", "ソウル市 鍾路区 鍾路52キル21-1周辺", "首尔钟路区钟路52街21-1号一带", "首爾鐘路區鐘路52街21-1號一帶"],
+    "서울 종로구 종로 157 (외대문)": ["157 Jong-ro (Oedaemun Gate), Jongno-gu, Seoul", "ソウル市 鍾路区 鍾路157（外大門）", "首尔钟路区钟路157号（外大门）", "首爾鐘路區鐘路157號（外大門）"],
+    "서울 종로구 율곡로 99 (돈화문)": ["99 Yulgok-ro (Donhwamun Gate), Jongno-gu, Seoul", "ソウル市 鍾路区 栗谷路99（敦化門）", "首尔钟路区栗谷路99号（敦化门）", "首爾鐘路區栗谷路99號（敦化門）"],
+    "서울 종로구 창경궁로 185 (홍화문)": ["185 Changgyeonggung-ro (Honghwamun Gate), Jongno-gu, Seoul", "ソウル市 鍾路区 昌慶宮路185（弘化門）", "首尔钟路区昌庆宫路185号（弘化门）", "首爾鐘路區昌慶宮路185號（弘化門）"],
+    "서울 종로구 사직로 161 (광화문)": ["161 Sajik-ro (Gwanghwamun Gate), Jongno-gu, Seoul", "ソウル市 鍾路区 社稷路161（光化門）", "首尔钟路区社稷路161号（光化门）", "首爾鐘路區社稷路161號（光化門）"],
+    "서울 종로구 익선동 한옥거리 일대": ["Around Ikseon-dong Hanok Street, Jongno-gu, Seoul", "ソウル市 鍾路区 益善洞 韓屋通り周辺", "首尔钟路区益善洞 韩屋街一带", "首爾鐘路區益善洞 韓屋街一帶"],
+    "서울 종로구 인사동길 일대": ["Around Insadong-gil, Jongno-gu, Seoul", "ソウル市 鍾路区 仁寺洞キル周辺", "首尔钟路区仁寺洞街一带", "首爾鐘路區仁寺洞街一帶"],
+    "서울 종로구 권농동 서순라길 일대": ["Around Seosulla-gil, Gwonnong-dong, Jongno-gu, Seoul", "ソウル市 鍾路区 勧農洞 西巡邏キル周辺", "首尔钟路区劝农洞 西巡逻街一带", "首爾鐘路區勸農洞 西巡邏街一帶"],
+    "서울 종로구 대학로 104": ["104 Daehak-ro, Jongno-gu, Seoul", "ソウル市 鍾路区 大学路104", "首尔钟路区大学路104号", "首爾鐘路區大學路104號"],
+    "서울 종로구 삼청로 30": ["30 Samcheong-ro, Jongno-gu, Seoul", "ソウル市 鍾路区 三清路30", "首尔钟路区三清路30号", "首爾鐘路區三清路30號"],
+  };
+  for (const place of [...Object.values(nearby.info), ...(tours?.places || [])]) {
+    const readings = addressReadings[place.address];
+    if (readings) place.localAddress = L(place.address, ...readings);
+  }
   delete window.EXTAY_DONGDAEMUN_DATA_TEXT;
 })();

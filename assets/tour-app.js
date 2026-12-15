@@ -34,7 +34,7 @@
     return DATA.places.filter(place => {
       if (category !== 'all' && category !== place.category) return false;
       if (!term) return true;
-      const fields = [place.name, place.address, place.area, place.query, place.text, place.travel,
+      const fields = [place.name, place.address, place.localAddress || place.address, place.area, place.query, place.text, place.travel,
         place.tags, categoryLabels.get(place.category)];
       return normalize(fields.flatMap(field => typeof field === 'string' ? field : Object.values(field)).join('|')).includes(term);
     });
@@ -49,8 +49,8 @@
     const link = (url, label) => `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)}<span aria-hidden="true">↗</span></a>`;
     const zoom = local('사진 확대','Enlarge photo','写真を拡大','放大照片','放大照片');
     const map = local('네이버 지도','Naver Map','NAVERマップ','NAVER地图','NAVER地圖');
-    const from = local('숙소에서 길찾기','Directions from the stay','宿からのルート','从住宿出发导航','從住宿出發導航');
-    const details = local('주소 · 영업정보','Address & opening information','住所・営業情報','地址与营业信息','地址與營業資訊');
+    const from = local('숙소에서 길찾기','Directions from EXTAY','宿からのルート','从住宿出发导航','從住宿出發導航');
+    const details = local('주소 · 영업정보','Address & hours','住所・営業情報','地址与营业信息','地址與營業資訊');
     const hours = local('지도에서 당일 영업시간과 휴무를 확인해 주세요.','Check today’s opening hours and closures on the map.','当日の営業時間・休業は地図でご確認ください。','请在地图确认当天营业时间及休息日。','請在地圖確認當天營業時間及公休日。');
     const tip = local('숙소에서 ','From the hotel · ','宿から','从住宿出发，','從住宿出發，');
     return `<article class="discovery-item" tabindex="-1" data-place-id="${esc(place.id)}"${hidden ? ' hidden' : ''}>
@@ -68,7 +68,7 @@
       <details class="place-details">
         <summary>${details}</summary>
         <dl class="place-facts">
-          <div><dt>${local('주소','Address','住所','地址','地址')}</dt><dd lang="ko">${esc(place.address)}</dd></div>
+          <div><dt>${local('주소','Address','住所','地址','地址')}</dt><dd>${lang() !== 'ko' && place.localAddress ? esc(t(place.localAddress)) : ''}<span lang="ko">${esc(place.address)}</span></dd></div>
           <div><dt>${local('방문 팁','Before you go','訪問のヒント','出发前参考','出發前參考')}</dt><dd>${tip}${esc(t(place.travel))}</dd></div>
           <div><dt>${local('영업 · 운영 안내','Hours & availability','営業・開館情報','营业·开放信息','營業・開放資訊')}</dt><dd>${hours}</dd></div>
         </dl>
@@ -80,7 +80,7 @@
 
   function renderCards() {
     const list = filtered();
-    $('#tourCount').textContent = `${String(list.length).padStart(2,'0')} / ${DATA.places.length} PLACES`;
+    $('#tourCount').textContent = `${String(list.length).padStart(2,'0')} / ${DATA.places.length} ${local('명소','places','スポット','景点','景點')}`;
     $('#tourCards').innerHTML = list.map((place,i) => card(place, i >= visibleCount)).join('');
     $('#toursEmpty').hidden = list.length > 0;
     updateMore(list.length);

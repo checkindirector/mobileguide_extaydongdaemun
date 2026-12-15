@@ -76,7 +76,7 @@ function knowledge(language) {
   }
   add('Food and cafés', nearby.summary, nearby.hoursNote);
   for (const p of nearby.places) add('Dining', p.name, p.name.ko, p.category, p.walk, p.text, p.tags, nearby.info[p.id]);
-  for (const p of tours.places) add('Sight', p.name, p.name.ko, p.area, p.address, p.travel, p.text, p.tags);
+  for (const p of tours.places) add('Sight', p.name, p.name.ko, p.area, p.address, p.localAddress, p.travel, p.text, p.tags);
   for (const c of tours.courses) {
     const stops = c.stops.map(id => tours.places.find(p => p.id === id));
     add('Itinerary', c.name, c.meta, stops.map((p,i) =>
@@ -150,7 +150,7 @@ function fallback(message, language) {
   for (const p of [...pages.nearby.places,...tours.places]) {
     if ([p.name.ko,t(p.name)].some(name=>q.includes(normalize(name)))) {
       const info = pages.nearby.info[p.id];
-      return [t(p.name),t(p.text),t(p.travel || p.walk),p.address || info?.address,t(info?.hours)].filter(Boolean).join('\n');
+      return [t(p.name),t(p.text),t(p.travel || p.walk),t(p.localAddress || info?.localAddress) || p.address || info?.address,t(info?.hours)].filter(Boolean).join('\n');
     }
   }
   return '';
