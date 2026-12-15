@@ -12,7 +12,7 @@
     naver: 'https://map.naver.com/p/entry/place/1927545036',
     google: 'https://www.google.com/maps?cid=4302861184030308913',
   };
-  const contact = L('문의는 예약하신 플랫폼의 메시지로 보내 주세요.', 'For help, message us through the platform you booked with.', 'お問い合わせはご予約先のメッセージからお送りください。', '如需帮助，请通过预订平台发送消息。', '如需協助，請透過訂房平台傳送訊息。');
+  const contact = L('예약하신 플랫폼의 메시지로 익스테이 매니저에게 문의해 주세요.', 'Message the EXTAY manager through the platform you booked with.', 'ご予約サイトのメッセージからEXTAYのマネージャーにお問い合わせください。', '请通过预订平台的消息功能联系 EXTAY 经理。', '請透過訂房平台的訊息功能聯絡 EXTAY 經理。');
   const network = '[EXTAY]_WIFI';
   const wifiHelp = L('Wi-Fi 비밀번호는 예약 메시지에서 확인해 주세요.', 'Check your booking message for the Wi-Fi password.', 'Wi-Fiのパスワードは予約メッセージでご確認ください。', '请在预订消息中查看 Wi-Fi 密码。', '請在訂房訊息中查看 Wi-Fi 密碼。');
   const editorial = {
