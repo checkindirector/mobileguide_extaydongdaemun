@@ -1118,6 +1118,7 @@ function renderDeviceGuide(root, guides, sharedSteps, selection) {
       position.textContent = mark+' · '+(i+1)+' / '+count;
       caption.textContent = photos[i][1];
       renderPanelKey($('.panel-key',content), slides[i].keys);
+      positionLauncher();
       credit.hidden = !slides[i].source;
       if (slides[i].source) credit.querySelector('a').href = slides[i].source;
       else credit.querySelector('a').removeAttribute('href');
@@ -1441,6 +1442,15 @@ function positionLauncher() {
     const rects = actions.map(el => el.getBoundingClientRect())
       .filter(rect => rect.right > left && rect.top < bottom && rect.bottom > bottom - 180)
       .sort((a, b) => b.bottom - a.bottom);
+    // The floating chat button must leave room for the key and carousel arrows.
+    const manual = $('.screen.active .manual-content');
+    if (manual && $$('.panel-key:not([hidden]), .manual-switch, .manual-zoom', manual).some(el => {
+      const r = el.getBoundingClientRect();
+      return r.right > left && r.top < bottom && r.bottom > bottom - 90;
+    })) {
+      launcher.classList.add('covers-album');
+      return;
+    }
     let lift = 0;
     for (const rect of rects) {
       if (rect.bottom > bottom - lift - 52 && rect.top < bottom - lift) {
