@@ -48,6 +48,19 @@ test('the browser loads the facility deck before the UI and all pictures are loc
   for (const name of fs.readdirSync(path.join(root,'assets/images/rooms'))) {
     if (/^[0-9]{3}\.webp$/.test(name)) assert.ok(visibleRooms.has(path.parse(name).name),name);
   }
+  // Every space in the Drive set should be reachable from an album or a guest guide.
+  const spaces = new Set([
+    ...data.galleryCategories.filter(group=>['lounge','facilities','exterior'].includes(group.id))
+      .flatMap(group=>group.items.map(([url])=>url)),
+    ...slides.map(s=>s.image)
+  ]);
+  for (const name of fs.readdirSync(path.join(root,'assets/images/spaces'))) {
+    if (name.endsWith('.webp')) assert.ok(spaces.has('/assets/images/spaces/'+name),name);
+  }
+  for (const file of ['laundry.webp','kiosk.webp','lounge.webp']) {
+    assert.ok(spaces.has('/assets/images/'+file),file);
+  }
+  for (const file of spaces) assert.ok(fs.statSync(path.join(root,file)).isFile(),file);
   for (const slide of slides) {
     assert.ok(fs.statSync(path.join(root,slide.image)).size > 2000);
     for (const language of Object.keys(languages)) {
@@ -57,6 +70,25 @@ test('the browser loads the facility deck before the UI and all pictures are loc
     }
   }
 });
+test('the check-in card and concierge give the same delivery time without publishing a code', () => {
+  for (const [lang, question] of Object.entries({
+    ko:'개인 출입번호는 언제 오나요?', en:'When do I get my access code?',
+    ja:'入館コードはいつ届きますか', zh:'门禁密码什么时候发？', 'zh-TW':'何時會收到門禁密碼？'
+  })) {
+    const response = fallback(question,lang);
+    assert.match(response, /15:00/);
+    assert.doesNotMatch(response, /\d{4,}/);
+    assert.ok(knowledge(lang).includes(response));
+  }
+  assert.doesNotMatch(fallback('Wi-Fi 비밀번호는 언제 오나요?', 'ko'), /15:00|출입번호/);
+  assert.match(fallback('종량제 봉투는 어디서 받나요?', 'ko'), /예약 플랫폼/);
+  assert.match(fallback('분리수거 시간', 'ko'), /11:00~15:00/);
+  assert.match(fallback('건조기가 멈췄어요', 'ko'), /키오스크/);
+  assert.match(fallback('The dryer stopped', 'en'), /kiosk/);
+  assert.match(fallback('짐이 많은데 엘리베이터가 있나요?', 'ko'), /6번 출구.*4층/);
+  assert.match(fallback('객실이 몇 개인가요?', 'ko'), /11객실.*44명/);
+});
+
 test('facility answers use the right appliance and exclude example product codes', () => {
   for (const language of Object.keys(languages)) {
     assert.doesNotMatch(knowledge(language),/SQ07GA3WBS|undefined|\[object Object\]/);

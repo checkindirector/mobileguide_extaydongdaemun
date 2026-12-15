@@ -89,6 +89,13 @@
   const checkin = L('체크인', 'Check-in', 'チェックイン', '入住', '入住');
   const checkout = L('체크아웃', 'Check-out', 'チェックアウト', '退房', '退房');
   const self = L('키오스크 셀프 체크인', 'Self check-in kiosk', 'キオスクでセルフチェックイン', '自助机办理入住', '自助機辦理入住');
+  const entryNotice = L(
+    '개인 출입번호는 체크인 당일 15:00에 전달됩니다. 예약 메시지를 확인해 주세요.',
+    'Your personal entry code is sent at 15:00 on check-in day. Check your booking messages.',
+    '個別の入館コードはチェックイン当日の15:00に届きます。予約メッセージをご確認ください。',
+    '个人门禁密码将于入住当天15:00发送，请查看预订消息。',
+    '個人門禁密碼將於入住當天15:00傳送，請查看訂房訊息。'
+  );
   const checkinSummary = L('15:00부터 4층 키오스크에서 셀프 체크인하세요. 예약자 이름은 예약 내역과 동일하게 입력해 주세요.', 'From 15:00, use the fourth-floor kiosk. Enter the guest name exactly as it appears on your reservation.', '15:00以降、4階のキオスクでお手続きください。予約と同じ氏名を入力してください。', '15:00起可在4楼自助机办理入住。请输入与预订记录完全一致的姓名。', '15:00 起可在4樓自助機辦理入住。請輸入與訂房紀錄完全相同的姓名。');
   const checkoutSummary = L('11:00까지 키오스크에서 체크아웃을 선택하고 객실 카드키를 키오스크 하단에 반납하세요.', 'By 11:00, select Check-out on the kiosk and return the key card in the slot below.', '11:00までにキオスクでチェックアウトを選び、下部の返却口にカードキーをお返しください。', '请在11:00前在自助机选择退房，并将房卡归还至下方回收口。', '請在11:00前於自助機選擇退房，並將房卡投入下方回收口。');
   const luggage = L('입·퇴실 당일 무료. 104호 앞 짐 보관소를 이용해 주세요.', 'Free on arrival and departure days. Use the luggage area in front of Room 104.', '到着日・出発日のみ無料。104号室前の荷物置き場をご利用ください。', '入住及退房当天免费。请使用104号房门前的行李寄存处。', '入住及退房當天免費。請使用104號房門前的行李寄放區。');
@@ -104,7 +111,7 @@
       title: checkin, summary: checkinSummary, kioskImage: image('kiosk.webp'),
       sections: [
         { title: helpTitle, body: contact },
-        { title: self, steps: list(checkinSummary,
+        { title: self, steps: list(checkinSummary, entryNotice,
           L('화면 안내에 따라 객실 카드키를 수령하세요. 분실한 카드키는 재발급되지 않으니 보관에 유의해 주세요.', 'Follow the screen to collect your key card. Keep it safe because lost cards cannot be reissued.', '画面の指示に従ってカードキーをお受け取りください。紛失時は再発行できません。', '请按屏幕指示领取房卡。房卡遗失后无法补发，请妥善保管。', '請依螢幕指示領取房卡。房卡遺失後無法補發，請妥善保管。'),
           L('얼리 체크인은 불가합니다.', 'Early check-in is unavailable.', 'アーリーチェックインはできません。', '无法提前入住。', '無法提早入住。')) },
       ],
@@ -184,7 +191,34 @@
     },
   };
 
+  // Read guest-facing details from the same records as the pages, online and offline.
+  function stayAnswer(question, language) {
+    const q = question.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
+    const t = value => value[language] || value.ko;
+    if (!/wifi|와이파이|무선인터넷|无线网络|無線網路/.test(q) &&
+        /출입(번호|비밀|코드|비번)|현관(문)?(비밀|비번|번호)|입실(코드|비번)|entrycode|accesscode|doorcode|doorpin|入館コード|入室コード|暗証番号|门禁密码|門禁密碼|入户密码|入門密碼/.test(q)) {
+      return t(entryNotice);
+    }
+    if (/(세탁기|건조기|워시타워).*(고장|오류|멈|안돌|안돼|안되|물이고)|(?:washer|dryer|laundrymachine).*(brok|stuck|stopp|notwork|wontstart|error)|(?:洗濯機|乾燥機|洗衣机|洗衣機|烘干机|烘乾機).*(止ま|故障|動かな|停|坏|壞)/.test(q)) {
+      return t(pages.laundry.sections[0].steps)[0];
+    }
+    if (/종량제|쓰레기봉투|음식물쓰레기|foodwaste|(?:trash|rubbish|garbage)bag|ごみ袋|ゴミ袋|生ごみ|垃圾袋|厨余|廚餘/.test(q)) {
+      return t(pages.trash.sections[0].steps)[2];
+    }
+    if (/분리배출|분리수거|쓰레기배출|쓰레기버|wastedisposal|recycling|garbagedisposal|ごみの分別|ゴミの分別|垃圾分类|垃圾分類/.test(q)) {
+      return t(pages.trash.sections[0].steps).join(' ');
+    }
+    if (/숙소전체정원|전체객실수|객실수$|객실이?(총)?몇개|방이?(총)?몇개|숙소최대인원|숙소전체최대|총몇명까지|totalrooms|howmanyrooms|numberofrooms|客室数|客室は何室|多少间客房|多少間客房|总房间数|總房間數/.test(q)) {
+      return t(roomsCount);
+    }
+    if (!/공항|airport|空港|机场|機場/.test(q) && /엘리베이터|엘레베이터|승강기|짐이?많|큰캐리어|숙소찾아|택시하차|숙소입구|건물입구|elevator|heavyluggage|bigluggage|taxidropoff|buildingentrance|エレベーター|大きな荷物|电梯|電梯|大件行李/.test(q)) {
+      return pages.transport.walk.map(step => t(step.body)).join(' ');
+    }
+    return '';
+  }
+
   window.EXTAY_DONGDAEMUN_DATA = {
+    stayAnswer,
     brand, address, station, maps, contact, pages, roomsCount, editorial, towelGuide,
     heroSubtitle: 'A TRAVEL TO EXPERIENCE ENJOY',
     homeGallery: [[image('rooms/017.webp'), room], [image('rooms/012.webp'), bed], [image('rooms/003.webp'), vanity]],

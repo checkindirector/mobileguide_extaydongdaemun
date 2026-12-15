@@ -117,7 +117,7 @@ function fallback(message, language) {
   const exact = guide.faqs.find(([question]) => normalize(t(question)) === q);
   if (exact) return t(exact[1]);
   if (/wifi|와이파이|무선인터넷|無線網路|无线网络/.test(q)) return t(pages.wifi.summary);
-  const tip = guide.equipmentAnswer(message,language);
+  const tip = guide.stayAnswer(message,language) || guide.equipmentAnswer(message,language);
   if (tip) return tip;
   if (language === 'ko') {
     const matches = matchingTopics(message);
