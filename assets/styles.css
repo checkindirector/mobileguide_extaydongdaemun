@@ -2764,7 +2764,7 @@ body.is-tours .app { overflow:clip; }
   padding: 0; margin: 0; scroll-snap-align: start; scroll-snap-stop: always;
 }
 .equipment-picture {
-  display: flex; position: relative; width: 100%; aspect-ratio: 1.54; align-items: center;
+  display: flex; position: relative; width: 100%; aspect-ratio: 1.34; align-items: center;
   justify-content: center; cursor: zoom-in; background: white; border: 1px solid var(--line);
   border-radius: 12px; overflow: hidden; padding: 0; color: var(--signature);
 }
@@ -2781,7 +2781,7 @@ body.is-tours .app { overflow:clip; }
   border-radius: 6px; padding: 4px 7px; background: var(--background);
 }
 .equipment-picture.on-site > span { color: white; background: #271d19cf; }
-.equipment-picture .mi { font-size: 15px; }
+.equipment-picture svg { flex: none; }
 .equipment-slide figcaption {
   display: flex; flex: 1; align-items: flex-start; flex-direction: column; padding: 15px 2px 0;
   text-align: left; color: var(--signature); overflow-wrap: anywhere;

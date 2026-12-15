@@ -1005,7 +1005,7 @@ function equipmentCarousel(slides, title) {
         return `<figure class="equipment-slide" aria-label="${i+1} / ${slides.length}">
           <button class="equipment-picture${slide.source ? '' : ' on-site'}" type="button" data-equipment-index="${i}" aria-label="${label} · ${zoom}">
             <img src="${esc(slide.image)}" alt="${label}" draggable="false" decoding="async">
-            <span><span class="mi" aria-hidden="true">zoom_in</span>${zoom}</span>
+            <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6m-3-3v6"/></svg>${zoom}</span>
           </button>
           <figcaption>
             <h4>${label}</h4><p>${esc(t(slide.copy))}</p>

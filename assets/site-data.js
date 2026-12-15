@@ -110,7 +110,7 @@
     checkout: {
       title: checkout, summary: checkoutSummary,
       sections: [{ title: L('퇴실 전 확인', 'Before you leave', '出発前の確認', '退房前', '退房前'), steps: list(
-        L('사용한 수건은 객실의 타월 수거함에, 쓰레기는 객실의 쓰레기통에 넣어 주세요.', 'Put used towels in the room’s towel hamper and rubbish in the room bin.', '使用済みタオルは客室の回収かごへ、ごみは客室のごみ箱へ入れてください。', '请将用过的毛巾放进回收篮，垃圾放进客房垃圾桶。', '請將用過的毛巾放進回收籃，垃圾放進客房垃圾桶。'),
+        L('사용한 수건과 침구는 객실 내 타월 수거함에, 쓰레기는 쓰레기통에 넣어 주세요.', 'Place used towels and bed linen in the room’s towel hamper and rubbish in the bin.', '使用済みのタオルとリネンは客室のタオル回収かごに、ごみはごみ箱に入れてください。', '请将用过的毛巾和床上用品放进客房的毛巾回收篮，垃圾放进垃圾桶。', '請將用過的毛巾和寢具放進客房的毛巾回收籃，垃圾放進垃圾桶。'),
         L('공용 라운지에서 사용한 물품은 제자리에 두고 객실 에어컨을 끈 뒤 창문과 문을 닫아 주세요.', 'Return shared lounge items, switch off the air conditioner and close your window and door.', 'ラウンジの備品は元に戻し、エアコンを切って窓とドアを閉めてください。', '请归还休息区物品，关闭空调并关好门窗。', '請將休息區物品歸位、關閉冷氣並關好門窗。'),
         L('레이트 체크아웃은 불가합니다.', 'Late check-out is unavailable.', 'レイトチェックアウトはできません。', '无法延迟退房。', '無法延後退房。')) }],
     },
