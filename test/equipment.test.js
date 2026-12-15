@@ -20,7 +20,7 @@ test('the browser loads the facility deck before the UI and all pictures are loc
   }
   const decks = scope.window.EXTAY_DONGDAEMUN_DATA.equipment;
   const slides = Object.values(decks).flat();
-  assert.equal(slides.length,22);
+  assert.equal(slides.length,24);
   const groups=scope.window.EXTAY_DONGDAEMUN_DATA.equipmentGroups;
   assert.deepEqual([...groups.lounge], ['microwave','water','fridge']);
   assert.deepEqual([...groups.laundry], ['wash','dry']);
@@ -38,7 +38,16 @@ test('the browser loads the facility deck before the UI and all pictures are loc
     } else assert.equal(sources.length,0);
   }
   assert.equal(slides.filter(s=>s.source).length,8);
-  assert.equal(new Set(slides.map(s=>s.image)).size,21);
+  assert.equal(new Set(slides.map(s=>s.image)).size,23);
+  const data = scope.window.EXTAY_DONGDAEMUN_DATA;
+  const visibleRooms = new Set([
+    ...data.roomTypes.flatMap(r => [...r.photos, ...r.vanity]),
+    ...[...data.homeGallery.map(h => h[0]), ...slides.map(s => s.image)]
+      .filter(url => url.includes('/rooms/')).map(url => path.parse(url).name)
+  ]);
+  for (const name of fs.readdirSync(path.join(root,'assets/images/rooms'))) {
+    if (/^[0-9]{3}\.webp$/.test(name)) assert.ok(visibleRooms.has(path.parse(name).name),name);
+  }
   for (const slide of slides) {
     assert.ok(fs.statSync(path.join(root,slide.image)).size > 2000);
     for (const language of Object.keys(languages)) {

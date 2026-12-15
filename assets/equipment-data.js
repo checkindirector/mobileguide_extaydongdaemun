@@ -39,7 +39,10 @@
         L("벽걸이 TV를 향해 리모컨의 전원 버튼을 한 번 누르세요.", "Point the remote at the wall-mounted TV and press Power once.", "壁掛けテレビに向けてリモコンの電源ボタンを一度押します。", "将遥控器对准壁挂电视，按一下电源键。", "將遙控器對準壁掛電視，按一下電源鍵。")),
       slide('rooms/011.webp',
         L("리모컨이 작동하지 않을 때", "If the remote does not respond", "リモコンが反応しないとき", "遥控器无反应时", "遙控器沒有反應時"),
-        L("TV 아래쪽을 가리는 물건을 치우고 리모컨 건전지의 ＋, − 방향을 확인하세요.", "Clear the area below the TV and check the + and − markings on the remote batteries.", "テレビ下部の障害物を取り除き、リモコンの電池の＋と−を確認します。", "移开电视下方的遮挡物，检查遥控器电池的正负极。", "移開電視下方的遮擋物，檢查遙控器電池的正負極。"))
+        L("TV 아래쪽을 가리는 물건을 치우고 리모컨 건전지의 ＋, − 방향을 확인하세요.", "Clear the area below the TV and check the + and − markings on the remote batteries.", "テレビ下部の障害物を取り除き、リモコンの電池の＋と−を確認します。", "移开电视下方的遮挡物，检查遥控器电池的正负极。", "移開電視下方的遮擋物，檢查遙控器電池的正負極。")),
+      slide('rooms/015.webp',
+        L("테이블 옆 벽걸이 TV", "TV by the table", "テーブル横のテレビ", "餐桌旁的壁挂电视", "餐桌旁的壁掛電視"),
+        L("밤 10시 이후에는 옆 객실을 위해 TV 음량을 낮춰 주세요.", "Please keep the TV volume low after 10 pm for guests next door.", "22時以降はお隣の客室に配慮し、音量を下げてください。", "晚上10点后请调低电视音量，以免打扰邻房。", "晚上10點後請調低電視音量，以免打擾鄰房。"))
     ],
     facilities: [
       slide('spaces/bathroom.webp',
@@ -50,7 +53,10 @@
         L("변기 옆 분사기는 욕실 청소용입니다. 비데로 사용하지 마세요.", "The sprayer by the toilet is for cleaning the bathroom. Do not use it as a bidet.", "トイレ横のスプレーは掃除用です。ビデとして使わないでください。", "马桶旁的喷枪仅用于清洁浴室，请勿用作冲洗器。", "馬桶旁的噴槍僅供清潔浴室，請勿作為免治沖洗器。")),
       slide('guides/hair-dryer.webp',
         L("헤어드라이어", "Hair dryer", "ドライヤー", "吹风机", "吹風機"),
-        L("모든 객실에 드라이어가 있습니다. 22시 이후에는 사용을 자제해 주세요.", "Every room has a hair dryer. Please avoid using it after 10 pm.", "全室にドライヤーがあります。22時以降のご使用はお控えください。", "每间客房均配有吹风机。22点后请尽量不要使用。", "每間客房均備有吹風機。22點後請盡量避免使用。"))
+        L("모든 객실에 드라이어가 있습니다. 22시 이후에는 사용을 자제해 주세요.", "Every room has a hair dryer. Please avoid using it after 10 pm.", "全室にドライヤーがあります。22時以降のご使用はお控えください。", "每间客房均配有吹风机。22点后请尽量不要使用。", "每間客房均備有吹風機。22點後請盡量避免使用。")),
+      slide('rooms/014.webp',
+        L("세면대와 창가 화장대", "Basin and window-side vanity", "洗面台と窓際の化粧台", "洗手台和窗边梳妆台", "洗手台和窗邊梳妝台"),
+        L("세면대 옆에 드라이어가 보이지 않으면 창가 화장대 옆을 확인해 주세요.", "If the dryer is not by the sink, look beside the vanity near the window.", "洗面台にドライヤーがない場合は、窓際の化粧台の横をご確認ください。", "若洗手台旁没有吹风机，请查看窗边梳妆台的侧面。", "若洗手台旁沒有吹風機，請查看窗邊梳妝台的側面。"))
     ],
     microwave: [
       slide('guides/microwave-unit.webp',
@@ -121,7 +127,7 @@
     if (/전자레인지|전자렌지|microwave|電子レンジ|微波[炉爐]/.test(q)) return steps('microwave');
     if (/정수기|waterdispenser|waterpurifier|浄水器|饮水机|飲水機/.test(q)) return steps('water');
     if (/냉장|냉동|fridge|freezer|refrigerator|冷蔵庫|冷凍庫|冰箱/.test(q)) return steps('fridge');
-    if (/헤어드라이|hairdryer|ドライヤー|吹风机|吹風機/.test(q)) return read(g.facilities[2]);
+    if (/헤어드라이|hairdryer|ドライヤー|吹风机|吹風機/.test(q)) return g.facilities.slice(2).map(read).join(' ');
     if (/건조기|세탁기|세탁방법|laundry|washer|dryer|洗濯|乾燥機|洗衣|烘[干乾]/.test(q)) {
       if (/건조기|dryer|乾燥機|烘[干乾]/.test(q)) return steps('dry');
       return steps('wash');
