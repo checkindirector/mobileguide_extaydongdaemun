@@ -2742,63 +2742,46 @@ body.is-tours .app { overflow:clip; }
 .sights-directory :is(a,summary,button):focus-visible { outline:2px solid var(--signature); outline-offset:2px; }
 .sights-directory .discovery-item :is(a,summary,button) { scroll-margin-top:calc(200px + var(--safe-top)); }
 
-/* Keep the site carousel independent of the room-gallery gestures. */
-.facility-sheet .equipment { min-width: 0; padding-bottom: 15px; border-bottom: 1px solid var(--line); }
-.equipment-tools { display: flex; align-items: center; gap: 2px; padding: 6px 0; color: var(--signature); }
-.equipment-tools > span { flex: 1; min-width: 0; font-size: 13px; line-height: 1.4; font-weight: 700; }
-.equipment-tools button {
-  width: 44px; height: 44px; flex: none; display: grid; place-items: center;
-  background: var(--background); color: inherit; border: none; border-radius: 50%; padding: 0;
+/* Device tabs and photo guides shared with the Chungmuro layout. */
+.manual-picks { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; margin:14px 0; }
+.manual-picks button {
+  padding:9px 5px; min-height:46px; border-radius:8px; background:var(--bg); color:var(--secondary);
+  border:1px solid var(--line); font-size:15px; font-weight:750; line-height:1.3; overflow-wrap:anywhere;
 }
-.equipment-tools button:active { background: var(--accent); }
-.equipment-tools .mi { font-size: 21px; }
-.equipment-tools output { min-width: 58px; text-align: center; font: 700 13px/1.2 'Oxanium', sans-serif; }
-.equipment-track {
-  display: flex; width: 100%; overflow-x: auto; overscroll-behavior-x: contain;
-  scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch;
-  touch-action: pan-y pan-x pinch-zoom;
+.manual-picks button[aria-pressed=true] { background:var(--quick-gold); color:var(--ink); border-color:var(--quick-gold); }
+.manual-content { margin:14px 0; }
+.manual-gallery { border:1px solid var(--line); border-radius:12px; overflow:hidden; background:#fff; }
+.manual-track { display:flex; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; overscroll-behavior-x:contain; }
+.manual-track::-webkit-scrollbar { display:none; }
+.manual-track .manual-image {
+  display:grid; place-items:center; position:relative; isolation:isolate; overflow:hidden;
+  flex:0 0 100%; width:100%; min-width:0; aspect-ratio:1.44; scroll-snap-align:start; scroll-snap-stop:always;
+  border:0; padding:0; background:#fff; cursor:zoom-in; color:var(--secondary);
 }
-.equipment-track::-webkit-scrollbar { display: none; }
-.equipment-slide {
-  flex: 0 0 100%; min-width: 0; align-self: stretch; display: flex; flex-direction: column;
-  padding: 0; margin: 0; scroll-snap-align: start; scroll-snap-stop: always;
+.manual-image img { position:absolute; inset:0; display:block; width:100%; height:100%; object-fit:cover; user-select:none; -webkit-user-drag:none; }
+.manual-climate img, .manual-tv img, .manual-facilities img, .manual-diagram img, .manual-wash img, .manual-dry img, .manual-fridge img, .manual-water img, .manual-microwave img {
+  object-fit:contain;
 }
-.equipment-picture {
-  display: flex; position: relative; width: 100%; aspect-ratio: 1.34; align-items: center;
-  justify-content: center; cursor: zoom-in; background: white; border: 1px solid var(--line);
-  border-radius: 12px; overflow: hidden; padding: 0; color: var(--signature);
-}
-.equipment-picture img {
-  display: block; position: absolute; inset: 0; width: 100%; height: 100%;
-  padding: 10px 8px 31px; object-fit: contain; user-select: none; -webkit-user-drag: none;
-}
-.equipment-picture.on-site img { padding: 0; object-fit: cover; }
-.equipment-picture.on-site img[src$="laundry.webp"] { object-position: center 52%; }
-.equipment-picture.on-site img[src$="006.webp"] { object-position: center top; }
-.equipment-picture > span {
-  position: absolute; bottom: 6px; right: 7px; display: inline-flex; align-items: center;
-  gap: 4px; font-size: 11px; font-weight: 700; line-height: 1.35;
-  border-radius: 6px; padding: 4px 7px; background: var(--background);
-}
-.equipment-picture.on-site > span { color: white; background: #271d19cf; }
-.equipment-picture svg { flex: none; }
-.equipment-slide figcaption {
-  display: flex; flex: 1; align-items: flex-start; flex-direction: column; padding: 15px 2px 0;
-  text-align: left; color: var(--signature); overflow-wrap: anywhere;
-}
-.equipment-slide h4 { margin: 0 0 6px; font-size: 18px; line-height: 1.35; font-weight: 800; text-wrap: balance; }
-.equipment-slide p { color: var(--ink); font-size: 15px; line-height: 1.65; margin: 0 0 5px; text-wrap: pretty; }
-.equipment-slide a, .equipment-slide small {
-  margin-top: auto; display: inline-flex; align-items: center; gap: 4px;
-  min-height: 36px; color: var(--secondary); font-size: 12px; line-height: 1.5; font-weight: 600;
-}
-.equipment-slide a { text-decoration: underline; text-underline-offset: 3px; }
-.equipment-indicator { display: flex; gap: 5px; margin-top: 4px; }
-.equipment-indicator i { flex: 1; height: 4px; background: var(--line); border-radius: 4px; }
-.equipment-indicator i.active { background: var(--accent); }
-.equipment .equipment-note { color: var(--secondary); font-size: 12px; line-height: 1.55; margin: 12px 0 0; }
-.equipment :focus-visible { outline: 2px solid var(--signature); outline-offset: -2px; }
-@media (max-width: 359px) {
-  .equipment-tools output { min-width: 50px; font-size: 12px; }
-  .equipment-tools > span { font-size: 12px; }
-}
+.manual-diagram img { padding:10px; }
+.manual-image .manual-zoom { display:grid; place-items:center; position:absolute; right:7px; bottom:7px; width:30px; height:30px; background:rgba(255,255,255,.94); border-radius:50%; font-size:20px; box-shadow:0 1px 5px #0002; }
+.manual-switch { display:grid; grid-template-columns:44px 1fr 44px; align-items:center; padding:5px 2px; background:var(--bg); color:var(--secondary); text-align:center; }
+.manual-switch button { width:44px; height:44px; display:grid; place-items:center; color:inherit; border:0; background:transparent; border-radius:50%; }
+.manual-switch button:active { background:var(--line); }
+.manual-switch .mi { font-size:24px; }
+.manual-switch strong,.manual-switch div span { display:block; line-height:1.4; }
+.manual-switch div span { font-size:12px; font-weight:700; line-height:1.6; color:var(--secondary); font-variant-numeric:tabular-nums; }
+.manual-switch strong { font-size:14px; word-break:keep-all; overflow-wrap:anywhere; }
+.manual-hint { color:#62605e; text-align:center; margin:9px auto 3px; font-size:13px; line-height:1.5; }
+.manual-source { border-top:1px solid var(--line); padding-top:11px; font-size:13px; line-height:1.5; color:#62605e; }
+.manual-source a { display:flex; align-items:center; min-height:44px; gap:4px; font-size:14px; color:var(--secondary); font-weight:700; text-decoration:underline; text-underline-offset:3px; }
+.manual-source .mi { font-size:16px; }
+.manual-content button:focus-visible,.manual-picks button:focus-visible {outline:2px solid var(--quick-gold);outline-offset:-3px}
+.manual-picks:has(> :nth-child(3)) { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.manual-picks:has(> :nth-child(3)) button { font-size:clamp(12px,3.55vw,15px); padding-inline:2px; word-break:keep-all; }
+.manual-content, .manual-gallery { min-width:0; }
+.manual-source[hidden] { display:none; }
+.manual-track { touch-action:pan-x pan-y pinch-zoom; }
+.manual-track .manual-image { aspect-ratio:1.36; }
+.manual-image img { -webkit-user-drag:none; }
+.manual-image .manual-zoom { pointer-events:none; }
+.manual-track .manual-image:focus-visible { outline-offset:-3px; }

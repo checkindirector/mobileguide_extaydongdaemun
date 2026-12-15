@@ -20,12 +20,27 @@ test('the browser loads the facility deck before the UI and all pictures are loc
   }
   const decks = scope.window.EXTAY_DONGDAEMUN_DATA.equipment;
   const slides = Object.values(decks).flat();
-  assert.equal(slides.length,17);
-  assert.equal(slides.filter(s=>s.source).length,10);
-  assert.equal(new Set(slides.map(s=>s.image)).size,17);
+  assert.equal(slides.length,22);
+  const groups=scope.window.EXTAY_DONGDAEMUN_DATA.equipmentGroups;
+  assert.deepEqual([...groups.lounge], ['microwave','water','fridge']);
+  assert.deepEqual([...groups.laundry], ['wash','dry']);
+  assert.deepEqual(Object.values(groups).flat().sort(),Object.keys(decks).sort());
+  for (const [device,photos] of Object.entries(decks)) {
+    assert.ok(photos.length >= 2);
+    assert.ok(!photos[0].source, device + ' must start with a real property photo');
+    const sources = photos.filter(x=>x.source).map(x=>x.source);
+    if (device==='microwave') {
+      assert.equal(sources.length,2);
+      for (const url of sources) assert.match(url,/^https:\/\/downloadcenter\.samsung\.com\/content\/UM\/.*MS23K3535AK_KO_230403\.pdf#page=(14|19)$/);
+    } else if (['climate','wash','dry'].includes(device)) {
+      assert.ok(sources.length>=1);
+      for (const url of sources) assert.match(url,/^https:\/\/www\.lge\.co\.kr\//);
+    } else assert.equal(sources.length,0);
+  }
+  assert.equal(slides.filter(s=>s.source).length,8);
+  assert.equal(new Set(slides.map(s=>s.image)).size,21);
   for (const slide of slides) {
     assert.ok(fs.statSync(path.join(root,slide.image)).size > 2000);
-    if (slide.source) assert.match(slide.source,/^https:\/\/www\.lge\.co\.kr\/support\/solutions-\d+$/);
     for (const language of Object.keys(languages)) {
       assert.ok(slide.label[language].trim());
       assert.ok(slide.copy[language].trim());
@@ -40,6 +55,10 @@ test('facility answers use the right appliance and exclude example product codes
   }
   assert.match(fallback('건조기 어떻게 써요?', 'ko'),/필터/);
   assert.match(fallback('전자레인지 있어요?', 'ko'),/포일/);
+  assert.match(fallback('세탁기는 어디서 켜나요?', 'ko'), /아래 줄/);
+  assert.match(fallback('건조기 이용 방법', 'ko'), /위 줄/);
+  assert.match(fallback('전자레인지 사용 방법', 'ko'), /시작\/\+30초/);
+  assert.doesNotMatch(fallback('전자레인지 모델명', 'ko'), /MS23|LG|삼성/);
   assert.match(fallback('주차 요금', 'ko'),/20,000/);
   assert.match(fallback('Where is the microwave?', 'en'),/microwave-safe/);
   assert.match(fallback('テレビが映らない', 'ja'),/電源/);

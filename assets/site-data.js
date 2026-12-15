@@ -64,6 +64,7 @@
       id: 'lounge', label: lounge,
       items: [
         space('lounge-wide', lounge), space('lounge-table', lounge),
+        space('lounge-counter', L('공용 라운지 주방', 'Lounge kitchenette', 'ラウンジのキッチン', '休息区厨房', '休息區廚房')),
         space('window-seats', L('라운지 창가 좌석', 'Lounge window seats', '窓際の席', '窗边座位', '窗邊座位')),
         [image('lounge.webp'), lounge],
       ],
@@ -74,6 +75,7 @@
         [image('kiosk.webp'), L('체크인 키오스크', 'Check-in kiosk', 'チェックイン機', '入住自助机', '入住自助機')],
         [image('laundry.webp'), L('공용 세탁시설', 'Laundry facilities', '共用ランドリー', '洗衣设施', '洗衣設施')],
         space('hallway', hall), space('floor-signs', hall), space('guest-floor', hall),
+        space('corridor-entry', hall), space('corridor-lounge', hall),
       ],
     },
     {

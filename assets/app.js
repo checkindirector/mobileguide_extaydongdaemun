@@ -985,68 +985,102 @@ function facilityItems() {
   };
 }
 
-function equipmentCarousel(slides, title) {
-  const swipe = phrase('좌우로 밀어 보기', 'Swipe left or right', '左右にスワイプ', '左右滑动查看', '左右滑動查看');
-  const zoom = phrase('누르면 확대', 'Tap to enlarge', 'タップで拡大', '点击放大', '點按放大');
-  const example = phrase('LG전자 공식 도해 예시', 'LG diagram example', 'LG公式図の例', 'LG 官方示意图', 'LG 官方示意圖');
-  const previous = phrase('이전 안내', 'Previous slide', '前の案内', '上一张', '上一張');
-  const next = phrase('다음 안내', 'Next slide', '次の案内', '下一张', '下一張');
-  const photoLabel = phrase('숙소 사진', 'On site', '館内写真', '实景照片', '實景照片');
-  return `<section class="equipment" aria-label="${esc(title)}">
-    <div class="equipment-tools">
-      <span>${swipe}</span>
-      <button type="button" data-shift="-1" aria-label="${previous}">${menuIcon('chevron_left','')}</button>
-      <output aria-live="polite" aria-atomic="true">01 / 0${slides.length}</output>
-      <button type="button" data-shift="1" aria-label="${next}">${menuIcon('chevron_right','')}</button>
-    </div>
-    <div class="equipment-track" tabindex="0" aria-label="${swipe}" role="group">
-      ${slides.map((slide,i) => {
-        const label = esc(t(slide.label));
-        return `<figure class="equipment-slide" aria-label="${i+1} / ${slides.length}">
-          <button class="equipment-picture${slide.source ? '' : ' on-site'}" type="button" data-equipment-index="${i}" aria-label="${label} · ${zoom}">
-            <img src="${esc(slide.image)}" alt="${label}" draggable="false" decoding="async">
-            <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6m-3-3v6"/></svg>${zoom}</span>
-          </button>
-          <figcaption>
-            <h4>${label}</h4><p>${esc(t(slide.copy))}</p>
-            ${slide.source ? `<a href="${esc(slide.source)}" target="_blank" rel="noopener noreferrer">${example} <span aria-hidden="true">↗</span></a>` : `<small>${photoLabel}</small>`}
-          </figcaption>
-        </figure>`;
-      }).join('')}
-    </div>
-    <div class="equipment-indicator" aria-hidden="true">${slides.map((_,i)=>`<i class="${i ? '' : 'active'}"></i>`).join('')}</div>
-    ${slides.some(s => s.source) ? `<p class="equipment-note">${phrase('기종에 따라 버튼 위치와 표시가 다를 수 있어요.', 'Buttons and displays may vary by model.', '機種によりボタンの位置や表示が異なります。', '按钮位置和显示内容可能因机型而异。','按鍵位置和顯示內容可能因機型而異。')}</p>` : ''}
-  </section>`;
-}
-
-function bindEquipment(panel, slides) {
-  const track = $('.equipment-track', panel);
-  const count = $('output', panel);
-  const marks = $$('.equipment-indicator i', panel);
-  const sync = () => {
-    if (!track.clientWidth) return;
-    const index = Math.max(0, Math.min(slides.length - 1, Math.round(track.scrollLeft / track.clientWidth)));
-    if (index === Number(track.dataset.index)) return;
-    track.dataset.index = index;
-    count.textContent = String(index + 1).padStart(2,'0') + ' / ' + String(slides.length).padStart(2,'0');
-    marks.forEach((mark,i) => mark.classList.toggle('active',i === index));
-  };
-  const move = delta => {
-    const index = (Number(track.dataset.index || 0) + delta + slides.length) % slides.length;
-    track.scrollTo({left: track.clientWidth * index, behavior: reduceMotion ? 'instant' : 'smooth'});
-  };
-  track.addEventListener('scroll', sync, {passive:true});
-  track.addEventListener('keydown', e => {
-    if ($('#imageLightbox').classList.contains('open') || !['ArrowLeft','ArrowRight'].includes(e.key)) return;
-    e.preventDefault();
-    if (document.activeElement !== track) track.focus({preventScroll:true});
-    move(e.key === 'ArrowRight' ? 1 : -1);
-  });
-  $$('[data-shift]',panel).forEach(button => button.onclick = () => move(Number(button.dataset.shift)));
-  const items = slides.map(slide => [slide.image, t(slide.label)]);
-  $$('[data-equipment-index]',panel).forEach((button,i) => {
-    button.onclick = () => openImageLightbox(...items[i],items,i);
-  });
+function renderDeviceGuide(root, guides, sharedSteps) {
+  const previous = phrase('이전 사진','Previous image','前の画像','上一张','上一張');
+  const next = phrase('다음 사진','Next image','次の画像','下一张','下一張');
+  const enlarge = phrase('크게 보기','Enlarge','拡大','放大','放大');
+  const manual = phrase('제조사 도해 보기','Manufacturer’s guide','メーカーの資料','厂商说明','廠商說明');
+  const example = phrase('제조사 예시로, 실제 버튼 위치는 다를 수 있어요.',
+    'Manufacturer example. Button positions may vary.',
+    'メーカーの例です。実際のボタンの位置は異なる場合があります。',
+    '厂商示意图，实际按键位置可能不同。','廠商示意圖，實際按鍵位置可能不同。');
+  const hint = phrase('좌우로 넘기거나 눌러서 확대하세요.','Swipe or tap to enlarge.',
+    '左右にスワイプ、タップで拡大。','左右滑动，点击放大。','左右滑動，點選放大。');
+  const nav = document.createElement('div');
+  nav.className = 'manual-picks';
+  const content = document.createElement('div');
+  content.className = 'manual-content';
+  if (guides.length > 1) {
+    nav.innerHTML = guides.map(d=>`<button type="button" data-manual="${d.id}">${esc(t(d.name))}</button>`).join('');
+    root.append(nav);
+    nav.onclick = e => {
+      const button = e.target.closest('[data-manual]');
+      if (button && button.getAttribute('aria-pressed') !== 'true') show(guides.find(d=>d.id===button.dataset.manual));
+    };
+  }
+  root.append(content);
+  function show(device) {
+    const {id, slides} = device;
+    const diagramLabel = phrase('공식 도해','guide','公式図','官方图示','官方圖示');
+    for (const b of nav.children) b.setAttribute('aria-pressed', String(b.dataset.manual === id));
+    const photos = slides.map(s=>[s.image,t(s.label)]);
+    const name = t(device.name);
+    const count = slides.length;
+    const arrows = (n,label,icon) => `<button type="button" data-turn="${n}" aria-label="${esc(label)}">${menuIcon(icon,'')}</button>`;
+    content.innerHTML = `
+      <div class="manual-gallery" role="group" aria-label="${esc(name)}">
+        <div class="manual-track">
+          ${slides.map(({image,label,source},i)=>`
+            <button type="button" class="manual-image ${source?'manual-diagram':''} manual-${id}" data-slide="${i}"
+              aria-label="${esc(t(label))} · ${esc(enlarge)}" tabindex="${i ? -1:0}">
+              <img src="${esc(image)}" alt="${esc(t(label))}" draggable="false" decoding="async">
+              <span class="manual-zoom" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg></span>
+            </button>`).join('')}
+        </div>
+        <div class="manual-switch">
+          ${arrows(-1,previous,'chevron_left')}
+          <div aria-live="polite" aria-atomic="true"><span></span><strong></strong></div>
+          ${arrows(1,next,'chevron_right')}
+        </div>
+      </div>
+      <p class="manual-hint">${esc(hint)}</p>
+      ${steps([...slides.map(s=>t(s.copy)), ...sharedSteps])}
+      <div class="manual-source"><span>${esc(example)}</span><a target="_blank" rel="noopener noreferrer">${esc(manual)} ↗</a></div>`;
+    const track = content.querySelector('.manual-track');
+    const credit = content.querySelector('.manual-source');
+    const position = content.querySelector('.manual-switch div span');
+    const caption = content.querySelector('.manual-switch strong');
+    let index = -1;
+    function update(i) {
+      if (index === i) return;
+      index = i;
+      const {source} = slides[i];
+      const brand = source ? new URL(source).hostname : '';
+      const provider = {'downloadcenter.samsung.com':'Samsung', 'www.lge.co.kr':'LG'}[brand] || '';
+      const mark = source ? (provider + ' ' + diagramLabel).trim() : phrase('숙소 사진','On site','現地写真','实拍','實拍');
+      position.textContent = mark+' · '+(i+1)+' / '+count;
+      caption.textContent = photos[i][1];
+      credit.hidden = !slides[i].source;
+      if (slides[i].source) credit.querySelector('a').href = slides[i].source;
+      else credit.querySelector('a').removeAttribute('href');
+      Array.from(track.children).forEach((button,n)=>{button.tabIndex=n===i?0:-1;});
+    }
+    const move = (delta,focus) => {
+      const i = (index+delta+count)%count;
+      if (focus) track.children[i].focus({preventScroll:true});
+      track.scrollTo({left:track.clientWidth*i,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+    };
+    update(0);
+    track.onscroll = () => {
+      if (track.clientWidth) update(Math.max(0, Math.min(count-1,Math.round(track.scrollLeft/track.clientWidth))));
+    };
+    track.onkeydown = e => {
+      if ($('#imageLightbox').classList.contains('open')) return;
+      if (e.key!=='ArrowLeft' && e.key!=='ArrowRight') return;
+      e.preventDefault();
+      move(e.key==='ArrowRight'?1:-1,true);
+    };
+    content.onclick = e => {
+      const turn = e.target.closest('[data-turn]');
+      if (turn) return move(Number(turn.dataset.turn), false);
+      const slide = e.target.closest('[data-slide]');
+      if (slide) {
+        const i = Number(slide.dataset.slide);
+        openImageLightbox(...photos[i],photos,i);
+      }
+    };
+  }
+  show(guides[0]);
 }
 
 function renderFacilityPanel(items = facilityItems()) {
@@ -1058,7 +1092,7 @@ function renderFacilityPanel(items = facilityItems()) {
     return;
   }
   const item = items[currentFacility];
-  const slides = D.equipment[currentFacility];
+  const devices = D.equipmentGroups[currentFacility];
   const index = facilityKeys.indexOf(currentFacility);
   const count = facilityKeys.length;
   const neighbor = (delta, icon) => {
@@ -1075,10 +1109,14 @@ function renderFacilityPanel(items = facilityItems()) {
     </nav>
     <article class="facility-sheet" aria-labelledby="facilityTitle">
       <header>${guideDrawing(currentFacility)}<h3 id="facilityTitle">${esc(item.title)}</h3></header>
-      ${slides ? equipmentCarousel(slides, item.title) : ''}
-      ${steps(item.steps)}
+      ${devices ? '' : steps(item.steps)}
     </article>`;
-  if (slides) bindEquipment(panel, slides);
+  if (devices) {
+    const guides = devices.map(id => ({
+      id, name: D.equipmentNames[id] || item.title, slides: D.equipment[id]
+    }));
+    renderDeviceGuide($('.facility-sheet', panel), guides, item.steps);
+  }
 }
 
 function renderGuides() {
