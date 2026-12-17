@@ -271,7 +271,6 @@
   }
 
   window.extayTours = {
-    routeFromStay(id, mode) { return routeUrl(placesById.get(id), mode); },
     render() {
       renderTours();
       renderHomeTours();

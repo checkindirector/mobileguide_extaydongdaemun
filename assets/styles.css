@@ -2910,3 +2910,13 @@ html:not([lang="ko"]) .driver-destination p > [lang="ko"] { margin-top:4px; font
   .event-card header { grid-template-columns:minmax(0,1fr) 28%; }
   .event-links a { font-size:13px; padding:8px 4px; }
 }
+.event-card .event-type span, .event-links a .mi { flex-shrink:0; }
+.event-venue { text-wrap:pretty; }
+@media (max-width:360px) {
+  .local-events { padding-inline:15px; }
+  .event-hours { font-size:14px; }
+}
+@media (max-width:345px) {
+  .events-heading .getting-title { font-size:18px; }
+  .events-nav button { width:40px; }
+}
