@@ -30,7 +30,7 @@
   <link rel="preload" href="/assets/font/oxanium-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/font/material-symbols-outlined.woff2" as="font" type="font/woff2" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/styles.css?v=20261215-enmanual1">
+  <link rel="stylesheet" href="/assets/styles.css?v=20261217-events1">
   <script type="application/ld+json">
     {"@context":"https://schema.org","@type":"Hostel","name":"익스테이 동대문","alternateName":"Extay Dongdaemun","url":"https://extaydongdaemun-guide.vercel.app/","checkinTime":"15:00","checkoutTime":"11:00","image":"https://extaydongdaemun-guide.vercel.app/assets/images/extay-dongdaemun-og.jpg","address":{"@type":"PostalAddress","streetAddress":"종로 294 선일빌딩 4층","addressLocality":"종로구","addressRegion":"서울특별시","addressCountry":"KR"}}
   </script>
@@ -60,6 +60,18 @@
     <button class="quick-tile" type="button" data-go="airport-transfers"><span class="mi" aria-hidden="true">flight_land</span><b>공항 교통편</b><small>인천 · 김포</small></button>
   </div>
 </div></section>
+
+<section class="hotel-section local-events" id="localEvents" aria-labelledby="localEventsTitle" hidden>
+  <header class="events-heading">
+    <div><p class="getting-kicker" lang="en">WHAT’S ON</p><h2 class="getting-title" id="localEventsTitle"></h2></div>
+    <div class="events-nav">
+      <button type="button" data-event-step="-1"><span class="mi" aria-hidden="true">chevron_left</span></button>
+      <span class="events-count" aria-live="polite" aria-atomic="true"></span>
+      <button type="button" data-event-step="1"><span class="mi" aria-hidden="true">chevron_right</span></button>
+    </div>
+  </header>
+  <div class="events-deck"></div>
+</section>
 
 <section class="hotel-section getting-section"><p class="getting-kicker">GETTING HERE</p><h2 class="getting-title">위치와 교통</h2><div class="getting-card"><h3>Extay Dongdaemun</h3><p class="getting-address" id="homeAddress"></p><p class="getting-transit" id="homeStation"></p><div class="getting-actions"><a href="https://map.naver.com/p/entry/place/1927545036" target="_blank" rel="noopener"><span class="mi">location_on</span><span>네이버 지도</span></a><a href="https://www.google.com/maps?cid=4302861184030308913" target="_blank" rel="noopener"><span class="mi">map</span><span>Google Maps</span></a></div></div></section>
 
@@ -198,7 +210,8 @@
 <script src="/assets/area-data.js?v=20261215-translate1"></script>
 <script src="/assets/guide-data.js?v=20261215-guide1"></script>
 <script src="/assets/equipment-data.js?v=20261215-enmanual1"></script>
-<script src="/assets/tour-app.js?v=20261215-translate1"></script>
-<script src="/assets/app.js?v=20261215-enmanual1"></script>
+<script src="/assets/local-events.js?v=20261217-events1"></script>
+<script src="/assets/tour-app.js?v=20261217-events1"></script>
+<script src="/assets/app.js?v=20261217-events1"></script>
 </body>
 </html>
