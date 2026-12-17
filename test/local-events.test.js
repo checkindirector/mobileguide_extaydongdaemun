@@ -4,7 +4,8 @@ const vm = require('node:vm');
 const fs = require('node:fs');
 const path = require('node:path');
 const window = {};
-vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../assets/local-events.js'),'utf8'), {window});
+const eventScript = fs.readFileSync(path.join(__dirname, '../assets/local-events.js'),'utf8');
+vm.runInNewContext(eventScript, {window});
 const at = time => window.extayEvents.schedule(Date.parse(time + '+09:00'));
 const event = (time,id) => at(time).find(card => card.id === id);
 const ids = time => Array.from(at(time), e => e.id);
@@ -74,5 +75,30 @@ test('Each festival has a city source, destination and five-language copy', () =
     for (const label of [card.title,card.venue,card.category,card.note,...card.sessions.map(s=>s.note).filter(Boolean)]) {
       for (const lang of ['ko','en','ja','zh','zh-TW']) assert.ok(label[lang]?.trim());
     }
+  }
+});
+
+// The two guides have independent deployments. Compare the actual event catalog
+// and scheduler when both checkouts are available, without loading the other site.
+const reference = path.resolve(__dirname, '../../005_extaycheongnyangni/assets/local-events.js');
+test('Use the same festival registrations and scheduling rules as Cheongnyangni', {
+  skip: fs.existsSync(reference) ? false : 'Cheongnyangni guide is not available in this checkout'
+}, () => {
+  const normalize = source => source.replaceAll('\r\n','\n').trimEnd();
+  assert.equal(normalize(eventScript),normalize(fs.readFileSync(reference,'utf8')),
+    'Review assets/local-events.js against the Cheongnyangni festival list and schedule');
+});
+
+test('Advance the displayed date in Seoul without moving the card when the day changes', () => {
+  const before = at('2026-12-17T23:59');
+  const after = at('2026-12-18T00:00');
+  assert.equal(before.length,4);
+  assert.deepEqual(Array.from(before,c=>c.id),Array.from(after,c=>c.id));
+  for (const [index,card] of before.entries()) {
+    const next = after[index];
+    assert.equal(card.offset,1);
+    assert.equal(next.offset,0);
+    assert.equal(card.date,next.date);
+    assert.deepEqual(card.sessions,next.sessions);
   }
 });
